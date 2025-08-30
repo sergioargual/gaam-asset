@@ -1,42 +1,117 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+target/
+*/target/*
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*/logs/*
+.log
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+web/logs/*
+web/target/*
+web/target/
+web/.apt_generated/
+rclone/*.exe
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+*.py[cod]
+*.sw[op]
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+# C extensions
+*.so
 
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
+# Packages
+*.egg-info
+dist
+eggs
+parts
+bin
+var
+sdist
+develop-eggs
+.installed.cfg
+lib
+lib64
+__pycache__
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
+# Installer logs
+pip-log.txt
 
-# System files
+# Unit test / coverage reports
+.coverage
+.nox
+.tox
+.cache
+.pytest_cache
+htmlcov
+coverage.xml
+
+# Translations
+*.mo
+
+# Mac
 .DS_Store
-Thumbs.db
+
+# Mr Developer
+.mr.developer.cfg
+.project
+.pydevproject
+
+# JetBrains
+.idea
+
+# VS Code
+
+
+# emacs
+*~
+
+# Notebooks
+.ipynb_checkpoints
+.executed_notebooks
+
+# Built documentation
+docs/_build
+*/docs/_build
+docs/_build_doc2dash
+bigquery/docs/generated
+
+# Virtual environment
+env/
+venv/
+coverage.xml
+.coverage
+
+# System test environment variables.
+system_tests/local_test_setup
+
+# Make sure a generated file isn't accidentally committed.
+pylintrc
+pylintrc.test
+
+# Directories used for creating generated PB2 files
+generated_python/
+cloud-bigtable-client/
+googleapis-pb/
+grpc_python_venv/
+pytype_output/
+
+python-docs-samples.json
+service-account.json
+client-secrets.json
+__pycache__
+*db\.sqlite3
+managed_vms/django_tutorial/static/*
+**/migrations/*
+lib
+testing/resources/test-env.sh
+testing/resources/service-account.json
+testing/resources/client-secrets.json
+secrets.tar
+.cache
+junit.xml
+credentials.dat
+.nox
+*sponge_log.xml
+.DS_store
+env/
+.idea
+.Rproj.user
