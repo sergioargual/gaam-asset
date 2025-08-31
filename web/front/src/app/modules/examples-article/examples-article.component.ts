@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { HeaderComponent } from "../header/header.component";
-import { HeroSectionComponent } from "../hero-section/hero-section.component";
-import { ImagePanelComponent } from "../image-panel/image-panel.component";
-import { FooterComponent } from "../footer/footer.component";
+import { HeaderComponent } from "../../components/header/header.component";
+import { FooterComponent } from "../../components/footer/footer.component";
+import { HeroSectionComponent } from "../../components/hero-section/hero-section.component";
+import { ImagePanelComponent } from "../../components/image-panel/image-panel.component";
 
 @Component({
   selector: 'app-examples-article',
@@ -16,6 +16,6 @@ import { FooterComponent } from "../footer/footer.component";
     HeroSectionComponent,
     ImagePanelComponent,
     FooterComponent
-  ],
+],
 })
 export default class ExamplesArticle {}
