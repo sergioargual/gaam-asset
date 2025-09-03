@@ -1,1 +1,321 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&display=swap');
+
+/* @import '~quill/dist/quill.core.css';
+@import '~quill/dist/quill.bubble.css';
+@import '~quill/dist/quill.snow.css'; */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+    --dark-blue: #002454;
+    --darker-blue: #001837;
+    --light-blue: #7387A1 ;
+    --main-orange: #EB672D;
+    --medium-orange: #EC8A1B;
+    --light-orange: #E4BDAC;
+    --background-color: #F5F5F5;
+    --table-text-color: #736860;
+    --table-subtitle-bgcolor: #D7D7D7;
+    --table-subtitle-bgcolor-2: #959595;
+    --table-header-bg-color: #EEEAF5;
+    --table-border-color: #5C6679;
+    --red-color: #EB382D;
+    --green-color: #01AF32;
+    --panel-borders: #bfbfbf;
+    --pending-color:#FDC500;
+    --approve-color: #03B841;
+    --rejected-color: #FF0C0C;
+    --disabled-color: #EBEEF0;
+
+    --mdc-outlined-text-field-outline-color: #CED4DA;
+
+    /*matcheckbox style*/
+    --mdc-checkbox-disabled-selected-icon-color: rgba(0, 0, 0, 0.38);
+    --mdc-checkbox-disabled-unselected-icon-color: rgba(0, 0, 0, 0.38);
+    --mdc-checkbox-selected-checkmark-color: #fff;
+    --mdc-checkbox-selected-focus-icon-color: black;
+    --mdc-checkbox-selected-hover-icon-color: black;
+    --mdc-checkbox-selected-icon-color: black;
+    --mdc-checkbox-selected-pressed-icon-color: black;
+    --mdc-checkbox-unselected-focus-icon-color: #212121;
+    --mdc-checkbox-unselected-hover-icon-color: #212121;
+    --mdc-checkbox-unselected-icon-color:  rgba(0, 0, 0, 0.54);
+    --mdc-checkbox-unselected-pressed-icon-color: rgba(0, 0, 0, 0.54);
+    --mdc-checkbox-selected-focus-state-layer-color: black;
+    --mdc-checkbox-selected-hover-state-layer-color: black;
+    --mdc-checkbox-selected-pressed-state-layer-color: black;
+    --mdc-checkbox-unselected-focus-state-layer-color: black;
+    --mdc-checkbox-unselected-hover-state-layer-color: black;
+    --mdc-checkbox-unselected-pressed-state-layer-color: black;
+
+    .mat-mdc-chip.mat-mdc-standard-chip {
+        --mdc-chip-container-height: 28px !important;
+    }
+}
+
+
+html, body { height: 100%; background-color: white; }
+body { margin: 0; font-family: 'Saira', sans-serif; }
+
+/*************/
+/* MAT-FIELD */
+/*************/
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input::placeholder{
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mdc-outlined-text-field-outline-color) !important;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-text-field__input{
+
+}
+
+.mat-mdc-form-field-icon-prefix>.mat-icon {
+    font-size: 28px;
+    color: var(--mdc-outlined-text-field-outline-color);
+    padding: 0px !important;
+    padding-right: 6px !important;
+    padding-left: 4px !important;
+    height: 26px;
+}
+
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.mat-mdc-form-field-infix {
+    min-height: 32.5px;
+}
+
+.mat-mdc-form-field-subscript-wrapper{
+    display: none;
+}
+
+
+/****************/
+/* MAT-SNACKBAR */
+/****************/
+.mat-mdc-snack-bar-container {
+    --mdc-snackbar-container-color: var(--dark-blue);
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-snack-bar-button-color: white;
+}
+
+.mdc-button {
+    transition: background-color 0.2s ease;
+}
+
+.mdc-button:hover {
+    background-color: var(--main-orange);
+}
+
+/***********************/
+/*** COMMON STYLES ** //
+/**********************/
+
+.detail-buttons {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+    margin-right: 26px;
+    min-height: 50px;
+
+    button {
+        background-color: white;
+        border-width: 1px 1px 1px 0;
+        border-style: solid;
+        border-color: var(--mdc-outlined-text-field-outline-color);
+        padding: 2px 10px 2px 10px;
+        font-weight: 500;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        min-width: 110px;
+        display: flex;
+        justify-content: center;
+    }
+
+    button:disabled{
+        filter: contrast(0.75);
+        color:gray !important;
+    }
+
+    button:disabled:hover{
+        background-color: white;
+    }
+
+    button:hover {
+        background-color: #F3F3F3;
+    }
+
+    #aceptar {
+        border-left-width: 1px;
+        border-radius: 4px 0 0 4px;
+        color: var(--green-color)
+    }
+
+    #cancelar {
+        border-radius: 0 4px 4px 0;
+        color: rgba(0, 0, 0, 0.4);
+    }
+
+    #rechazar {
+        border-radius: 0 4px 4px 0;
+        color: red;
+    }
+
+    button i {
+        margin-right: 5px;
+        font-size: 23px;
+    }
+}
+
+a{
+    text-decoration: underline;
+    
+    cursor: pointer;
+}
+a:hover{
+    color: #551A8B;
+    text-decoration: underline;
+}
+
+.default-table {
+
+    width: 100%;
+
+    tbody tr {
+        line-height: 22px;
+        vertical-align: middle;
+        border-width: 0 0 1px 0;
+        border-color: #000000;
+        border-style: solid;
+    }
+
+    .no_rows {
+        padding: 10px 0 0 10px;
+        font-style: italic;
+    }
+
+    thead {
+        position: relative;
+    }
+
+    tbody>tr {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    th, td {
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+
+    th {
+        padding-bottom: 4px;
+    }
+
+    tr {
+        text-align: left;
+    }
+
+    tbody>tr:last-child {
+        border-bottom: none;
+    }
+
+    tr td div:last-child {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    td i {
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    td i:not(:last-child) {
+        margin-right: 15px;
+    }
+
+    .bi-chat-left-text-fill {
+        position: relative;
+    }
+
+    .bi-plus-square-fill {
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    thead{
+        position: sticky;
+        top: 0px;
+        background: white;
+        border-top: none !important;
+        border-bottom: none !important;
+        box-shadow: inset 0 -2px 0 #000000;
+        z-index: 10;
+    }
+}
+
+/*common*/
+
+.min-w-150px{
+    min-width: 150px;
+}
+
+.min-w-140px{
+    min-width: 140px;
+}
+
+.min-w-130px{
+    min-width: 130px;
+}
+
+.min-w-120px{
+    min-width: 120px;
+}
+
+.min-w-110px{
+    min-width: 110px;
+}
+
+.min-w-100px{
+    min-width: 100px;
+}
+
+#pending-remove-icon{
+    -webkit-text-stroke: 0px;
+    font-size: 13px;
+    position: relative;
+    left: -5px;
+    top: 5px;
+    color: var(--pending-color);
+    background-color: #ffffff75;
+    cursor: default;
+}
+
+#pending-create-icon{
+    -webkit-text-stroke: 0.3px;
+    font-size: 12px;
+    position: relative;
+    left: -5px;
+    top: 5px;
+    color: var(--pending-color);;
+    -webkit-text-stroke-color: white;
+    background-color: #ffffff75;
+    cursor: default;
+}
+
+#pending-edit-icon{
+    -webkit-text-stroke: 0.1px;
+    font-size: 12px;
+    position: relative;
+    left: -7px;
+    top: 4px;
+    color: var(--pending-color);
+    -webkit-text-stroke-color: white;
+    background-color: #ffffff75;
+    cursor: default;
+}

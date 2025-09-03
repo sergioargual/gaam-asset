@@ -1,0 +1,127 @@
+.loading-bar{
+    background-color: var(--main-orange);
+}
+
+.top-background{
+    background-color: var(--dark-blue);
+}
+
+.menu-bar{
+    align-items: center;
+}
+
+.app-name{
+    font-size: 30px;
+    color: white;
+    font-weight: 600;
+    align-self: center;
+    margin: 0px 5px;
+    text-transform: uppercase;
+}
+
+.menu-text{
+    color: white;
+    padding: 0px 10px;
+    font-weight: 500;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background-color: var(--dark-blue);
+    text-wrap: nowrap;
+}
+
+nav li {
+    position: relative;
+}
+
+li > i {
+    align-self: center;
+    margin-left: 8px;
+}
+
+.submenu{
+    width: -webkit-fill-available;
+    position: absolute; 
+    left: 0;
+    top: 40px;
+}
+
+.submenu > li{
+    height: 35px;
+}
+
+.menu-user{
+    align-self: center;
+    width: 100%;
+    text-align: end;
+    color: WHITE;
+    margin-right: 10px;
+}
+
+.menu-user > i{
+    margin-left: 5px;
+}
+
+#logout-icon{
+    padding: 5px;
+    border-radius: 5px;
+    margin-left: 0px;
+    cursor: pointer;
+}
+
+#logout-icon:hover{
+    background-color: var(--darker-blue);
+}
+
+.menu-text:hover{
+    background-color: var(--light-blue);
+}
+
+.menu-text.active{
+    background-color: var(--light-blue);
+}
+  
+  @-webkit-keyframes line {
+    from {
+      background-position: -100vw 0; }
+    to {
+      background-position: 100vw 0; } }
+  @keyframes line {
+    from {
+      background-position: -100vw 0; }
+    to {
+      background-position: 100vw 0; } }
+  
+  .line:before {
+    -webkit-animation: line .75s infinite ease-in-out  ;
+            animation: line .75s infinite ease-in-out;
+    background: -webkit-gradient(linear, left top, right top, from(var(--light-blue)), to(var(--light-blue)));
+    background: linear-gradient(90deg, var(--light-blue), var(--light-blue));
+    background-repeat: no-repeat;
+    background-size: 100vw 0.4rem;
+    content: '';
+    display: block;
+    height: 0.4rem;
+    width: 100vw; }
+
+    @media (max-width: 800px) {
+        .app-name {
+            font-size: 20px; /* Nuevo tamaño para ventana < 800px */
+        }
+        .menu-user{
+            font-size: 10px;
+        }
+        .menu-text{
+            font-size: 13px;
+        }
+    }
+
+    @media (max-width: 600px){
+        .app-name{
+            display: none;
+        }
+        .menu-nav{
+            padding-left: 0px;
+        }
+    }

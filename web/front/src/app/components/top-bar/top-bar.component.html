@@ -1,0 +1,36 @@
+<div class="h-10 w-full flex align-middle justify-start top-background">
+    <!-- <img class="cursor-pointer" routerLink="/" alt="logo sociedad patrimonial" src="../../../assets/images/logo_transparente.png"> -->
+    <div class="app-name cursor-pointer uppercase" routerLink="/">{{ "navigation.title"  | translate}}</div> 
+    <nav class="pl-2 pr-2 menu-nav">
+        <ul class="flex h-full">
+            <li routerLink="/examples-article" routerLink="/" class="menu-text">{{ "navigation.examples-article" | translate}}</li>
+            <li routerLink="/control-panel" routerLink="/" class="menu-text">{{ "navigation.control-panel" | translate}}</li>
+            <li [class.active]="isExamplesArticleActive()" (click)="assetsShow=!assetsShow; $event.preventDefault();" class="menu-text">{{ "navigation.assets" | translate}}
+                <i *ngIf="!assetsShow" class="fa-solid fa-caret-down"></i>
+                <i *ngIf="assetsShow" class="fa-solid fa-caret-up"></i>
+                <ul *ngIf="assetsShow" class="submenu">
+                    <li  routerLink="/aseets/income/variable" routerLinkActive="active" class="menu-text">{{ "navigation.assets.variableIncome" | translate}}</li>
+                    <li  routerLink="/aseets/income/fix" routerLinkActive="active" class="menu-text">{{ "navigation.assets.fixedIncome" | translate}}</li>
+            </ul>
+            </li>
+            <li *ngIf="dashboard != ''" routerLink="/dashboard" routerLinkActive="active" class="menu-text">{{ "navigation.dashboard" | translate}}</li>
+        </ul>
+    </nav>
+    <div class="menu-user">
+        <div class="flex gap-3 items-center w-[178px] max-sm:gap-2 max-sm:w-auto">
+        <button
+          class="flex gap-2 justify-center items-center p-2 rounded-lg border border-solid bg-neutral-200 border-neutral-500 flex-[1_0_0] max-sm:px-3 max-sm:py-1.5 max-sm:text-sm"
+        >
+          <span class="text-base leading-4 text-stone-900">Sign in</span>
+        </button>
+        <button
+          class="flex gap-2 justify-center items-center p-2 rounded-lg border border-solid bg-zinc-800 border-zinc-800 flex-[1_0_0] max-sm:px-3 max-sm:py-1.5 max-sm:text-sm"
+        >
+          <span class="text-base leading-4 text-neutral-100">Register</span>
+        </button>
+      </div>
+    </div>
+</div>
+<div class="h-1.5 w-full loading-bar">
+    <ng-template [ngIf]="loader.isLoading$ | async"><div class="line"></div></ng-template>
+  </div>

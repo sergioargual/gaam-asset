@@ -12,7 +12,6 @@ import { ImagePanelComponent } from "../../components/image-panel/image-panel.co
   standalone: true,
   imports: [
     CommonModule,
-    HeaderComponent,
     HeroSectionComponent,
     ImagePanelComponent,
     FooterComponent
