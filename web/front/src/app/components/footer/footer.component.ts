@@ -5,8 +5,7 @@ import { CommonModule } from "@angular/common";
   selector: "app-footer",
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.css'],
-  standalone: true,
-  imports: [CommonModule],
+  standalone: false
 })
 export class FooterComponent {
   footerLogo = `<svg width="28" height="39" viewBox="0 0 28 39" fill="none" xmlns="http://www.w3.org/2000/svg" class="footer-logo" style="display: flex; justify-content: center; align-items: center">

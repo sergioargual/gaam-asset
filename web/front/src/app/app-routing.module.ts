@@ -3,8 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 
 export const routes: Routes = [
   { 
-    path: 'examples-article', 
-    loadChildren: () => import('./modules/examples-article/examples-article.module').then(m => m.ExamplesArticleModule),
+    path: 'company', 
+    loadChildren: () => import('./modules/company/company.module').then(m => m.CompanyModule),
     //canActivate: [AuthGuard]  
   },
   { 
@@ -14,7 +14,7 @@ export const routes: Routes = [
   },
   { 
     path: '**',
-    redirectTo: '/examples-article',
+    redirectTo: '/company',
     pathMatch: 'full'
   }
 ];

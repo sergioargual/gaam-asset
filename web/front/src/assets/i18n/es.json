@@ -1,0 +1,136 @@
+{
+    "navigation": {
+        "title": "Sociedad Patrimonial",
+        "company": "Empresa",
+        "assets": {
+            "main": "Activos",                   
+            "variableIncome": "Renta Variable",
+            "fixedIncome": "Renta Fija"
+        },
+            "documents": "Documentos",
+            "control-panel": "Panel de Control",
+            "calendar": "Calendario",
+            "news": "Noticias",
+            "dashboard": "Dashboard"
+    },
+
+
+    "filters": {
+        "description": "Introduzca Nombre o Descripción",
+        "generation": "Generación",
+        "mailRecipient": "Introduzca correo destinatario",
+        "format": "Formato",
+        "mail": "Correo",
+        "bucket": "Bucket",
+        "drive": "Drive",
+        "state": "Estado",
+        "yes": "Si",
+        "no": "No",
+        "all_m": "Todos",
+        "all_f": "Todas",
+        "clear": "Limpiar Filtros",
+        "select_option" : "Seleccione una opción",
+        "generationFull": "Total",
+        "generationStore": "Almacén",
+        "generationSector": "Sector",
+        "generationStoreSector": "Almacén-Sector",
+        "accepted": "Aceptada",
+        "rejected": "Rechazada",
+        "pending": "Pendiente"
+    },
+    "headers": {
+        "buckets": [
+            { "cod":"desc", "desc":"Descripción" }, 
+            { "cod":"project", "desc":"Proyecto" }, 
+            { "cod":"bucket", "desc":"Bucket" }, 
+            { "cod":"path", "desc":"Ruta" }
+        ],
+        "drives": [
+            { "cod":"desc", "desc":"Descripción" }, 
+            { "cod":"folderId", "desc":"Carpeta ID" }
+        ],
+        "tasks": [
+        { "cod":"taskName", "desc":"Nombre" },
+        { "cod":"gcpProjectId", "desc":"Descripción" },
+        { "cod":"generation", "desc":"Generación" },
+        { "cod":"exportFormat", "desc":"Formato" },
+        { "cod":"email", "desc":"Correo" },
+        { "cod":"bucket", "desc":"Bucket" },
+        { "cod":"drive", "desc":"Drive" },
+        { "cod":"taskState", "desc":"Estado" }
+        ],        
+        "sql": [
+            { "cod":"tableCode", "desc":"Código Tabla" }, 
+            { "cod":"sql", "desc":"Sentencia SQL" },
+            { "cod":"type", "desc": "Tipo"}
+        ],
+        "taskExecutions":[
+            {"cod": "executionDate", "desc":"Fecha Solicitud"},
+            {"cod": "applicantId", "desc":"Solicitante"},
+            {"cod": "dateData", "desc":"Fecha Datos"},
+            {"cod": "store", "desc":"Almacén"},
+            {"cod": "sector", "desc":"Sector"},
+            {"cod": "state", "desc":"Estado"}
+        ]
+    },
+    "messages":{
+        "no_values": "No se han encontrado coincidencias.",
+        "editBucketOk": "El Bucket ha sido editado con éxito.",
+        "newBucketOk": "El Bucket ha sido creado con éxito.",
+        "editDriveOk": "El Drive ha sido editado con éxito.",
+        "newDriveOk": "El Drive ha sido creado con éxito.",
+        "queryOK": "La consulta es correcta. Coste: ",
+        "queryTooBig": "La consulta es correcta pero el coste es superior al máximo: ",
+        "testSQL": "Debe PROBAR el SQL antes de guardarlo",
+        "editTaskOk": "La Tarea ha sido editada con éxito.",
+        "newTaskOk": "La Tarea ha sido creada con éxito.",
+        "approveTaskOk": "La Tarea ha sido aprobada con exito.",
+        "disapproveTaskOk": "La tarea ha sido rechazada con exito.",
+        "reprocessTaskOk": "La tarea ha sido reprocesada con exito.",
+        "badCRONexpression": "Expresión CRON inválida",
+        "enterCRONexpression": "Introduce una expresión CRON",
+        "confirmationDialogTitle": "Confirmación",
+        "generateTestDialogTitle": "Generar Prueba",
+        "listTestsDialogTitle": "Pruebas Ejecutadas",
+        "taskSaveBefore": "Existen cambios no guardados en la Tarea, debe guardar antes, ¿Quiere proceder?",
+        "tokensEmailDialogTitle": "Posibles Tokens para Email",
+        "tokensTaskDialogTitle": "Posibles Tokens para el nombre del fichero generado",
+        "confirmDeleteTask": "Si la tarea se encuentra en Producción pasará a Pendiente de eliminación, si no, se eliminará. ¿Desea borrar la Tarea: {{taskName}}?",
+        "confirmDeleteDrive": "Esta acción no se puede deshacer. ¿Desea borrar el Drive: {{driveId}}?",
+        "confirmDeleteBucket": "Esta acción no se puede deshacer. ¿Desea borrar el Bucket: {{bucketId}}?",
+        "errorFields": "Existen campos erroneos:",
+        "errorInvalidSchedule": "La programación es erronea o esta vacía.",
+        "errorEmptyName": "El campo Nombre no puede estar vacío o contener espacios.",
+        "errorMissingFormat": "Es necesario asignar un Formato de generación.",
+        "errorMissingType": "Es necesario asignar un Tipo de generación.",
+        "errorEmptyStoreField": "El campo Almacén no puede estar vacío.",
+        "errorEmptySectorField": "El campo Sectór no puede estar vacío.",
+        "errorNoSql": "Debe haber al menos una SQL asociada.",
+        "errorNoTemplateForPdfExcel": "Las tareas de tipo PDF o EXCEL deben tener una plantilla asociada.",
+        "errorNoFileNameForCsv": "Las tareas de tipo CSV deben tener un nombre de fichero."
+    },
+    "buttons":{
+        "accept":"Aceptar",
+        "cancel":"Cancelar",
+        "test":"Probar",
+        "reprocess": "Reprocesar",
+        "import": "Importar",
+        "back": "Volver",
+        "approve": "Aprobar",
+        "disapprove" : "Rechazar"
+    },
+    "tokens":{
+        "email": {
+            "dateLoadDesc": "Fecha de los datos cargados en el informe en formato yyyy-MM-dd.",
+            "dateGenerationDesc": "Fecha en la que se ha generado el informe en formato yyyy-MM-dd.",
+            "reportNameDesc": "Nombre del informe.",
+            "reportFormatDesc": "Formato en el que se ha generado el informe."
+          },
+          "tasks": {
+            "dateLoadDesc": "Fecha de generación de los datos en formato yyyy-MM-dd.",
+            "dateDataDesc": "Fecha de los datos en formato yyyy-MM-dd.",
+            "dateMonthDesc": "Fecha de los datos en formato yyyy-MM.",
+            "dateFormatDesc": "Fecha de los datos en formato #YYYYMMDD#."
+          }
+    }
+}

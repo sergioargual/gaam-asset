@@ -14,35 +14,16 @@ import { SharingService } from 'src/app/services/sharing.service';
 @Component({
   selector: 'app-top-bar',
   templateUrl: './top-bar.component.html',
-  styleUrls: ['./top-bar.component.scss']
+  styleUrls: ['./top-bar.component.css']
 })
 export class TopBarComponent {
 
   userName : String = "";
   dashboard = environment.dashboardUrl;
 
-  constructor(public router: Router,public loader: LoaderService,  /*public translateService: TranslateService,*/ /*private sharingService: SharingService, private authService : AuthorizationService*/) {
+  constructor(public router: Router,public loader: LoaderService,  public translateService: TranslateService /*private sharingService: SharingService, private authService : AuthorizationService*/) {}
 
-    // this.translateService.addLangs(['es', 'en']);
-    // this.translateService.setFallbackLang('es');
-    
-    // // Intentar usar el idioma del navegador
-    // const browserLang = this.translateService.getBrowserLang();
-    // this.translateService.use(browserLang?.match(/es|en/) ? browserLang : 'es');
-
-
-  }
-
-  /*
-   ngOnInit() {
-    this.sharingService.getLoggedUserObservable().subscribe(loggedUser => {
-      if(loggedUser && loggedUser.name){
-        this.userName = loggedUser.name;
-      }
-    });
-
-   }
-    */
+  ngOnInit() {}
 
   assetsShow = false;
 
@@ -53,6 +34,10 @@ export class TopBarComponent {
   
   isExamplesArticleActive() {
     const currentPath = this.router.url;
-    return currentPath.startsWith('/examples-article');
+    return currentPath.startsWith('/company');
   }
 }
+function ngOnInit() {
+  throw new Error('Function not implemented.');
+}
+

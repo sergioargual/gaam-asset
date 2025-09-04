@@ -1,20 +1,22 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ExamplesArticleRoutingModule } from './examples-article-routing.module';
+import { CompanyRoutingModule } from './company-routing.module';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { HeroSectionComponent } from '../../components/hero-section/hero-section.component';
 import { ImagePanelComponent } from '../../components/image-panel/image-panel.component';
+import { HttpClient } from '@angular/common/http';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { createTranslateLoader } from '../shared/shared.module';
 
 
 @NgModule({
   declarations: [],
   imports: [
     CommonModule,
-    ExamplesArticleRoutingModule,
+    CompanyRoutingModule,
     HeroSectionComponent,
-    ImagePanelComponent,
-    FooterComponent
+    ImagePanelComponent
   ]
 })
-export class ExamplesArticleModule { }
+export class CompanyModule { }

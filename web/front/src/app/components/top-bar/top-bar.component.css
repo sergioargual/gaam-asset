@@ -35,6 +35,11 @@ nav li {
     position: relative;
 }
 
+ul.custom-menu {
+  display: flex;          /* ← flex */
+  height: 100%;           /* ← h-full */
+}
+
 li > i {
     align-self: center;
     margin-left: 8px;

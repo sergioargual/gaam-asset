@@ -1,20 +1,26 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { HeaderComponent } from "../../components/header/header.component";
 import { FooterComponent } from "../../components/footer/footer.component";
 import { HeroSectionComponent } from "../../components/hero-section/hero-section.component";
 import { ImagePanelComponent } from "../../components/image-panel/image-panel.component";
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
-  selector: 'app-examples-article',
-  templateUrl: './examples-article.component.html',
-  styleUrls: ['./examples-article.component.css'],
+  selector: 'app-company',
+  templateUrl: './company.component.html',
+  styleUrls: ['./company.component.css'],
   standalone: true,
   imports: [
     CommonModule,
     HeroSectionComponent,
-    ImagePanelComponent,
-    FooterComponent
+    ImagePanelComponent
 ],
 })
-export default class ExamplesArticle {}
+export default class CompanyComponent {
+
+  constructor(private translate: TranslateService) {
+    
+    
+  }
+
+}
