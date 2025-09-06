@@ -1,3 +1,18 @@
-:host {
+/* :host {
         display: contents;
+} */
+
+.main-panel{
+    margin:20px 20px;
+}
+
+.title{
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+ul.custom-menu {
+  display: flex;          /* ← flex */
+  height: 100%;           /* ← h-full */
 }

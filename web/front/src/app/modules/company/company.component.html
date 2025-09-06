@@ -1,25 +1,101 @@
 <div class="main-panel">
     <div class="flex justify-between">
+
         <app-hero-section></app-hero-section>
+
+        <div class="flex justify-between">
+            <div class="title">{{"share.value" }}</div>
+        </div>
+        <div class="table-panel">
+            <div class="chart-wrapper">
+                <canvas #chartCanvas></canvas>
+            </div>
+        </div>
+
         <div class="flex justify-between">
             <div class="title">{{"share.type" }}</div>
         </div>
         <div class="table-panel">
             <table class="default-table">
-                <thead>             
+                <thead>
+                    <tr>
+                        <th *ngFor = "let column of headersShareType"
+                        [ngClass]="{'text-center': column.cod === 'shareType' 
+                            || column.cod === 'vote' 
+                            || column.cod === 'quantity' 
+                            || column.cod === 'free-float'
+                            || column.cod === 'company-owned shares'
+                            }">
+                            {{column.desc}}
+                        </th>
+                    </tr>
                 </thead>
-                <tbody>  
+                <tbody>
+                    <tr *ngFor="let row of shareTypeList; let i = index" 
+                        [class.even]="i % 2 === 0" 
+                        [class.odd]="i % 2 !== 0">
+
+                        <td class="text-center">{{ row.shareType }}</td>
+
+                        <td class="text-center">{{ row.vote }}</td>
+                        
+
+                        <td class="text-center">{{ row.quantity }}</td>
+                        
+
+                        <td class="text-center">{{ row.freeFloat }}</td>
+
+                        <td class="text-center">{{ row.companyOwnedShares }}</td>
+                    </tr>
+                    
+                    <!-- Mensaje si no hay datos -->
+                    <tr *ngIf="shareTypeList.length === 0">
+                        <td [attr.colspan]="headersShareType.length" class="no-data">
+                            No hay datos disponibles
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
+
         <div class="flex justify-between">
             <div class="title">{{"share.shareholders" }}</div>
         </div>
         <div class="table-panel">
             <table class="default-table">
-                <thead>             
+                <thead>
+                    <tr>
+                        <th *ngFor = "let column of headersShareholders"
+                        [ngClass]="{'text-center': column.cod === 'name' 
+                            || column.cod === 'shares' 
+                            || column.cod === 'percentage' 
+                            || column.cod === 'valuation'
+                            }">
+                            {{column.desc}}
+                        </th>
+                    </tr>             
                 </thead>
                 <tbody>  
+                    <tr *ngFor="let row of shareholdersList; let i = index" 
+                        [class.even]="i % 2 === 0" 
+                        [class.odd]="i % 2 !== 0">
+
+                        <td class="text-center">{{ row.name }}</td>
+
+                        <td class="text-center">{{ row.shares }}</td>
+                        
+
+                        <td class="text-center">{{ row.percentage }}</td>
+                        
+
+                        <td class="text-center">{{ row.valuation }}</td>
+                    </tr>
+                    <!-- Mensaje si no hay datos -->
+                    <tr *ngIf="shareholdersList.length === 0">
+                        <td [attr.colspan]="headersShareholders.length" class="no-data">
+                            No hay datos disponibles
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
