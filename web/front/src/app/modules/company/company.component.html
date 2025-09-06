@@ -31,29 +31,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let row of shareTypeList; let i = index" 
-                        [class.even]="i % 2 === 0" 
-                        [class.odd]="i % 2 !== 0">
+                    <tr *ngFor = "let row of shareTypeList">
 
-                        <td class="text-center">{{ row.shareType }}</td>
+                        <td>{{ row.shareType || '-' }}</td>
 
-                        <td class="text-center">{{ row.vote }}</td>
+                        <td>{{ row.vote || '-' }}</td>
                         
-
-                        <td class="text-center">{{ row.quantity }}</td>
+                        <td>{{ row.quantity || '-' }}</td>
                         
+                        <td>{{ row.freeFloat || '-' }}</td>
 
-                        <td class="text-center">{{ row.freeFloat }}</td>
-
-                        <td class="text-center">{{ row.companyOwnedShares }}</td>
+                        <td>{{ row.companyOwnedShares || '-' }}</td>
                     </tr>
-                    
-                    <!-- Mensaje si no hay datos -->
-                    <tr *ngIf="shareTypeList.length === 0">
-                        <td [attr.colspan]="headersShareType.length" class="no-data">
-                            No hay datos disponibles
-                        </td>
-                    </tr>
+                </tbody>
+                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                    <div class="no_rows">{{ "messages.no_values" }}</div>
                 </tbody>
             </table>
         </div>
@@ -76,26 +68,21 @@
                     </tr>             
                 </thead>
                 <tbody>  
-                    <tr *ngFor="let row of shareholdersList; let i = index" 
-                        [class.even]="i % 2 === 0" 
-                        [class.odd]="i % 2 !== 0">
+                    <tr *ngFor = "let row of shareholdersList">
 
-                        <td class="text-center">{{ row.name }}</td>
+                        <td>{{ row.name || '-' }}</td>
 
-                        <td class="text-center">{{ row.shares }}</td>
+                        <td>{{ row.shares || '-' }}</td>
                         
 
-                        <td class="text-center">{{ row.percentage }}</td>
+                        <td>{{ row.percentage || '-' }}</td>
                         
 
-                        <td class="text-center">{{ row.valuation }}</td>
+                        <td>{{ row.valuation || '-' }}</td>
                     </tr>
-                    <!-- Mensaje si no hay datos -->
-                    <tr *ngIf="shareholdersList.length === 0">
-                        <td [attr.colspan]="headersShareholders.length" class="no-data">
-                            No hay datos disponibles
-                        </td>
-                    </tr>
+                </tbody>
+                <tbody *ngIf="shareholdersList != undefined && shareholdersList.length == 0">
+                    <div class="no_rows">{{ "messages.no_values" }}</div>
                 </tbody>
             </table>
         </div>

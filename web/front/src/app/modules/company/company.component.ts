@@ -3,6 +3,8 @@ import { HeroSectionComponent } from "../../components/hero-section/hero-section
 import { TranslateService } from "@ngx-translate/core";
 import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+
 
 @Component({
   selector: 'app-company',
@@ -22,6 +24,7 @@ export default class CompanyComponent implements AfterViewInit{
   shareholdersList: any[] = []; 
   datasets: any[] = [];
   labels: any[] = [];
+  data: any[] = [];
 
   @ViewChild('chartCanvas') chartCanvas!: ElementRef;
   private chart: any;
@@ -55,7 +58,7 @@ export default class CompanyComponent implements AfterViewInit{
     }
   }
 
-  constructor(private translate: TranslateService) {
+  constructor() {
 
     Chart.register(...registerables);
 
@@ -130,6 +133,14 @@ export default class CompanyComponent implements AfterViewInit{
     //     backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444']
     //   }
     // ]
+
+    this.labels = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo',
+                  'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 
+                  'Noviembre', 'Diciembre']
+
+
+    this.data = [2.5, 4, 3, 5, 3.5, 7, 3.8, 9, 15, 11.5, 12, 20]
+
 
   }
 

@@ -133,4 +133,15 @@ i.disabled{
 .chart-controls button:hover {
   background: #f5f5f5;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
     
