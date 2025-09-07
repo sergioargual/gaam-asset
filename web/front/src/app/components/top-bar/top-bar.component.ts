@@ -32,7 +32,7 @@ export class TopBarComponent {
   }
 
   
-  isExamplesArticleActive() {
+  isCompanyActive() {
     const currentPath = this.router.url;
     return currentPath.startsWith('/company');
   }

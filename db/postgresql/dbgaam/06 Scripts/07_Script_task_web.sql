@@ -1,0 +1,3 @@
+UPDATE public.task_web
+SET generation_split_by_store=false, generation_split_by_sector=false
+WHERE generation_full=false and generation_split_by_store_sector=true and generation_split_by_store=true and generation_split_by_sector=true;

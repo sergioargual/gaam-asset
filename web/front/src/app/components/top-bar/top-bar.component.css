@@ -1,5 +1,7 @@
 .loading-bar{
     background-color: var(--main-orange);
+    width: 100%;
+    height: 4px; /* Usamos height en lugar de h-1.5 */
 }
 
 .top-background{
@@ -97,18 +99,27 @@ li > i {
       background-position: -100vw 0; }
     to {
       background-position: 100vw 0; } }
-  
-  .line:before {
-    -webkit-animation: line .75s infinite ease-in-out  ;
-            animation: line .75s infinite ease-in-out;
-    background: -webkit-gradient(linear, left top, right top, from(var(--light-blue)), to(var(--light-blue)));
-    background: linear-gradient(90deg, var(--light-blue), var(--light-blue));
-    background-repeat: no-repeat;
-    background-size: 100vw 0.4rem;
-    content: '';
-    display: block;
-    height: 0.4rem;
-    width: 100vw; }
+
+
+.line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--light-blue);
+  animation: lineEffect var(--animation-duration) infinite ease-in-out;
+}
+
+@keyframes lineEffect {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
 
     @media (max-width: 800px) {
         .app-name {
