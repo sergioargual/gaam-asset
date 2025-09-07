@@ -1,4 +1,4 @@
-package com.gaam.gaam_asset;
+package com.gaam.gaamasset;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
