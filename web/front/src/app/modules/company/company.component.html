@@ -1,0 +1,90 @@
+<div class="main-panel">
+    <div class="flex justify-between">
+
+        <app-hero-section></app-hero-section>
+
+        <div class="flex justify-between">
+            <div class="title">{{"share.value" }}</div>
+        </div>
+        <div class="table-panel">
+            <div class="chart-wrapper">
+                <canvas #chartCanvas></canvas>
+            </div>
+        </div>
+
+        <div class="flex justify-between">
+            <div class="title">{{"share.type" }}</div>
+        </div>
+        <div class="table-panel">
+            <table class="default-table">
+                <thead>
+                    <tr>
+                        <th *ngFor = "let column of headersShareType"
+                        [ngClass]="{'text-center': column.cod === 'shareType' 
+                            || column.cod === 'vote' 
+                            || column.cod === 'quantity' 
+                            || column.cod === 'free-float'
+                            || column.cod === 'company-owned shares'
+                            }">
+                            {{column.desc}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor = "let row of shareTypeList">
+
+                        <td>{{ row.shareType || '-' }}</td>
+
+                        <td>{{ row.vote || '-' }}</td>
+                        
+                        <td>{{ row.quantity || '-' }}</td>
+                        
+                        <td>{{ row.freeFloat || '-' }}</td>
+
+                        <td>{{ row.companyOwnedShares || '-' }}</td>
+                    </tr>
+                </tbody>
+                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                    <div class="no_rows">{{ "messages.no_values" }}</div>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="flex justify-between">
+            <div class="title">{{"share.shareholders" }}</div>
+        </div>
+        <div class="table-panel">
+            <table class="default-table">
+                <thead>
+                    <tr>
+                        <th *ngFor = "let column of headersShareholders"
+                        [ngClass]="{'text-center': column.cod === 'name' 
+                            || column.cod === 'shares' 
+                            || column.cod === 'percentage' 
+                            || column.cod === 'valuation'
+                            }">
+                            {{column.desc}}
+                        </th>
+                    </tr>             
+                </thead>
+                <tbody>  
+                    <tr *ngFor = "let row of shareholdersList">
+
+                        <td>{{ row.name || '-' }}</td>
+
+                        <td>{{ row.shares || '-' }}</td>
+                        
+
+                        <td>{{ row.percentage || '-' }}</td>
+                        
+
+                        <td>{{ row.valuation || '-' }}</td>
+                    </tr>
+                </tbody>
+                <tbody *ngIf="shareholdersList != undefined && shareholdersList.length == 0">
+                    <div class="no_rows">{{ "messages.no_values" }}</div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

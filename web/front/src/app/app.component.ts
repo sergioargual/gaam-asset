@@ -1,25 +1,21 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './components/header/header.component';
-import { HeroSectionComponent } from './components/hero-section/hero-section.component';
-import { ImagePanelComponent } from './components/image-panel/image-panel.component';
-import ExamplesArticleComponent from './components/examples-article/examples-article.component';
-import { FooterComponent } from './components/footer/footer.component';
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [
-    HeaderComponent,
-    HeroSectionComponent,
-    ImagePanelComponent,
-    ExamplesArticleComponent,
-    FooterComponent
-
-  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
+  constructor(private translate: TranslateService) {}
   title = 'front';
+  // ngOnInit() {
+  //   // Verificar que las traducciones se cargan
+  //   this.translate.get('navigation.title').subscribe((translation: string) => {
+  //     console.log('Traducción cargada:', translation);
+  //   });
+    
+  //   // Verificar idioma actual
+  //   console.log('Idioma actual:', this.translate.currentLang);
+  // }
 }

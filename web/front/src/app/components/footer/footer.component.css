@@ -1,3 +1,34 @@
-:host {
+/* :host {
         display: contents;
+} */
+
+.main-panel{
+    margin:20px 20px;
+}
+
+.title{
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+ul.custom-menu {
+  display: flex;          /* ← flex */
+  height: 100%;           /* ← h-full */
+}
+
+/* Asegurar que las columnas se expandan */
+.flex-1 {
+  flex: 1 1 0%;
+  min-width: 0; /* Importante para que no se desborde */
+}
+
+/* Para enlaces responsivos */
+.footer-column a {
+  display: block;
+  width: 100%;
+  padding: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
