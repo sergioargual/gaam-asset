@@ -1,12 +1,12 @@
-﻿DROP TABLE IF EXISTS asset_exchance; 
+﻿DROP TABLE IF EXISTS asset_exchange; 
 
-CREATE TABLE asset_exchance
+CREATE TABLE asset_exchange
 (
-	asset_exchance_id numeric(10) NOT NULL,
+	asset_exchange_id numeric(10) NOT NULL,
 	asset_id numeric(10) NOT NULL,
-	equity_exchance_quantity numeric(10),
+	equity_exchange_quantity numeric(10),
 	datetime_exchange_update TIMESTAMPTZ NOT NULL,
 
-	CONSTRAINT asset_exchance_id PRIMARY KEY (asset_exchance_id),
+	CONSTRAINT asset_exchange_id PRIMARY KEY (asset_exchange_id),
 	FOREIGN KEY (asset_id) REFERENCES asset(asset_id) ON DELETE CASCADE
 );

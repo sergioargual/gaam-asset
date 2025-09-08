@@ -1,0 +1,14 @@
+SELECT
+	shareholder_id,
+	share_type_id,
+	SUM(share_exchange_quantity) as total_own_share
+FROM(
+		
+	SELECT h.shareholder_id,  h.shareholder_first_name, e.share_exchange_quantity, e.share_type_id 
+	FROM shareholder h
+	INNER JOIN share_exchange e
+	ON e.shareholder_id = h.shareholder_id
+	where e.share_exchange_quantity is not null
+)
+GROUP BY shareholder_id, share_type_id
+	
