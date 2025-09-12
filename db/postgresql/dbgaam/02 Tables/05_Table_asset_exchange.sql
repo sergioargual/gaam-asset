@@ -9,4 +9,5 @@ CREATE TABLE asset_exchange
 
 	CONSTRAINT asset_exchange_id PRIMARY KEY (asset_exchange_id),
 	FOREIGN KEY (asset_id) REFERENCES asset(asset_id) ON DELETE CASCADE
+
 );

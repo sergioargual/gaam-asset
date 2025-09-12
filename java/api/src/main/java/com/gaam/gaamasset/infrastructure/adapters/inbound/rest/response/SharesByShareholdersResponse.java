@@ -15,5 +15,5 @@ public class SharesByShareholdersResponse {
     
     /** List of shares amount by shareholder. */
     @Schema(description = "List of shares amount by shareholder")
-    private List<SharesByShareholderResponse> sharesByShareholderList;
+    private List<SharesByShareholderResponse> sharesByShareholderResponseList;
 }

@@ -34,6 +34,6 @@ public interface ShareDataRestControllerAdapter {
     @GetMapping(
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<SharesByShareholdersResponse> getSharesByShareholder();
+    ResponseEntity<SharesByShareholdersResponse> getSharesByShareholder() throws Exception;
     
 }

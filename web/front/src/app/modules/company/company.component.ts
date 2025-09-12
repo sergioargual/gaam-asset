@@ -4,6 +4,8 @@ import { TranslateService } from "@ngx-translate/core";
 import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { Shareholder } from "../../models/Shareholder";
+import { CompanyService } from "../../services/company.service";
 
 
 @Component({
@@ -21,7 +23,7 @@ export default class CompanyComponent implements AfterViewInit{
   headersShareType : any[] = [];
   headersShareholders : any[] = [];
   shareTypeList: any[] = []; 
-  shareholdersList: any[] = []; 
+  shareholdersList: Shareholder[] = []; 
   datasets: any[] = [];
   labels: any[] = [];
   data: any[] = [];
@@ -58,7 +60,7 @@ export default class CompanyComponent implements AfterViewInit{
     }
   }
 
-  constructor() {
+  constructor( private companyService: CompanyService) {
 
     Chart.register(...registerables);
 
@@ -73,8 +75,8 @@ export default class CompanyComponent implements AfterViewInit{
     this.headersShareholders = [
       { cod: 'name', desc: 'Nombre' },
       { cod: 'shares', desc: 'Acciones' },
-      { cod: 'percentage', desc: 'Porcentaje' },
-      { cod: 'valuation', desc: 'Valoración' }
+      { cod: 'legal entity', desc: 'Persona Jurídica' },
+      // { cod: 'valuation', desc: 'Valoración' }
     ];
 
     this.getData();
@@ -99,12 +101,12 @@ export default class CompanyComponent implements AfterViewInit{
         companyOwnedShares: 300
       }
     ]
-    /*
-    this.shareholdersService.getShareholders().subscribe((response: any) => {
-      this.shareholdersList = response.shareholders;
+    
+    this.companyService.getShareholders().subscribe((response: any) => {
+      this.shareholdersList = response.sharesByShareholderResponseList;
       this.dataLoaded=true;
     })
-    */
+    /*
     this.shareholdersList = [
       {
         name: "Sergio González Acosta",
@@ -125,6 +127,7 @@ export default class CompanyComponent implements AfterViewInit{
         valuation: 5000
       }
     ]
+    */
 
     // this.datasets = [
     //   {

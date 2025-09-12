@@ -1,45 +1,20 @@
 {
     "sharesByShareholder": [
 		{
-			
 			"shareholderId": 3,
 			"firstName": "González Acosta Sociedad Patrimonial S.L.",
 			"surname1": "",
 			"surname2": "",
-			"shareType": [
-				{
-					"shareTypeId": 0,
-					"shareName": "tipo A",
-					"voteRight": 1,
-					"totalAmount": 280
-				},
-				{
-					"shareTypeId": 1,
-					"shareName": "tipo B",
-					"voteRight": 2,
-					"totalAmount": 490
-				}
-			]
+			"totalAmount": 280,
 			"isLegalEntity": true
-			
 		},
 		{
-			
 			"shareholderId": 0,
 			"firstName": "Sergio",
 			"surname1": "González",
 			"surname2": "Acosta",
-			"shareType": [
-				{
-					"shareTypeId": 0,
-					"shareName": "tipo A",
-					"voteRight": 1,
-					"totalAmount": 900
-				}
-			]
+			"totalAmount": 900,
 			"isLegalEntity": null
-			
-		}
-		
+		}	
 	]
 }
