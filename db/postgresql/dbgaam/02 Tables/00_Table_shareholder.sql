@@ -7,6 +7,10 @@ CREATE TABLE shareholder
 	surname_1 VARCHAR(250),
 	surname_2 VARCHAR(250),
 	email VARCHAR(250),
+	is_legal_entity bool NULL,
   	CONSTRAINT shareholder_pk PRIMARY KEY (shareholder_id)
+	
 
 );
+
+

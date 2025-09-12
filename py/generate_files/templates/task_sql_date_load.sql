@@ -1,0 +1,3 @@
+DECLARE v_date DATE DEFAULT DATE("$(vFecha)");
+SELECT 	
+	FORMAT_DATE("%F", v_date) AS DATE_LOAD;

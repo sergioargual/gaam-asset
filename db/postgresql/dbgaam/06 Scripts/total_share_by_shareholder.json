@@ -1,0 +1,20 @@
+{
+    "sharesByShareholder": [
+		{
+			"shareholderId": 3,
+			"firstName": "González Acosta Sociedad Patrimonial S.L.",
+			"surname1": "",
+			"surname2": "",
+			"totalAmount": 280,
+			"isLegalEntity": true
+		},
+		{
+			"shareholderId": 0,
+			"firstName": "Sergio",
+			"surname1": "González",
+			"surname2": "Acosta",
+			"totalAmount": 900,
+			"isLegalEntity": null
+		}	
+	]
+}

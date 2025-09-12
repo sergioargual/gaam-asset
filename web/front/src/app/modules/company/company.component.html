@@ -59,9 +59,8 @@
                     <tr>
                         <th *ngFor = "let column of headersShareholders"
                         [ngClass]="{'text-center': column.cod === 'name' 
-                            || column.cod === 'shares' 
-                            || column.cod === 'percentage' 
-                            || column.cod === 'valuation'
+                            || column.cod === 'shares'  
+                            || column.cod === 'legal entity'
                             }">
                             {{column.desc}}
                         </th>
@@ -70,15 +69,13 @@
                 <tbody>  
                     <tr *ngFor = "let row of shareholdersList">
 
-                        <td>{{ row.name || '-' }}</td>
+                        <td>{{ row.firstName }}</td>
 
-                        <td>{{ row.shares || '-' }}</td>
+                        <td>{{ row.totalAmount }}</td>
+
+                        <td>{{ row.isLegalEntity }}</td>
                         
-
-                        <td>{{ row.percentage || '-' }}</td>
-                        
-
-                        <td>{{ row.valuation || '-' }}</td>
+                        <!-- <td>{{ row.valuation || '-' }}</td> -->
                     </tr>
                 </tbody>
                 <tbody *ngIf="shareholdersList != undefined && shareholdersList.length == 0">
