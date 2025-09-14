@@ -1,11 +1,11 @@
 {
     "navigation": {
-        "title": "Sociedad Patrimonial",
+        "title": "GAAM",
         "company": "Empresa",
         "assets": {
             "main": "Activos",                   
-            "variableIncome": "Renta Variable",
-            "fixedIncome": "Renta Fija"
+            "variableIncome": "Variables",
+            "fixedIncome": "Fijos"
         },
             "documents": "Documentos",
             "control-panel": "Panel de Control",

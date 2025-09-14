@@ -3,7 +3,7 @@
      routerLink="/" 
      alt="logo sociedad patrimonial" 
      src="../../../assets/images/logo_transparente.png">
-    <!-- <div class="app-name cursor-pointer uppercase" routerLink="/">{{ "navigation.title"  | translate}}</div>  -->
+    <div class="app-name cursor-pointer uppercase" routerLink="/">{{ "navigation.title"  | translate}}</div>
     <nav class="pl-2 pr-2 menu-nav">
         <ul class="custom-menu">
             <li routerLink="/company" routerLinkActive="active" class="menu-text">
@@ -14,11 +14,11 @@
               <i *ngIf="!assetsShow" class="fa-solid fa-caret-down"></i>
               <i *ngIf="assetsShow" class="fa-solid fa-caret-up"></i>
                 <ul *ngIf="assetsShow" class="submenu">
-                    <li  routerLink="/assets/income/variable" routerLinkActive="active" class="menu-text">
-                      {{ "navigation.assets.variableIncome" | translate }}
-                    </li>
                     <li  routerLink="/assets/income/fix" routerLinkActive="active" class="menu-text">
                       {{ "navigation.assets.fixedIncome" | translate }}
+                    </li>
+                    <li  routerLink="/assets/income/variable" routerLinkActive="active" class="menu-text">
+                      {{ "navigation.assets.variableIncome" | translate }}
                     </li>
                 </ul>
             </li>
