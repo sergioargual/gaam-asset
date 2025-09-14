@@ -32,12 +32,10 @@ export class TopBarComponent {
   }
 
   
-  isCompanyActive() {
+  isAssetsActive() {
     const currentPath = this.router.url;
-    return currentPath.startsWith('/company');
+    return currentPath.startsWith('/assets');
   }
 }
-function ngOnInit() {
-  throw new Error('Function not implemented.');
-}
+
 

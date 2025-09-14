@@ -3,8 +3,10 @@
 
         <app-hero-section></app-hero-section>
 
-        <div class="flex justify-between">
-            <div class="title">{{"share.value" | translate}}</div>
+        <div class="header-filters">
+            <div class="flex justify-between">
+                <div class="title">{{"share.value" | translate }}</div>
+            </div>
         </div>
         <div class="table-panel">
             <div class="chart-wrapper">
@@ -12,8 +14,10 @@
             </div>
         </div>
 
-        <div class="flex justify-between">
-            <div class="title">{{"share.class" | translate}}</div>
+        <div class="header-filters">
+            <div class="flex justify-between">
+                <div class="title">{{"share.class" | translate }}</div>
+            </div>
         </div>
         <div class="table-panel">
             <table class="default-table">
@@ -45,14 +49,16 @@
                         <td>{{ row.companyOwnedShares || '-' }}</td>
                     </tr>
                 </tbody>
-                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0 && dataLoaded">
+                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>
         </div>
 
-        <div class="flex justify-between">
-            <div class="title">{{"share.shareholders" | translate}}</div>
+        <div class="header-filters">
+            <div class="flex justify-between">
+                <div class="title">{{"share.shareholders" | translate }}</div>
+            </div>
         </div>
         <div class="table-panel">
             <table class="default-table">

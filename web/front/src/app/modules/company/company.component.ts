@@ -76,17 +76,4 @@ export default class CompanyComponent implements AfterViewInit{
     }
   }
 
-  // private getDefaultHeaders() {
-  //   return [
-  //     { cod: 'share type', desc: 'Tipo de acción' },
-  //     { cod: 'vote', desc: 'Voto' },
-  //     { cod: 'quantity', desc: 'Cantidad' },
-  //     { cod: "name", desc: "Nombre" },
-  //     { cod: "shares", desc: "Acciones" },
-  //     { cod: "legal entity", desc: "Persona Jurídica" },
-  //     { cod: "free-float", desc: "Flotante" },
-  //     { cod: "company-owned shares", desc: "Autocartera" }
-  //   ];
-  // }
-
 }

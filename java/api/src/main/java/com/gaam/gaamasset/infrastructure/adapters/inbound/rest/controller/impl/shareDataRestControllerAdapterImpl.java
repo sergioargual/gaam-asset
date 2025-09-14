@@ -75,7 +75,7 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
     @Override
     public ResponseEntity<SharesByShareholdersResponse> getShareInfo() throws Exception {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSharesInfo'");
+        return null;
     }
 
 }
