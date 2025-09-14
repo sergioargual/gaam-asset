@@ -13,6 +13,24 @@
             "news": "Noticias",
             "dashboard": "Dashboard"
     },
+    "headers": {
+        "company": [
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "shares", "desc": "Acciones" },
+            { "cod": "legal entity", "desc": "Persona Jurídica" },
+            { "cod": "share type", "desc": "Tipo Acción" },
+            { "cod": "vote", "desc": "Voto" },
+            { "cod": "quantity", "desc": "Cantidad" },
+            { "cod": "free-float", "desc": "Flotante" },
+            { "cod": "company-owned shares", "desc": "Autocartera" }
+        ]
+    },
+
+    "share":{
+        "value": "Valor de la Acción" ,
+        "class": "Clase de Acciones",
+        "shareholders": "Accionistas"
+    },
 
 
     "filters": {
@@ -37,41 +55,6 @@
         "accepted": "Aceptada",
         "rejected": "Rechazada",
         "pending": "Pendiente"
-    },
-    "headers": {
-        "buckets": [
-            { "cod":"desc", "desc":"Descripción" }, 
-            { "cod":"project", "desc":"Proyecto" }, 
-            { "cod":"bucket", "desc":"Bucket" }, 
-            { "cod":"path", "desc":"Ruta" }
-        ],
-        "drives": [
-            { "cod":"desc", "desc":"Descripción" }, 
-            { "cod":"folderId", "desc":"Carpeta ID" }
-        ],
-        "tasks": [
-        { "cod":"taskName", "desc":"Nombre" },
-        { "cod":"gcpProjectId", "desc":"Descripción" },
-        { "cod":"generation", "desc":"Generación" },
-        { "cod":"exportFormat", "desc":"Formato" },
-        { "cod":"email", "desc":"Correo" },
-        { "cod":"bucket", "desc":"Bucket" },
-        { "cod":"drive", "desc":"Drive" },
-        { "cod":"taskState", "desc":"Estado" }
-        ],        
-        "sql": [
-            { "cod":"tableCode", "desc":"Código Tabla" }, 
-            { "cod":"sql", "desc":"Sentencia SQL" },
-            { "cod":"type", "desc": "Tipo"}
-        ],
-        "taskExecutions":[
-            {"cod": "executionDate", "desc":"Fecha Solicitud"},
-            {"cod": "applicantId", "desc":"Solicitante"},
-            {"cod": "dateData", "desc":"Fecha Datos"},
-            {"cod": "store", "desc":"Almacén"},
-            {"cod": "sector", "desc":"Sector"},
-            {"cod": "state", "desc":"Estado"}
-        ]
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",

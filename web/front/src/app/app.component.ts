@@ -7,15 +7,25 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  constructor(private translate: TranslateService) {}
-  title = 'front';
-  // ngOnInit() {
-  //   // Verificar que las traducciones se cargan
-  //   this.translate.get('navigation.title').subscribe((translation: string) => {
-  //     console.log('Traducción cargada:', translation);
-  //   });
+  constructor(private translate: TranslateService) {
+
+    translate.setFallbackLang('es-ES'); 
+    console.log('Idioma fallback:', this.translate.getFallbackLang);
+
+    // 2. Intentar usar idioma del navegador
+    const browserLang = translate.getCurrentLang();
+    const availableLangs = ['es-EN', 'en-EN', 'fr-FR'];
+
+    console.log('Idiomas disponibles:', this.translate.getLangs());
+    console.log('Idioma actual:', this.translate.getCurrentLang);
     
-  //   // Verificar idioma actual
-  //   console.log('Idioma actual:', this.translate.currentLang);
-  // }
+    // 3. Usar idioma disponible o fallback
+    if (availableLangs.includes(browserLang)) {
+      translate.use(browserLang);
+    } else {
+      translate.use('es-ES'); 
+    }                   
+    
+  }
+
 }

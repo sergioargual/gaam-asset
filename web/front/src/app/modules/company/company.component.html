@@ -4,7 +4,7 @@
         <app-hero-section></app-hero-section>
 
         <div class="flex justify-between">
-            <div class="title">{{"share.value" }}</div>
+            <div class="title">{{"share.value" | translate}}</div>
         </div>
         <div class="table-panel">
             <div class="chart-wrapper">
@@ -13,14 +13,15 @@
         </div>
 
         <div class="flex justify-between">
-            <div class="title">{{"share.type" }}</div>
+            <div class="title">{{"share.class" | translate}}</div>
         </div>
         <div class="table-panel">
             <table class="default-table">
                 <thead>
                     <tr>
-                        <th *ngFor = "let column of headersShareType"
-                        [ngClass]="{'text-center': column.cod === 'shareType' 
+                        <th *ngFor="let column of headers 
+                        | columnsFilter: ['share type', 'vote', 'quantity', 'free-float', 'company-owned shares']"
+                        [ngClass]="{'text-center': column.cod === 'share type' 
                             || column.cod === 'vote' 
                             || column.cod === 'quantity' 
                             || column.cod === 'free-float'
@@ -44,20 +45,20 @@
                         <td>{{ row.companyOwnedShares || '-' }}</td>
                     </tr>
                 </tbody>
-                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
-                    <div class="no_rows">{{ "messages.no_values" }}</div>
+                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0 && dataLoaded">
+                    <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>
         </div>
 
         <div class="flex justify-between">
-            <div class="title">{{"share.shareholders" }}</div>
+            <div class="title">{{"share.shareholders" | translate}}</div>
         </div>
         <div class="table-panel">
             <table class="default-table">
                 <thead>
                     <tr>
-                        <th *ngFor = "let column of headersShareholders"
+                        <th *ngFor="let column of headers | columnsFilter: ['name', 'shares', 'legal entity']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'shares'  
                             || column.cod === 'legal entity'
@@ -79,7 +80,7 @@
                     </tr>
                 </tbody>
                 <tbody *ngIf="shareholdersList != undefined && shareholdersList.length == 0">
-                    <div class="no_rows">{{ "messages.no_values" }}</div>
+                    <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>
         </div>
