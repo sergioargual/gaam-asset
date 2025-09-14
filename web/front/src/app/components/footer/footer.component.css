@@ -1,34 +1,27 @@
-/* :host {
-        display: contents;
-} */
-
 .main-panel{
     margin:20px 20px;
 }
 
-.title{
-    font-size: 21px;
-    font-weight: 600;
-    color: var(--dark-blue);
+.footer-container {
+    width: 100%;
+    padding: 2rem 0;
 }
 
-ul.custom-menu {
-  display: flex;          /* ← flex */
-  height: 100%;           /* ← h-full */
+/* .main-panel {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+} */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 1rem; /* Espacio entre bloques */
+    width: 100%;
 }
 
-/* Asegurar que las columnas se expandan */
-.flex-1 {
-  flex: 1 1 0%;
-  min-width: 0; /* Importante para que no se desborde */
-}
-
-/* Para enlaces responsivos */
-.footer-column a {
-  display: block;
-  width: 100%;
-  padding: 4px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.footer-block {
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
