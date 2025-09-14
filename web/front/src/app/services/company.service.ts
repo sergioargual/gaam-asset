@@ -13,6 +13,10 @@ export class CompanyService {
   constructor(private http: HttpClient) {}
 
     getShareholders(): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}`);
-  }
+      return this.http.get<any>(`${this.apiUrl}/shareholder`);
+    }
+
+    getSharesTypeInfo(): Observable<any> {
+      return this.http.get<any>(`${this.apiUrl}/share-type`);
+    }
 }

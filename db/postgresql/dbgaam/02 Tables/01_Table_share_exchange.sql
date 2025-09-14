@@ -8,5 +8,7 @@ CREATE TABLE share_exchange
 	datetime_update TIMESTAMPTZ NOT NULL,
 
 	CONSTRAINT share_exchange_pk PRIMARY KEY (share_exchange_id),
-	FOREIGN KEY (shareholder_id) REFERENCES shareholder(shareholder_id) ON DELETE CASCADE
+	FOREIGN KEY (shareholder_id) REFERENCES shareholder(shareholder_id) ON DELETE CASCADE,
+	FOREIGN KEY (share_type_id) REFERENCES share_type(share_type_id) ON DELETE CASCADE
 );
+

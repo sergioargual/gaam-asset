@@ -7,6 +7,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { Shareholder } from "../../models/Shareholder";
 import { CompanyService } from "../../services/company.service";
 import { ColumnsFilterPipe } from "../../pipes/ColumnsFilterPipe";
+import { ShareType } from "../../models/ShareType";
 
 
 @Component({
@@ -17,7 +18,7 @@ import { ColumnsFilterPipe } from "../../pipes/ColumnsFilterPipe";
 export default class CompanyComponent implements AfterViewInit{
   dataLoaded = false;
   headers : any[] = [];
-  shareTypeList: any[] = []; 
+  shareTypeList: ShareType[] = []; 
   shareholdersList: Shareholder[] = []; 
   datasets: any[] = [];
   labels: any[] = [];
@@ -47,8 +48,14 @@ export default class CompanyComponent implements AfterViewInit{
     this.dataLoaded=false; 
     this.companyService.getShareholders().subscribe((response: any) => {
       this.shareholdersList = response.sharesByShareholderResponseList;
-      this.dataLoaded=true;
     })
+
+    this.companyService.getSharesTypeInfo().subscribe((response: any) => {
+      this.shareTypeList = response.shareTypeResponses;
+    })
+
+    this.dataLoaded=true;
+
   }
 
   createChart() {

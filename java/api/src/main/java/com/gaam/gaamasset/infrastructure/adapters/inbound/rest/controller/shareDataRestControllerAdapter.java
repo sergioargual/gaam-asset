@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesTypeResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -32,7 +33,7 @@ public interface ShareDataRestControllerAdapter {
         }
     )
     @GetMapping(
-        path = "",
+        path = "/shareholder",
         produces = MediaType.APPLICATION_JSON_VALUE
     )
     ResponseEntity<SharesByShareholdersResponse> getSharesByShareholder() throws Exception;
@@ -43,15 +44,15 @@ public interface ShareDataRestControllerAdapter {
             @ApiResponse(
                 responseCode = "200",
                 description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = SharesByShareholdersResponse.class))
+                content = @Content(schema = @Schema(implementation = SharesTypeResponse.class))
             )
 
         }
     )
     @GetMapping(
-        path = "/shareInfo",
+        path = "/share-type",
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<SharesByShareholdersResponse> getShareInfo() throws Exception;
+    ResponseEntity<SharesTypeResponse> getShareInfo() throws Exception;
     
 }

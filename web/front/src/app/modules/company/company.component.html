@@ -24,12 +24,10 @@
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['share type', 'vote', 'quantity', 'free-float', 'company-owned shares']"
+                        | columnsFilter: ['share type', 'vote', 'quantity']"
                         [ngClass]="{'text-center': column.cod === 'share type' 
                             || column.cod === 'vote' 
-                            || column.cod === 'quantity' 
-                            || column.cod === 'free-float'
-                            || column.cod === 'company-owned shares'
+                            || column.cod === 'quantity'
                             }">
                             {{column.desc}}
                         </th>
@@ -38,15 +36,11 @@
                 <tbody>
                     <tr *ngFor = "let row of shareTypeList">
 
-                        <td>{{ row.shareType || '-' }}</td>
+                        <td>{{ row.name }}</td>
 
-                        <td>{{ row.vote || '-' }}</td>
+                        <td>{{ row.voteRigth }}</td>
                         
-                        <td>{{ row.quantity || '-' }}</td>
-                        
-                        <td>{{ row.freeFloat || '-' }}</td>
-
-                        <td>{{ row.companyOwnedShares || '-' }}</td>
+                        <td>{{ row.marketTotalAmount }}</td>
                     </tr>
                 </tbody>
                 <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
