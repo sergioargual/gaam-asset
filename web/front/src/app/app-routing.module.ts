@@ -34,11 +34,11 @@ export const routes: Routes = [
     loadChildren: () => import('./modules/dashboard/dashboard.module').then(m => m.DashboardModule),
     //canActivate: [AuthGuard] 
   },
-  { 
-    path: '**',
-    redirectTo: '/company',
-    pathMatch: 'full'
-  }
+  // { 
+  //   path: '**',
+  //   redirectTo: '/company',
+  //   pathMatch: 'full'
+  // }
 ];
 
 @NgModule({

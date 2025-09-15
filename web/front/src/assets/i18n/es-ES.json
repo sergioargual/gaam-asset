@@ -23,6 +23,16 @@
             { "cod": "quantity", "desc": "Cantidad" },
             { "cod": "free-float", "desc": "Flotante" },
             { "cod": "company-owned shares", "desc": "Autocartera" }
+        ],
+        "asset":[
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "description", "desc": "Descripción" },
+            { "cod": "sector", "desc": "Sector" },
+            { "cod": "isin", "desc": "ISIN" },
+            { "cod": "ticker", "desc": "Ticker" },
+            { "cod": "total_equity", "desc": "Acciones" },
+            { "cod": "market_exchange", "desc": "Mercado" },
+            { "cod": "url_web", "desc": "URL" }
         ]
     },
 

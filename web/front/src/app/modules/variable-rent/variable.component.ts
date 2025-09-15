@@ -17,5 +17,9 @@ export class VariableComponent {
   data: any[] = [];
   constructor(private translate: TranslateService){
 
+    this.translate.get('headers.asset').subscribe((data: any) => {
+      this.headers = data;
+    });
+
   }
 }
