@@ -8,6 +8,28 @@ export const routes: Routes = [
     //canActivate: [AuthGuard]  
   },
   { 
+    path: 'assets',
+    children: [
+      {
+        path: '',
+        redirectTo: 'fix',
+        pathMatch: 'full'
+      },
+      { 
+        path: 'fixRent', 
+        loadChildren: () => import('./modules/fix-rent/fix.module').then(m => m.FixModule),
+        //canActivate: [AuthGuard]
+      }, 
+      { 
+        path: 'variableRent', 
+        loadChildren: () => import('./modules/variable-rent/variable.module').then(m => m.VariableModule),
+        //canActivate: [AuthGuard]
+      }
+    ],
+    pathMatch: 'prefix',
+    //canActivate: [AuthGuard] 
+  }, 
+  { 
     path: 'dashboard', 
     loadChildren: () => import('./modules/dashboard/dashboard.module').then(m => m.DashboardModule),
     //canActivate: [AuthGuard] 
