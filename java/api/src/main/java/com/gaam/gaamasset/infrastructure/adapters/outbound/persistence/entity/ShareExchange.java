@@ -39,4 +39,9 @@ public class ShareExchange {
 	@Column(name="datetime_update")
 	private Timestamp datetimeUpdate;
 
+	@JsonBackReference
+    @ManyToOne
+	@JoinColumn(name="share_type_id")
+	private ShareType shareType;
+
 }

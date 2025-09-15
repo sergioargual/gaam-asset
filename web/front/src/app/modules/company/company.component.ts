@@ -6,23 +6,19 @@ import { Chart, registerables } from 'chart.js';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { Shareholder } from "../../models/Shareholder";
 import { CompanyService } from "../../services/company.service";
+import { ColumnsFilterPipe } from "../../pipes/ColumnsFilterPipe";
+import { ShareType } from "../../models/ShareType";
 
 
 @Component({
   selector: 'app-company',
   templateUrl: './company.component.html',
-  styleUrls: ['./company.component.css'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    HeroSectionComponent
-],
+  styleUrls: ['./company.component.css']
 })
 export default class CompanyComponent implements AfterViewInit{
   dataLoaded = false;
-  headersShareType : any[] = [];
-  headersShareholders : any[] = [];
-  shareTypeList: any[] = []; 
+  headers : any[] = [];
+  shareTypeList: ShareType[] = []; 
   shareholdersList: Shareholder[] = []; 
   datasets: any[] = [];
   labels: any[] = [];
@@ -33,6 +29,33 @@ export default class CompanyComponent implements AfterViewInit{
 
   ngAfterViewInit() {
     this.createChart();
+  }
+
+  constructor(private translate: TranslateService, private companyService: CompanyService) {
+
+    Chart.register(...registerables);
+
+    this.translate.get('headers.company').subscribe((data: any) => {
+      this.headers = data;
+    });
+
+    this.getData();
+  }
+
+
+  getData(){
+
+    this.dataLoaded=false; 
+    this.companyService.getShareholders().subscribe((response: any) => {
+      this.shareholdersList = response.sharesByShareholderResponseList;
+    })
+
+    this.companyService.getSharesTypeInfo().subscribe((response: any) => {
+      this.shareTypeList = response.shareTypeResponses;
+    })
+
+    this.dataLoaded=true;
+
   }
 
   createChart() {
@@ -58,93 +81,6 @@ export default class CompanyComponent implements AfterViewInit{
         }
       });
     }
-  }
-
-  constructor( private companyService: CompanyService) {
-
-    Chart.register(...registerables);
-
-    this.headersShareType = [
-      { cod: 'share type', desc: 'Tipo Acción' },
-      { cod: 'vote', desc: 'Voto' },
-      { cod: 'quantity', desc: 'Cantidad' },
-      { cod: 'free-float', desc: 'Flotante' },
-      { cod: 'company-owned shares', desc: 'Autocartera' }
-    ];
-
-    this.headersShareholders = [
-      { cod: 'name', desc: 'Nombre' },
-      { cod: 'shares', desc: 'Acciones' },
-      { cod: 'legal entity', desc: 'Persona Jurídica' },
-      // { cod: 'valuation', desc: 'Valoración' }
-    ];
-
-    this.getData();
-  }
-
-
-  getData(){
-
-    this.dataLoaded=false;
-    /*
-    this.shareTypeService.getShareType().subscribe((response: any) => {
-      this.shareTypeList = response.shareType;
-      this.dataLoaded=true;
-    })
-    */
-    this.shareTypeList = [
-      {
-        shareType: "Tipo A",
-        vote: 1,
-        quantity: 3000,
-        freeFloat: 150,
-        companyOwnedShares: 300
-      }
-    ]
-    
-    this.companyService.getShareholders().subscribe((response: any) => {
-      this.shareholdersList = response.sharesByShareholderResponseList;
-      this.dataLoaded=true;
-    })
-    /*
-    this.shareholdersList = [
-      {
-        name: "Sergio González Acosta",
-        shares: 1550,
-        percentage: 51.6,
-        valuation: 15500
-      },
-      {
-        name: "Alberto González Acosta",
-        shares: 500,
-        percentage: 16.7,
-        valuation: 5000
-      },
-      {
-        name: "Daniel González Acosta",
-        shares: 500,
-        percentage: 16.7,
-        valuation: 5000
-      }
-    ]
-    */
-
-    // this.datasets = [
-    //   {
-    //     label: 'Ventas 2024',
-    //     data: [65, 59, 80, 81, 65, 59, 80, 81, 65, 59, 80, 81],
-    //     backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444']
-    //   }
-    // ]
-
-    this.labels = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo',
-                  'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 
-                  'Noviembre', 'Diciembre']
-
-
-    this.data = [2.5, 4, 3, 5, 3.5, 7, 3.8, 9, 15, 11.5, 12, 20]
-
-
   }
 
 }

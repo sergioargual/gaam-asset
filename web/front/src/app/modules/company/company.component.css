@@ -34,6 +34,7 @@ i.disabled{
     max-height: calc(100vh - 300px);
     min-height: 300px;
     overflow-y: auto;
+    margin-bottom: 2rem;
 }
 .table-child{
     line-height: 1.3em;

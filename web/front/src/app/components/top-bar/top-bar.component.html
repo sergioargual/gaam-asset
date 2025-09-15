@@ -1,21 +1,24 @@
-<div class="h-10 w-full flex align-middle justify-start top-background">
-    <img class="cursor-pointer" routerLink="/" alt="logo sociedad patrimonial" src="../../../assets/images/logo_transparente.png">
-    <div class="app-name cursor-pointer uppercase" routerLink="/">{{ "navigation.title"  | translate}}</div> 
+<div class="topbar-container">
+    <img class="logo-topbar" 
+     routerLink="/" 
+     alt="logo sociedad patrimonial" 
+     src="../../../assets/images/logo_transparente.png">
+    <div class="app-name cursor-pointer uppercase" routerLink="/">{{ "navigation.title"  | translate}}</div>
     <nav class="pl-2 pr-2 menu-nav">
         <ul class="custom-menu">
             <li routerLink="/company" routerLinkActive="active" class="menu-text">
               {{ "navigation.company" | translate}}
             </li>
-            <li [class.active]="isCompanyActive()" (click)="assetsShow=!assetsShow; $event.preventDefault();" class="menu-text"> 
+            <li [class.active]="isAssetsActive()" (click)="assetsShow=!assetsShow; $event.preventDefault();" class="menu-text"> 
               {{ "navigation.assets.main" | translate }} 
               <i *ngIf="!assetsShow" class="fa-solid fa-caret-down"></i>
               <i *ngIf="assetsShow" class="fa-solid fa-caret-up"></i>
                 <ul *ngIf="assetsShow" class="submenu">
-                    <li  routerLink="/assets/income/variable" routerLinkActive="active" class="menu-text">
-                      {{ "navigation.assets.variableIncome" | translate }}
-                    </li>
-                    <li  routerLink="/assets/income/fix" routerLinkActive="active" class="menu-text">
+                    <li  routerLink="/assets/fixRent" routerLinkActive="active" class="menu-text">
                       {{ "navigation.assets.fixedIncome" | translate }}
+                    </li>
+                    <li  routerLink="/assets/variableRent" routerLinkActive="active" class="menu-text">
+                      {{ "navigation.assets.variableIncome" | translate }}
                     </li>
                 </ul>
             </li>
@@ -31,6 +34,6 @@
         <i id="logout-icon" class="fa-solid fa-user" (click)="logout()"></i>
     </div>
 </div>
-<div class="loading-bar">
+<div class="h-1.5 w-full loading-bar">
     <ng-template [ngIf]="loader.isLoading$ | async"><div class="line"></div></ng-template>
 </div>

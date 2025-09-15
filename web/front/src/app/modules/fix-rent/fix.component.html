@@ -1,0 +1,42 @@
+<div class="main-panel">
+    <div class="flex justify-between">
+        <div class="header-filters">
+            <div class="flex justify-between">
+                <div class="title">{{"asset.fix" | translate}}</div>
+            </div>
+        </div>
+        <div class="table-panel">
+            <table class="default-table">
+                <thead>
+                    <tr>
+                        <th *ngFor="let column of headers"
+                        [ngClass]="{'text-center': column.cod === 'name' 
+                            || column.cod === 'description' 
+                            || column.cod === 'sector'
+                            || column.cod === 'isin'
+                            || column.cod === 'ticker'
+                            || column.cod === 'total_equity'
+                            || column.cod === 'market_exchange'
+                            || column.cod === 'url_web'
+                            }">
+                            {{column.desc}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor = "let row of shareTypeList">
+
+                        <td>{{ row.name }}</td>
+
+                        <td>{{ row.voteRigth }}</td>
+                        
+                        <td>{{ row.marketTotalAmount }}</td>
+                    </tr>
+                </tbody>
+                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                    <div class="no_rows">{{ "messages.no_values" | translate}}</div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
