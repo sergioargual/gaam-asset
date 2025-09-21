@@ -15,7 +15,7 @@ export class FixComponent {
   datasets: any[] = [];
   labels: any[] = [];
   data: any[] = [];
-  constructor(private translate: TranslateService){
+  constructor(private translate: TranslateService) { 
 
     this.translate.get('headers.asset').subscribe((data: any) => {
       this.headers = data;

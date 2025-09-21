@@ -9,7 +9,8 @@
             <table class="default-table">
                 <thead>
                     <tr>
-                        <th *ngFor="let column of headers"
+                        <th *ngFor="let column of headers 
+                        | columnsFilter: ['name', 'description', 'isin', 'ticker', 'total_equity']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
                             || column.cod === 'sector'

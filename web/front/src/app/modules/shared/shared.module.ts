@@ -6,11 +6,12 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { CustomTranslateLoader, HttpLoaderFactory } from '../../core/CustomTranslateLoader';
+import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
 
 
 @NgModule({
   declarations: [
-
+    ColumnsFilterPipe
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -26,6 +27,7 @@ import { CustomTranslateLoader, HttpLoaderFactory } from '../../core/CustomTrans
     })
   ],
   exports: [
+    ColumnsFilterPipe
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })
