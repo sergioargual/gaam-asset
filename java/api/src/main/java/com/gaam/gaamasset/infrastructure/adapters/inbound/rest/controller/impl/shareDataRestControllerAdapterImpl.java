@@ -1,7 +1,6 @@
 package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.impl;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
@@ -19,10 +18,6 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.ShareTyp
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesTypeResponse;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Shareholder;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.ShareExchangeJpaRepository;
-
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

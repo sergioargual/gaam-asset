@@ -1,9 +1,17 @@
-{
-    "properties": [
-        {
-            "name": "api.endpoints.dataManagement.mapping",
-            "type": "java.lang.String",
-            "description": "A description for 'api.endpoints.dataManagement.mapping'"
-        }
-    ]
-}
+{"properties": [
+  {
+    "name": "api.endpoints.dataManagement.mapping",
+    "type": "java.lang.String",
+    "description": "A description for 'api.endpoints.dataManagement.mapping'"
+  },
+  {
+    "name": "api.endpoints.assetDataManagement.mapping",
+    "type": "java.lang.String",
+    "description": "A description for 'api.endpoints.assetDataManagement.mapping'"
+  },
+  {
+    "name": "api.endpoints.shareDataManagement.mapping",
+    "type": "java.lang.String",
+    "description": "A description for 'api.endpoints.shareDataManagement.mapping'"
+  }
+]}

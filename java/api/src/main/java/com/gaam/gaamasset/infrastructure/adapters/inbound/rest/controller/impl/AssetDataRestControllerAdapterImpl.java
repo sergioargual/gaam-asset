@@ -21,13 +21,13 @@ import lombok.extern.slf4j.Slf4j;
 public class AssetDataRestControllerAdapterImpl implements AssetDataRestControllerAdapter{
 
     @Override
-    public ResponseEntity<SharesByShareholdersResponse> getFixAssets() throws Exception {
+    public ResponseEntity<SharesByShareholdersResponse> getFixAssets() {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
-    public ResponseEntity<SharesByShareholdersResponse> getVariableAssets() throws Exception {
+    public ResponseEntity<SharesByShareholdersResponse> getVariableAssets() {
         // TODO Auto-generated method stub
         return null;
     }
