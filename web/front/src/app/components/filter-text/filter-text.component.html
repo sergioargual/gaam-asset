@@ -1,0 +1,8 @@
+<form class="example-form mb-2">
+    <mat-form-field  appearance="outline" class="example-full-width">
+      <!-- <mat-label>Introduce una Descripción</mat-label> -->
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput placeholder="{{label}}" [formControl]="textFilter" (keyup.enter)="onFilter(textFilter.value!)" (blur)="isEqualSearch(textFilter.value!)">
+      <!-- <mat-error *ngIf="email.invalid">Debe ser un email</mat-error> --> 
+    </mat-form-field>
+</form>

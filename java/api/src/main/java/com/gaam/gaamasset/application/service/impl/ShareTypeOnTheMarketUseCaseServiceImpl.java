@@ -29,6 +29,8 @@ public class ShareTypeOnTheMarketUseCaseServiceImpl implements ShareTypeUseCaseS
 
         for(ShareType shareType : shareTypeRepositoryPort.findAllSharesType()){
 
+            log.info("[INFO] Processing Share Type: {}", shareType.getShareTypeName());
+
             ShareInfoOnTheMarketEntity shareInfoEntity =
             ShareInfoOnTheMarketEntity.builder()
                     .Name(shareType.getShareTypeName())
@@ -37,8 +39,11 @@ public class ShareTypeOnTheMarketUseCaseServiceImpl implements ShareTypeUseCaseS
                     .build();
 
             shareInfoEntities.add(shareInfoEntity);
+
+            log.info("[INFO] Share Info Entity: {}", shareInfoEntity);
             
         }
+        log.info("[INFO] Total Share Info Entities: {}", shareInfoEntities.size());
 
         return shareInfoEntities;
     }

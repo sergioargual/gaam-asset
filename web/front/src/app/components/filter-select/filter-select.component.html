@@ -1,0 +1,7 @@
+<div class="filters">
+    <label class="input-label">{{ label }}</label>
+    <select class="select-store uppercase" [(ngModel)]="selectedValue" (change)="onSelectChange()">
+        <option *ngIf="allOption" value=0>{{ "filters.all_m" | translate }}</option>
+        <option *ngFor="let option of options" [value]=option.value>{{option.label}}</option>
+    </select>
+</div>
