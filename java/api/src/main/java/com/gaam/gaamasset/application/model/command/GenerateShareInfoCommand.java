@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @NoArgsConstructor
-public class GenerateShareInfoCommand extends CommandBase<GenerateShareInfoRequestMessage>{
+public class GenerateShareInfoCommand extends CommandBase<GenerateShareInfoRequestMessage> {
     
     private static final long serialVersionUID = -32805634334048648L;
 }

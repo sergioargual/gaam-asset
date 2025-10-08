@@ -1,13 +1,34 @@
 package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.impl;
 
+import java.io.Serializable;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
+import com.gaam.gaamasset.application.model.command.GenerateTotalSharesCommand;
+import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
+import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
+import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
+import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
+import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
+import com.gaam.gaamasset.application.ports.inbound.ShareholderUseCaseServicePort;
+import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.AssetDataRestControllerAdapter;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.AssetsMapper;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.SharesMapper;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
+import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
+import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
+import com.gaam.gaamasset.infrastructure.configuration.platform.ResponseEntityBuilder;
 
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,12 +41,50 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class AssetDataRestControllerAdapterImpl implements AssetDataRestControllerAdapter{
 
+    private final JacksonSerializer<Serializable> jacksonSerializer;
+    private final UuidProvider uuidProvider;
+    private final AssetsMapper assetsMapper;
+    private final AssetUseCaseServicePort assetUseCaseServicePort;
+    private final ResponseEntityBuilder<FixAssetsResponse, String> fixAssetsResponseEntityBuilder;
+
+    /**
+     * @return ResponseEntity<FixAssetsResponse>
+     */
     @Override
-    public ResponseEntity<SharesByShareholdersResponse> getFixAssets() {
-        // TODO Auto-generated method stub
-        return null;
+    public ResponseEntity<FixAssetsResponse> getFixAssets() {
+        
+        log.info("[START] AssetDataRestControllerAdapterImpl.getFixAssets");
+
+        GenerateFixAssetsCommand command = 
+            new CommandBuilderImpl<GenerateFixAssetsCommand, GenerateFixAssetsRequestMessage>()
+                .fromClass(GenerateFixAssetsCommand.class)
+                .withMessage(assetsMapper.fixAssetsRequestToCommandMessage("null"))
+                .withId(uuidProvider.generateUuid())
+                .build();
+        
+        GetFixAssetsEvent domainEvent = assetUseCaseServicePort.handle(command);
+
+        List<FixAssetResponse> fixAssetsResponse =
+            domainEvent.getMessage().getFixAssetEntities().stream().map(assetsMapper::fixAssetsRequestToResponse).collect(Collectors.toList());
+
+        FixAssetsResponse responseBody = 
+            FixAssetsResponse.builder()
+            .id(domainEvent.getId().toString())
+            .fixAssetResponses(fixAssetsResponse)
+            .build();
+
+        ResponseEntity<FixAssetsResponse> response = fixAssetsResponseEntityBuilder.buildGetMappingResponse(responseBody);
+
+
+        log.info("[END] AssetDataRestControllerAdapterImpl.getFixAssets - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
+
+        return response;
     }
 
+    /**
+     * @return ResponseEntity<SharesByShareholdersResponse>
+     */
     @Override
     public ResponseEntity<SharesByShareholdersResponse> getVariableAssets() {
         // TODO Auto-generated method stub

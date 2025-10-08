@@ -1,0 +1,25 @@
+package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
+import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
+import com.gaam.gaamasset.domain.entity.FixAssetEntity;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
+
+@Mapper(componentModel = "spring")
+public interface AssetsMapper {
+
+    @Mapping(target = "id", ignore = true)
+    GenerateFixAssetsRequestMessage fixAssetsRequestToCommandMessage(String request);
+
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "description", source = "description")
+    @Mapping(target = "isin", source = "isin")
+    @Mapping(target = "ticker", source = "ticker")
+    @Mapping(target = "shares", source = "shares")
+    FixAssetResponse fixAssetsRequestToResponse(FixAssetEntity fixAssetEntity);
+
+}

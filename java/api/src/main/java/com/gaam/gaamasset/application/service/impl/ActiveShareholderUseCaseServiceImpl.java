@@ -3,13 +3,9 @@ package com.gaam.gaamasset.application.service.impl;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
-
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
-import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import com.gaam.gaamasset.application.mapper.GenerateSharesMapper;

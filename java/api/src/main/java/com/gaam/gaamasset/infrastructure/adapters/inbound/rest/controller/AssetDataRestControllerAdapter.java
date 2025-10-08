@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,7 +24,7 @@ public interface AssetDataRestControllerAdapter {
             @ApiResponse(
                 responseCode = "200",
                 description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = SharesByShareholdersResponse.class))
+                content = @Content(schema = @Schema(implementation = FixAssetsResponse.class))
             )
 
         }
@@ -32,7 +33,7 @@ public interface AssetDataRestControllerAdapter {
         path = "/fixed-asset",
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<SharesByShareholdersResponse> getFixAssets() throws Exception;
+    ResponseEntity<FixAssetsResponse> getFixAssets() throws Exception;
 
 
     @Operation(

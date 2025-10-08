@@ -9,7 +9,6 @@ import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.ShareInfoOnTheMarketEntity;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.ShareTypeResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesTypeResponse;
 
 @Mapper(componentModel = "spring")
 public interface SharesMapper {

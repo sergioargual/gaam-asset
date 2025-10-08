@@ -91,7 +91,10 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
     }
 
 
-
+    /**
+     * @return ResponseEntity<SharesTypeResponse>
+     * @throws Exception 
+     */
     @Override
     public ResponseEntity<SharesTypeResponse> getShareInfo() throws Exception {
         
