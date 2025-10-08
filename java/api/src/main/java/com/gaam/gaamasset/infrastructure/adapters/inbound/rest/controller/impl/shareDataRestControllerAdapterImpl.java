@@ -12,8 +12,11 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gaam.gaamasset.application.model.command.GenerateShareInfoCommand;
 import com.gaam.gaamasset.application.model.command.GenerateTotalSharesCommand;
 import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
+import com.gaam.gaamasset.application.model.event.GetSharesInfoEvent;
+import com.gaam.gaamasset.application.model.message.GenerateShareInfoRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
 import com.gaam.gaamasset.application.ports.inbound.ShareTypeUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.inbound.ShareholderUseCaseServicePort;
@@ -47,7 +50,8 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
     private final JacksonSerializer<Serializable> jacksonSerializer;
     private final SharesMapper sharesMapper;
     private final UuidProvider uuidProvider;
-    private final ResponseEntityBuilder<SharesByShareholdersResponse, String> responseEntityBuilder;
+    private final ResponseEntityBuilder<SharesByShareholdersResponse, String> sharesByShareholdersResponseEntityBuilder;
+    private final ResponseEntityBuilder<SharesTypeResponse, String> sharesTypeResponseEntityBuilder;
 
     /**
      * @return ResponseEntity<SharesByShareholdersResponse>
@@ -61,14 +65,14 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
         GenerateTotalSharesCommand command = 
             new CommandBuilderImpl<GenerateTotalSharesCommand, GenerateSharesByShareholderRequestMessage>()
                 .fromClass(GenerateTotalSharesCommand.class)
-                .withMessage(sharesMapper.toCommandMessage("null"))
+                .withMessage(sharesMapper.sharesByShareholderRequestToCommandMessage("null"))
                 .withId(uuidProvider.generateUuid())
                 .build();
         
         GetSharesByShareholderEvent domainEvent = shareholderUseCaseServicePort.handle(command);
 
         List<SharesByShareholderResponse> sharesByShareholdersResponse =
-            domainEvent.getMessage().getActiveShareholderList().stream().map(sharesMapper::entityToResponse).collect(Collectors.toList());
+            domainEvent.getMessage().getActiveShareholderList().stream().map(sharesMapper::activeShareholderEntityToResponse).collect(Collectors.toList());
 
         SharesByShareholdersResponse responseBody = 
             SharesByShareholdersResponse.builder()
@@ -76,7 +80,7 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
             .sharesByShareholderResponseList(sharesByShareholdersResponse)
             .build();
 
-        ResponseEntity<SharesByShareholdersResponse> response = responseEntityBuilder.buildGetMappingResponse(responseBody);
+        ResponseEntity<SharesByShareholdersResponse> response = sharesByShareholdersResponseEntityBuilder.buildGetMappingResponse(responseBody);
 
 
         log.info("[END] ShareDataRestControllerAdapterImpl.getSharesByShareholder - Response: {}",
@@ -91,42 +95,34 @@ public class ShareDataRestControllerAdapterImpl implements ShareDataRestControll
     @Override
     public ResponseEntity<SharesTypeResponse> getShareInfo() throws Exception {
         
-        log.info("[INFO] Starting execution");
+        log.info("[START] ShareDataRestControllerAdapterImpl.getShareInfo");
 
-        List<ShareInfoOnTheMarketEntity> shareInfoOnTheMarketEntities = 
-            shareTypeUseCaseServicePort.getSharesInfo();
-
-        if(shareInfoOnTheMarketEntities != null){
-
-            log.info("[INFO] Share Info List Size: {}", shareInfoOnTheMarketEntities.size());
-
-            List<ShareTypeResponse> sharesInfoResponse =
-            shareInfoOnTheMarketEntities.stream().map(this::shareInfoToResponse).collect(Collectors.toList());
-
-            SharesTypeResponse wrapper = 
-                SharesTypeResponse.builder()
-                .shareTypeResponses(sharesInfoResponse)
+        GenerateShareInfoCommand command = 
+            new CommandBuilderImpl<GenerateShareInfoCommand, GenerateShareInfoRequestMessage>()
+                .fromClass(GenerateShareInfoCommand.class)
+                .withMessage(sharesMapper.shareInfoRequestToCommandMessage("null"))
+                .withId(uuidProvider.generateUuid())
                 .build();
 
-            log.info("[INFO] Finishing execution"); 
-            return ResponseEntity.ok(wrapper);
+        GetSharesInfoEvent domainEvent = shareTypeUseCaseServicePort.handle(command);
 
-        }
+        List<ShareTypeResponse> sharesInfoResponse =
+            domainEvent.getMessage().getShareInfoOnTheMarketEntities().stream().map(sharesMapper::shareInfoOnTheMarketEntityToResponse).collect(Collectors.toList());
 
-        log.warn("[WARN] No data found. Share Info List is {}", shareInfoOnTheMarketEntities);
-        log.info("[INFO] Finishing execution"); 
+        SharesTypeResponse responseBody = 
+            SharesTypeResponse.builder()
+            .id(domainEvent.getId().toString())
+            .shareTypeResponses(sharesInfoResponse)
+            .build();
 
-        return null;
+        ResponseEntity<SharesTypeResponse> response = sharesTypeResponseEntityBuilder.buildGetMappingResponse(responseBody);
 
-    }
+        
+        log.info("[END]  ShareDataRestControllerAdapterImpl.getShareInfo - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
 
-    /** mapper */
-    private ShareTypeResponse shareInfoToResponse(ShareInfoOnTheMarketEntity entity){
-        return ShareTypeResponse.builder()
-        .Name(entity.getName())
-        .voteRigth(entity.getVoteRigth())
-        .marketTotalAmount(entity.getMarketTotalAmount())
-        .build();
+        return response;
+
     }
 
 }

@@ -63,7 +63,7 @@ public class ActiveShareholderUseCaseServiceImpl implements ShareholderUseCaseSe
         log.info("[INFO] Active Shareholder List Size: {}", activeShareholderEntities.size());
 
         GenerateSharesByShareholderMessage eventMessage = 
-            generateSharesMapper.toEventMessage(command.getMessage(), activeShareholderEntities);
+            generateSharesMapper.sharesByShareholderRequestToEventMessage(command.getMessage(), activeShareholderEntities);
 
         GetSharesByShareholderEvent domainEvent = 
             new DomainEventBuilderImpl<GetSharesByShareholderEvent, GenerateSharesByShareholderMessage>()

@@ -14,5 +14,5 @@ import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 /** ShareholderUseCaseServicePort */
 public interface ShareholderUseCaseServicePort {
  
-    GetSharesByShareholderEvent handle(@Valid @NotNull final GenerateTotalSharesCommand command);
+    public GetSharesByShareholderEvent handle(@Valid @NotNull final GenerateTotalSharesCommand command);
 }

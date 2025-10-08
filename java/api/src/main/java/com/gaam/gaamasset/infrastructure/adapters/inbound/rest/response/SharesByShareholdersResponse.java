@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(description = "Request for data recovery of the number of shares per shareholder")
-public class SharesByShareholdersResponse implements Dto<String>{
+public class SharesByShareholdersResponse implements Dto<String> {
     
     private static final long serialVersionUID = 134235236234634L;
 

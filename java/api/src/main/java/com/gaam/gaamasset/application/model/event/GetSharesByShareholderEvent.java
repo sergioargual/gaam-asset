@@ -1,7 +1,6 @@
 package com.gaam.gaamasset.application.model.event;
 
 import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
 import com.gaam.gaamasset.infrastructure.configuration.event.DomainEventBase;
 
 import lombok.Data;

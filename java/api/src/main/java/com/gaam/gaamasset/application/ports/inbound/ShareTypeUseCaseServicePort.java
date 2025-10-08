@@ -1,15 +1,16 @@
 package com.gaam.gaamasset.application.ports.inbound;
 
-import java.util.List;
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 
 import org.springframework.validation.annotation.Validated;
 
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
-import com.gaam.gaamasset.domain.entity.ShareInfoOnTheMarketEntity;
+import com.gaam.gaamasset.application.model.command.GenerateShareInfoCommand;
+import com.gaam.gaamasset.application.model.event.GetSharesInfoEvent;
 
 @Validated
 public interface ShareTypeUseCaseServicePort {
    
-    public List<ShareInfoOnTheMarketEntity> getSharesInfo();
+    public GetSharesInfoEvent handle(@Valid @NotNull final GenerateShareInfoCommand command);
 
 }

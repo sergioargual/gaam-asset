@@ -10,7 +10,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class ShareInfoOnTheMarketEntity {
 
-    private String Name;
+    private String name;
     private int voteRigth;
 	private Integer marketTotalAmount;
 
