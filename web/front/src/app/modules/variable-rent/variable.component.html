@@ -10,8 +10,8 @@
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['name', 'description', 'isin', 'ticker',
-                         'total_equity', 'market_exchange', 'url_web']"
+                        | columnsFilter: ['name', 'description', 'sector', 'isin', 'ticker',
+                        'market_exchange', 'url_web']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
                             || column.cod === 'sector'
@@ -26,16 +26,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor = "let row of shareTypeList">
+                    <tr *ngFor = "let row of variableAssetList">
 
                         <td>{{ row.name }}</td>
 
-                        <td>{{ row.voteRigth }}</td>
+                        <td>{{ row.description }}</td>
                         
-                        <td>{{ row.marketTotalAmount }}</td>
+                        <td>{{ row.sector }}</td>
+
+                        <td>{{ row.isin }}</td>
+
+                        <td>{{ row.ticker }}</td>
+
+                        <td>{{ row.marketExchange }}</td>
+
+                        <td>
+                            <a [href]="row.urlWeb" target="_blank" rel="noopener noreferrer">
+                                {{ row.urlWeb }}
+                            </a>
+                        </td>
                     </tr>
                 </tbody>
-                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                <tbody *ngIf="variableAssetList != undefined && variableAssetList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>

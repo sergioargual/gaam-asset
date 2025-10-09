@@ -7,13 +7,11 @@ import org.mapstruct.Mapping;
 
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
-import com.gaam.gaamasset.application.model.message.GenerateShareInfoMessage;
 import com.gaam.gaamasset.application.model.message.GenerateShareInfoRequestMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
+import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsMessage;
+import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
-import com.gaam.gaamasset.domain.entity.ShareInfoOnTheMarketEntity;
+import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 
 @Mapper(componentModel = "spring")
 public interface GenerateAssetsMapper {
@@ -23,8 +21,8 @@ public interface GenerateAssetsMapper {
         GenerateFixAssetsRequestMessage message,
         List<FixAssetEntity> list);
 
-    @Mapping(target = "shareInfoOnTheMarketEntities", source = "list")
-    GenerateShareInfoMessage variableAssetRequestToEventMessage(
-        GenerateShareInfoRequestMessage message,
-        List<ShareInfoOnTheMarketEntity> list);
+    @Mapping(target = "variableAssetEntities", source = "list")
+    GenerateVariableAssetsMessage variableAssetRequestToEventMessage(
+        GenerateVariableAssetsRequestMessage message,
+        List<VariableAssetEntity> list);
 }

@@ -16,14 +16,18 @@ import org.springframework.validation.annotation.Validated;
 import com.gaam.gaamasset.application.constant.AssetTypeEnum;
 import com.gaam.gaamasset.application.mapper.GenerateAssetsMapper;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
+import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
+import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
+import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareExchangeRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareholderRepositoryPort;
 import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
+import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Shareholder;
@@ -73,6 +77,73 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             domainEvent.getMessage());
         
         return domainEvent;
+    }
+
+    @Override
+    public GetVariableAssetsEvent handle(@Valid @NotNull GenerateVariableAssetsCommand command) {
+        
+                log.info("[START] - AssetUseCaseServiceImpl.handle - "
+            + "Command Id: {} - Request: {}",
+            command.getId(), 
+            jacksonSerializer.getObjectAsString((Serializable) command.getMessage())
+        );
+
+        List<VariableAssetEntity> variableAssetEntities = 
+            getVariableAssetEntities();
+        
+        GenerateVariableAssetsMessage eventMessage = 
+            generateAssetsMapper.variableAssetRequestToEventMessage(command.getMessage(), variableAssetEntities);
+
+        GetVariableAssetsEvent domainEvent = 
+            new DomainEventBuilderImpl<GetVariableAssetsEvent, GenerateVariableAssetsMessage>()
+                .fromClass(GetVariableAssetsEvent.class)
+                .withId(command.getId())
+                .withMessage(eventMessage)
+                .withMessageStatus(MessageStatus.DONE)
+                .build();
+
+        log.info(
+            "[END] - AssetUseCaseServiceImpl.handle - "
+            + "Domain Event Id: {} - Message: {}",
+            domainEvent.getId(), 
+            domainEvent.getMessage());
+        
+        return domainEvent;
+    }
+
+    private List<VariableAssetEntity> getVariableAssetEntities(){
+        
+        Optional<List<Asset>> optAssetList = 
+            assetRepositoryPort.findAll();
+
+        if (optAssetList.get().isEmpty()) {
+            return null;
+        }
+                 
+        List<Asset> assetList = 
+            optAssetList.get();
+
+        List<VariableAssetEntity> variableAssetEntities = 
+            new ArrayList<>();
+
+        for (Asset asset : assetList) {
+
+            if (AssetTypeEnum.VARIABLE.getAssetTypeCod().equals(asset.getAssetTypeCod())) {
+                variableAssetEntities.add(
+                    VariableAssetEntity.builder()
+                    .name(asset.getName())  
+                    .description(asset.getDescription())
+                    .sector(asset.getSector())
+                    .isin(asset.getIsin())
+                    .ticker(asset.getTicker())
+                    .urlWeb(asset.getUrlWeb())
+                    .marketExchange(asset.getMarketExchange())
+                    .build());
+            }
+
+        }
+            
+        return variableAssetEntities;
     }
 
     private List<FixAssetEntity> getFixAssetEntities(){

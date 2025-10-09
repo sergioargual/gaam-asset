@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -42,7 +43,7 @@ public interface AssetDataRestControllerAdapter {
             @ApiResponse(
                 responseCode = "200",
                 description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = SharesByShareholdersResponse.class))
+                content = @Content(schema = @Schema(implementation = VariableAssetsResponse.class))
             )
 
         }
@@ -51,6 +52,6 @@ public interface AssetDataRestControllerAdapter {
         path = "/variable-asset",
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<SharesByShareholdersResponse> getVariableAssets() throws Exception;
+    ResponseEntity<VariableAssetsResponse> getVariableAssets() throws Exception;
 
 }

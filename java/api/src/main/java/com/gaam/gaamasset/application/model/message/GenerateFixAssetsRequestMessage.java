@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class GenerateFixAssetsRequestMessage implements Message<String>{
+public class GenerateFixAssetsRequestMessage implements Message<String> {
     
     private static final long serialVersionUID = 1L;
 

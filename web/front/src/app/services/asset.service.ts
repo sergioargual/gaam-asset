@@ -16,4 +16,8 @@ export class AssetService {
         return this.http.get<any>(`${this.apiUrl}/fixed-asset`);
       }
 
+      getVariableAsset(): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl}/variable-asset`);
+      }
+
 }

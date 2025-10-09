@@ -12,10 +12,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateTotalSharesCommand;
+import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
+import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
+import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.inbound.ShareholderUseCaseServicePort;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
@@ -26,6 +29,8 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAsset
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.platform.ResponseEntityBuilder;
@@ -46,6 +51,7 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     private final AssetsMapper assetsMapper;
     private final AssetUseCaseServicePort assetUseCaseServicePort;
     private final ResponseEntityBuilder<FixAssetsResponse, String> fixAssetsResponseEntityBuilder;
+    private final ResponseEntityBuilder<VariableAssetsResponse, String> variableAssetsResponseEntityBuilder;
 
     /**
      * @return ResponseEntity<FixAssetsResponse>
@@ -83,12 +89,38 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     }
 
     /**
-     * @return ResponseEntity<SharesByShareholdersResponse>
+     * @return ResponseEntity<VariableAssetsResponse>
      */
     @Override
-    public ResponseEntity<SharesByShareholdersResponse> getVariableAssets() {
-        // TODO Auto-generated method stub
-        return null;
+    public ResponseEntity<VariableAssetsResponse> getVariableAssets() {
+        
+        log.info("[START] AssetDataRestControllerAdapterImpl.getVariableAssets");
+
+        GenerateVariableAssetsCommand command = 
+            new CommandBuilderImpl<GenerateVariableAssetsCommand, GenerateVariableAssetsRequestMessage>()
+                .fromClass(GenerateVariableAssetsCommand.class)
+                .withMessage(assetsMapper.variableAssetsRequestToCommandMessage("null"))
+                .withId(uuidProvider.generateUuid())
+                .build();
+        
+        GetVariableAssetsEvent domainEvent = assetUseCaseServicePort.handle(command);
+
+        List<VariableAssetResponse> variableAssetResponse =
+            domainEvent.getMessage().getVariableAssetEntities().stream().map(assetsMapper::variableAssetsRequestToResponse).collect(Collectors.toList());
+
+        VariableAssetsResponse responseBody = 
+            VariableAssetsResponse.builder()
+            .id(domainEvent.getId().toString())
+            .variableAssetResponses(variableAssetResponse)
+            .build();
+
+        ResponseEntity<VariableAssetsResponse> response = variableAssetsResponseEntityBuilder.buildGetMappingResponse(responseBody);
+
+
+        log.info("[END] AssetDataRestControllerAdapterImpl.getVariableAssets - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
+
+        return response;
     }
     
 }
