@@ -6,24 +6,25 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
 import org.springframework.validation.annotation.Validated;
 
+import com.gaam.gaamasset.application.constant.AssetTypeEnum;
 import com.gaam.gaamasset.application.mapper.GenerateAssetsMapper;
-import com.gaam.gaamasset.application.mapper.GenerateSharesMapper;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
-import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
+import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareExchangeRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareholderRepositoryPort;
 import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Shareholder;
 import com.gaam.gaamasset.infrastructure.configuration.event.DomainEventBuilderImpl;
@@ -39,6 +40,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
 
     private final ShareholderRepositoryPort shareholderRepositoryPort;
     private final ShareExchangeRepositoryPort shareExchangeRepositoryPort;
+    private final AssetRepositoryPort assetRepositoryPort;
     private final GenerateAssetsMapper generateAssetsMapper;
     private final JacksonSerializer<Serializable> jacksonSerializer;
 
@@ -50,18 +52,9 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             jacksonSerializer.getObjectAsString((Serializable) command.getMessage())
         );
 
-        List<Integer> shareholderIdList = 
-        shareholderRepositoryPort.findAllShareholdersId();
-
-        log.info("[INFO] Shareholders Id: {}", shareholderIdList);
-        
-
         List<FixAssetEntity> fixAssetEntities = 
-            getFixAssetEntities(shareholderIdList);
+            getFixAssetEntities();
         
-
-        log.info("[INFO] Active Shareholder List Size: {}", fixAssetEntities.size());
-
         GenerateFixAssetsMessage eventMessage = 
             generateAssetsMapper.fixAssetRequestToEventMessage(command.getMessage(), fixAssetEntities);
 
@@ -82,49 +75,35 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
         return domainEvent;
     }
 
-    private List<FixAssetEntity> getFixAssetEntities(List<Integer> idList){
+    private List<FixAssetEntity> getFixAssetEntities(){
         
+        Optional<List<Asset>> optAssetList = 
+            assetRepositoryPort.findAll();
+
+        if (optAssetList.get().isEmpty()) {
+            return null;
+        }
+                 
+        List<Asset> assetList = 
+            optAssetList.get();
+
         List<FixAssetEntity> fixAssetEntities = 
             new ArrayList<>();
 
-        idList.stream().forEach(
-            (id) -> {
+        for (Asset asset : assetList) {
 
-                List<ShareExchange> shareExchangeList =
-                shareExchangeRepositoryPort.findExchanges(id);
-
-                int totalAmountById = 0;
-                for (int i = 0; i < shareExchangeList.size(); i++) {
-                    totalAmountById += shareExchangeList.get(i).getShareExchangeQuantity();
-                }
-
-                if(shareholderRepositoryPort.findById(id).isPresent()
-                    && totalAmountById != 0){
-                    Shareholder shareholder = shareholderRepositoryPort
-                            .findById(id).get();
-                        
-                    ActiveShareholderEntity shareholderEntityById = 
-                    ActiveShareholderEntity.builder()
-                        .name(shareholder.getShareholderFirstName())
-                        .totalSharesAmount(totalAmountById)
-                        .isEntityLegal(shareholder.getLegalEntity())
-                        .build();
-
-                    fixAssetEntities.add(FixAssetEntity.builder()
-                        .name("shareholderEntityById.getName()")
-                        .description("shareholderEntityById.getDescription()")
-                        .isin("shareholderEntityById.getIsin()")
-                        .ticker("shareholderEntityById.getTicker()")
-                        .shares("String.valueOf(shareholderEntityById.getTotalSharesAmount())")
-                        .build());
-
-                } else {
-                    log.warn("[WARN] Shareholder with id {} not found or has zero shares", id);
-                }
-
+            if (AssetTypeEnum.FIX.getAssetTypeCod().equals(asset.getAssetTypeCod())) {
+                fixAssetEntities.add(
+                    FixAssetEntity.builder()
+                    .name(asset.getName())  
+                    .description(asset.getDescription())
+                    .isin(asset.getIsin())
+                    .ticker(asset.getTicker())
+                    .build());
             }
-        );
 
+        }
+            
         return fixAssetEntities;
     }
 }

@@ -25,16 +25,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor = "let row of shareTypeList">
+                    <tr *ngFor = "let row of fixAssetList">
 
                         <td>{{ row.name }}</td>
 
-                        <td>{{ row.voteRigth }}</td>
+                        <td>{{ row.description }}</td>
                         
-                        <td>{{ row.marketTotalAmount }}</td>
+                        <td>{{ row.isin }}</td>
+
+                        <td>{{ row.ticker }}</td>
+
+                        <td>{{ row.total_equity }}</td>
                     </tr>
                 </tbody>
-                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                <tbody *ngIf="fixAssetList != undefined && fixAssetList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>

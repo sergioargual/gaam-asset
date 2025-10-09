@@ -1,0 +1,30 @@
+package com.gaam.gaamasset.infrastructure.adapters.outbound.rest.impl;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Repository;
+
+import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.AssetJpaRepository;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.ShareExchangeJpaRepository;
+
+import lombok.AllArgsConstructor;
+
+@Repository
+@AllArgsConstructor
+public class AssetRepositoryAdapter implements AssetRepositoryPort {
+    
+    private AssetJpaRepository assetJpaRepository;
+    
+    @Override
+    public Optional<List<Asset>> findAll() {
+
+        Optional<List<Asset>> assetList = Optional.of(assetJpaRepository.findAll());
+
+        return assetList;
+    }
+
+}   
