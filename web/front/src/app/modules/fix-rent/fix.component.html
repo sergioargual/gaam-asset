@@ -10,12 +10,11 @@
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['name', 'description', 'isin', 'ticker', 'total_equity']"
+                        | columnsFilter: ['name', 'description', 'isin', 'total_equity']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
                             || column.cod === 'sector'
                             || column.cod === 'isin'
-                            || column.cod === 'ticker'
                             || column.cod === 'total_equity'
                             || column.cod === 'market_exchange'
                             || column.cod === 'url_web'
