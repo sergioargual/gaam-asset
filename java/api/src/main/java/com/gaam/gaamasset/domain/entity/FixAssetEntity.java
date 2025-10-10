@@ -10,6 +10,8 @@ import lombok.Data;
 @AllArgsConstructor
 public class FixAssetEntity {
 
+	private int assetId;
+
     private String name;
 
     private String description;

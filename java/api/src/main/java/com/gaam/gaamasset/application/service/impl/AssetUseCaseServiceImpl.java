@@ -14,23 +14,23 @@ import javax.validation.constraints.NotNull;
 import org.springframework.validation.annotation.Validated;
 
 import com.gaam.gaamasset.application.constant.AssetTypeEnum;
-import com.gaam.gaamasset.application.mapper.GenerateAssetsMapper;
+import com.gaam.gaamasset.application.mapper.AppAssetsMapper;
+import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
+import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
+import com.gaam.gaamasset.application.model.message.DeleteAssetMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareExchangeRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareholderRepositoryPort;
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Shareholder;
 import com.gaam.gaamasset.infrastructure.configuration.event.DomainEventBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.message.MessageStatus;
@@ -45,7 +45,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
     private final ShareholderRepositoryPort shareholderRepositoryPort;
     private final ShareExchangeRepositoryPort shareExchangeRepositoryPort;
     private final AssetRepositoryPort assetRepositoryPort;
-    private final GenerateAssetsMapper generateAssetsMapper;
+    private final AppAssetsMapper appAssetsMapper;
     private final JacksonSerializer<Serializable> jacksonSerializer;
 
     public GetFixAssetsEvent handle(@Valid @NotNull final GenerateFixAssetsCommand command) {
@@ -60,7 +60,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             getFixAssetEntities();
         
         GenerateFixAssetsMessage eventMessage = 
-            generateAssetsMapper.fixAssetRequestToEventMessage(command.getMessage(), fixAssetEntities);
+            appAssetsMapper.fixAssetRequestToEventMessage(command.getMessage(), fixAssetEntities);
 
         GetFixAssetsEvent domainEvent = 
             new DomainEventBuilderImpl<GetFixAssetsEvent, GenerateFixAssetsMessage>()
@@ -92,7 +92,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             getVariableAssetEntities();
         
         GenerateVariableAssetsMessage eventMessage = 
-            generateAssetsMapper.variableAssetRequestToEventMessage(command.getMessage(), variableAssetEntities);
+            appAssetsMapper.variableAssetRequestToEventMessage(command.getMessage(), variableAssetEntities);
 
         GetVariableAssetsEvent domainEvent = 
             new DomainEventBuilderImpl<GetVariableAssetsEvent, GenerateVariableAssetsMessage>()
@@ -109,6 +109,42 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             domainEvent.getMessage());
         
         return domainEvent;
+    }
+
+    @Override
+    public DeleteAssetEvent handle(@Valid @NotNull DeleteAssetCommand command) {
+        
+        log.info("[START] - AssetUseCaseServiceImpl.handle - "
+            + "Command Id: {} - Request: {}",
+            command.getId(), 
+            jacksonSerializer.getObjectAsString((Serializable) command.getMessage())
+        );
+
+        deleteAssetEntity(command.getMessage().getAssetId().toString());
+        
+        DeleteAssetMessage eventMessage = 
+            appAssetsMapper.deleteAssetRequestToEventMessage(command.getMessage(), command.getMessage().getAssetId().toString());
+
+        DeleteAssetEvent domainEvent = 
+            new DomainEventBuilderImpl<DeleteAssetEvent, DeleteAssetMessage>()
+                .fromClass(DeleteAssetEvent.class)
+                .withId(command.getId())
+                .withMessage(eventMessage)
+                .withMessageStatus(MessageStatus.DONE)
+                .build();
+
+        log.info(
+            "[END] - AssetUseCaseServiceImpl.handle - "
+            + "Domain Event Id: {} - Message: {}",
+            domainEvent.getId(), 
+            domainEvent.getMessage());
+        
+        return domainEvent;
+    }
+
+    private void deleteAssetEntity(String assetId) {
+        
+            assetRepositoryPort.deleteById(assetId);
     }
 
     private List<VariableAssetEntity> getVariableAssetEntities(){
@@ -131,6 +167,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             if (AssetTypeEnum.VARIABLE.getAssetTypeCod().equals(asset.getAssetTypeCod())) {
                 variableAssetEntities.add(
                     VariableAssetEntity.builder()
+                    .assetId(asset.getAssetId())
                     .name(asset.getName())  
                     .description(asset.getDescription())
                     .sector(asset.getSector())
@@ -166,6 +203,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             if (AssetTypeEnum.FIX.getAssetTypeCod().equals(asset.getAssetTypeCod())) {
                 fixAssetEntities.add(
                     FixAssetEntity.builder()
+                    .assetId(asset.getAssetId())
                     .name(asset.getName())  
                     .description(asset.getDescription())
                     .isin(asset.getIsin())

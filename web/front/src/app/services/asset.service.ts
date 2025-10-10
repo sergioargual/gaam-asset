@@ -20,4 +20,7 @@ export class AssetService {
         return this.http.get<any>(`${this.apiUrl}/variable-asset`);
       }
 
+      deleteAsset(assetId: number): Observable<any> {
+        return this.http.delete<any>(`${this.apiUrl}/${assetId}`);
+      }
 }

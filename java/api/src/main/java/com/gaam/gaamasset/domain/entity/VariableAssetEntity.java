@@ -8,6 +8,8 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class VariableAssetEntity {
+
+    private int assetId;
     
     private String name;
 

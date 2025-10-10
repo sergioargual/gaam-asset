@@ -12,6 +12,6 @@ public interface ResponseEntityBuilder<D extends Dto<I>, I> {
     ResponseEntity<D> buildPostMappingResponse(D dtoToResponse);  
     ResponseEntity<D> buildGetMappingResponse(@Valid @NotNull D dtoToResponse);
     ResponseEntity<D> buildPutMappingResponse(D dtoToResponse);
-    ResponseEntity<Void> buildDeleteMappingResponse();
+    ResponseEntity<D> buildDeleteMappingResponse(D dtoToResponse);
     ResponseEntity<D> buildPatchMappingResponse(D dtoToResponse);
 }

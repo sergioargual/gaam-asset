@@ -10,25 +10,22 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
-import com.gaam.gaamasset.application.model.command.GenerateTotalSharesCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
+import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
-import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
+import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
-import com.gaam.gaamasset.application.ports.inbound.ShareholderUseCaseServicePort;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.AssetDataRestControllerAdapter;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.AssetsMapper;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.SharesMapper;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
@@ -52,6 +49,7 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     private final AssetUseCaseServicePort assetUseCaseServicePort;
     private final ResponseEntityBuilder<FixAssetsResponse, String> fixAssetsResponseEntityBuilder;
     private final ResponseEntityBuilder<VariableAssetsResponse, String> variableAssetsResponseEntityBuilder;
+    private final ResponseEntityBuilder<DeleteAssetResponse, String> deleteAssetResponseEntityBuilder;
 
     /**
      * @return ResponseEntity<FixAssetsResponse>
@@ -118,6 +116,35 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
 
 
         log.info("[END] AssetDataRestControllerAdapterImpl.getVariableAssets - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
+
+        return response;
+    }
+
+    @Override
+    public ResponseEntity<DeleteAssetResponse> deleteAsset(Integer assetId) throws Exception {
+        log.info("[START] AssetDataRestControllerAdapterImpl.deleteAsset");
+
+        DeleteAssetCommand command = 
+            new CommandBuilderImpl<DeleteAssetCommand, DeleteAssetRequestMessage>()
+                .fromClass(DeleteAssetCommand.class)
+                .withMessage(assetsMapper.deleteAssetRequestToCommandMessage(assetId.toString()))
+                .withId(uuidProvider.generateUuid())
+                .build();
+        
+        DeleteAssetEvent domainEvent = assetUseCaseServicePort.handle(command);
+
+        DeleteAssetResponse responseBody = 
+            DeleteAssetResponse.builder()
+            .id(domainEvent.getId().toString())
+            .assetId(assetId)
+            .status("DELETED")
+            .build();
+
+        ResponseEntity<DeleteAssetResponse> response = deleteAssetResponseEntityBuilder.buildDeleteMappingResponse(responseBody);
+
+
+        log.info("[END] AssetDataRestControllerAdapterImpl.deleteAsset - Response: {}",
         jacksonSerializer.getObjectAsString(response.getBody())); 
 
         return response;

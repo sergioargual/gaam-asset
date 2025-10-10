@@ -1,0 +1,50 @@
+#title-dialog {
+    margin: 0 0 15px;
+    display: block;
+    border-bottom: 1px solid rgb(0,0,0,.125) !important;
+}
+
+
+.actions{
+    padding: 0px;
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 24px;
+    margin-bottom: 10px;
+}
+
+p{
+    margin-bottom: 0px;
+}
+
+.buttons {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    background-color: #FFFFFF;
+    border: 1px solid #CED4DA;
+    border-radius: 4px;
+    font-weight: 500;
+    line-height: 40px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    margin-right: 15px;
+    padding: 0 10px;
+}
+
+button i {
+    padding-right: 5px;
+}
+
+#aceptar, #aceptar i {
+    color: #01AF32
+}
+
+#cancelar {
+    color: rgba(0, 0, 0, 0.4);
+    margin-right: 0px;
+}

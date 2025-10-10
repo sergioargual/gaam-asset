@@ -45,10 +45,14 @@ public class ResponseEntityBuilderImpl<D extends Dto<I>, I> implements ResponseE
     }
 
     @Override
-    public org.springframework.http.ResponseEntity<Void> buildDeleteMappingResponse() {
-        return org.springframework.http.ResponseEntity
-            .status(org.springframework.http.HttpStatus.NO_CONTENT)
-            .build();
+    public org.springframework.http.ResponseEntity<D> buildDeleteMappingResponse(D dtoToResponse) {
+        ResponseEntity response;
+        if(Optional.ofNullable(dtoToResponse.getId()).isPresent()) {
+            response = new ResponseEntity(dtoToResponse, this.getResponseHeaders(), HttpStatus.OK);
+        } else {
+            response = ResponseEntity.notFound().headers(this.getResponseHeaders()).build();
+        }
+        return response;
     }
 
     @Override

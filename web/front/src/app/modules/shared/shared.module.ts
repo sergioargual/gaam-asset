@@ -7,11 +7,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { CustomTranslateLoader, HttpLoaderFactory } from '../../core/CustomTranslateLoader';
 import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
+import { QuestionDialogComponent } from '../../components/question-dialog/question-dialog.component';
+import { MatDialogContent, MatDialogActions, MatDialogModule } from "@angular/material/dialog";
 
 
 @NgModule({
   declarations: [
-    ColumnsFilterPipe
+    ColumnsFilterPipe,
+    QuestionDialogComponent
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -19,12 +22,13 @@ import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
     FormsModule,
     ReactiveFormsModule,
     TranslateModule.forChild({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient]  // ← HttpClient como dependencia
-      }
-    })
+        loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient] // ← HttpClient como dependencia
+        }
+    }),
+    MatDialogModule
   ],
   exports: [
     ColumnsFilterPipe

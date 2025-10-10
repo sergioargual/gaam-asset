@@ -8,4 +8,6 @@ import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.As
 public interface AssetRepositoryPort {
     
     Optional<List<Asset>> findAll();
+
+    void deleteById(String assetId);
 }

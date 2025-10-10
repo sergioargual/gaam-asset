@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { AssetService } from '../../services/asset.service';
-import { FixAsset } from '../../models/FixAsset';
+import { Asset } from '../../models/Asset';
+import { QuestionDialogComponent } from '../../components/question-dialog/question-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-fix',
@@ -12,9 +15,10 @@ export class FixComponent {
 
   dataLoaded = false;
   headers : any[] = [];
-  fixAssetList: FixAsset[] = []; 
+  fixAssetList: Asset[] = []; 
   data: any[] = [];
-  constructor(private translate: TranslateService, private assetService: AssetService) { 
+  constructor(private translate: TranslateService, private assetService: AssetService, private dialog: MatDialog,
+    private _snackBar: MatSnackBar) { 
 
     this.translate.get('headers.asset').subscribe((data: any) => {
       this.headers = data;
@@ -24,16 +28,31 @@ export class FixComponent {
 
   }
 
-    getData(){
-
+  getData(){
     this.dataLoaded=false; 
     this.assetService.getFixAsset().subscribe((response: any) => {
       this.fixAssetList = response.fixAssetResponses;
+      this.dataLoaded=true;
     })
+  }
 
-
-    this.dataLoaded=true;
-
+  
+  deleteFixAsset(fixAsset: Asset){
+    if(fixAsset.assetId !== null){
+  
+      const dialogRef = this.dialog.open(QuestionDialogComponent, {
+        data: { errorMessage: this.translate.instant('messages.confirmDeleteTask', { fixAssetName: fixAsset.name }) }
+      });
+  
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.assetService.deleteAsset(Number(fixAsset.assetId)).subscribe((response : any) =>
+          {
+            this.getData();
+          })
+        }
+      });
+    }
   }
 
 }

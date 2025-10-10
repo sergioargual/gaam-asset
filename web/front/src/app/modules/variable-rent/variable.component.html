@@ -10,7 +10,7 @@
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['name', 'description', 'sector', 'isin', 'ticker',
+                        | columnsFilter: ['name', 'sector', 'isin', 'ticker',
                         'market_exchange', 'url_web']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
@@ -23,14 +23,15 @@
                             }">
                             {{column.desc}}
                         </th>
+                        <th class="flex flex-row-reverse">
+                            <i  title="{{'tasks.new' | translate }}" class="bi bi-plus-square-fill" [routerLink]="['./detail']"></i>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor = "let row of variableAssetList">
 
                         <td>{{ row.name }}</td>
-
-                        <td>{{ row.description }}</td>
                         
                         <td>{{ row.sector }}</td>
 
@@ -44,6 +45,11 @@
                             <a [href]="row.urlWeb" target="_blank" rel="noopener noreferrer">
                                 {{ row.urlWeb }}
                             </a>
+                        </td>
+                        <td>
+                            <div>
+                                <i title="{{'tasks.delete' | translate }}" class="bi bi-trash-fill" (click)="deleteVariableAsset(row);"></i>
+                            </div>
                         </td>
                     </tr>
                 </tbody>

@@ -10,6 +10,9 @@ import lombok.Data;
 @AllArgsConstructor
 @Schema(description = "Fixed asset response")
 public class FixAssetResponse {
+
+    @Schema(description = "Id fix asset")
+    private int assetId;
     
     @Schema(description = "name of the fix asset")
     private String name;

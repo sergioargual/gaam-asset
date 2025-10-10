@@ -27,4 +27,15 @@ public class AssetRepositoryAdapter implements AssetRepositoryPort {
         return assetList;
     }
 
+    @Override
+    public void deleteById(String assetId) {
+        
+        try {
+            Integer id = Integer.parseInt(assetId);
+            assetJpaRepository.deleteById(id);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("ID inválido: " + assetId);
+        }
+    }
+
 }   
