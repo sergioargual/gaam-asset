@@ -41,7 +41,7 @@ export class VariableComponent {
     if(variableAsset.assetId !== null){
 
       const dialogRef = this.dialog.open(QuestionDialogComponent, {
-        data: { errorMessage: this.translate.instant('messages.confirmDeleteTask', { variableAssetName: variableAsset.name }) }
+        data: { errorMessage: this.translate.instant('messages.confirmDeleteAsset', { name: variableAsset.name }) }
       });
 
       dialogRef.afterClosed().subscribe(result => {

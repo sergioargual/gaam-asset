@@ -1,0 +1,30 @@
+<div class="main-panel pb-5">
+    <div class="header-panel">
+        <div class="title">
+                {{ id ? ('asset.edit' | translate) : ('asset.new' | translate) }}{{id ? ": "+originalDesc : ""}}
+        </div>
+        <ng-container *ngIf="loading">
+            <div class="skeleton-container skeleton-task-state"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+        </ng-container>
+    </div>
+    <div class="fields-panel">
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="name" [(value)]="asset.name" label="{{ 'asset.name' | translate }}" infoText="{{ 'info.assetName' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="id != null"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="desc" [multiLine]="true" [(value)]="asset.description" label="{{ 'asset.description' | translate }}" infoText="{{ 'info.assetDescription' | translate }}" [loading]="loading"></app-input-text>
+        </div>
+        <div class="flex flex-wrap justify-end mt-2 mb-2">   
+            <div class="detail-buttons flex-2 mb-2 ">
+                <button id="aceptar" (click)="triggerSaveTask()">
+                    <i class="bi bi-floppy2-fill"></i>
+                    {{ "buttons.accept" | translate }}
+                </button>
+                <button id="cancelar" [routerLink]="['/tasks']">
+                    <i class="bi bi-arrow-left"></i>
+                    {{ "buttons.cancel" | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -41,7 +41,7 @@ export class FixComponent {
     if(fixAsset.assetId !== null){
   
       const dialogRef = this.dialog.open(QuestionDialogComponent, {
-        data: { errorMessage: this.translate.instant('messages.confirmDeleteTask', { fixAssetName: fixAsset.name }) }
+        data: { errorMessage: this.translate.instant('messages.confirmDeleteAsset', { name: fixAsset.name }) }
       });
   
       dialogRef.afterClosed().subscribe(result => {

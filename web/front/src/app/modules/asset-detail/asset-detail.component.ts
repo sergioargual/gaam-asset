@@ -1,0 +1,132 @@
+import { Component, OnInit } from '@angular/core';
+import { Asset } from '../../models/Asset';
+import { SelectOption } from '../../models/SelectOption';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { AssetService } from '../../services/asset.service';
+import * as _lodash from 'lodash';
+import { Observable } from 'rxjs';
+
+@Component({
+  selector: 'app-asset-detail',
+  templateUrl: './asset-detail.component.html',
+  styleUrl: './asset-detail.component.css'
+})
+export class AssetDetailComponent implements OnInit {
+  id!: number;
+
+  asset: Asset = {
+    assetId: null,
+    name: "",
+    description: "",
+    sector: "",
+    isin: "",
+    ticker: "",
+    urlWeb: "",
+    total_equity: 0,
+    marketExchange: "",
+    asset_type_cod: ""
+  };
+
+  assetWithoutChanges!: Asset;
+  originalDesc = "";
+  shown_info = "";
+  loading = false;
+
+  // Declarar la propiedad sin inicializar
+  generationTypeOptions: SelectOption[] = [];
+  assetNameError = false;
+
+  constructor(
+    private route: ActivatedRoute, 
+    private assetService: AssetService, 
+    private router: Router,
+    private _snackBar: MatSnackBar, 
+    private translateService: TranslateService, 
+    private dialog: MatDialog
+  ) {
+    // Inicializar en el constructor después de que translateService esté disponible
+    this.initializeGenerationTypeOptions();
+  }
+
+  ngOnInit() {
+    this.route.params.subscribe(params => {
+      this.id = params['id'];
+    
+      if (this.id) {
+        this.loading = true;
+        this.assetService.getAsset(this.id).subscribe((asset: Asset) => {
+          this.asset = asset;
+          this.assetWithoutChanges = _lodash.cloneDeep(asset);
+          this.loading = false;
+          this.originalDesc = this.asset.name;
+        });
+      }
+    });
+  }
+
+  private initializeGenerationTypeOptions(): void {
+    this.translateService.get([
+      'filters.variableAsset',
+      'filters.fixAsset'
+    ]).subscribe(translations => {
+      this.generationTypeOptions = [
+        { value: 1, label: translations['filters.variableAsset'] },
+        { value: 2, label: translations['filters.fixAsset'] }
+      ];
+    });
+  }
+
+  triggerSaveTask() {
+    const taskOperation = this.saveOrUpdateAsset();
+  
+    if (taskOperation instanceof Observable) {
+      taskOperation.subscribe({
+        next: (asset: Asset) => {
+          this.finalizeAssetSave(asset, this.id ? "messages.editAssetOk" : "messages.newAssetOk", true);
+        },
+        error: (error: any) => {
+        }
+      });
+    }else{
+      if(taskOperation == true){
+        this.navigateToAsset();
+      }
+    }
+  }
+
+  saveOrUpdateAsset(): Observable<Asset> | boolean {
+    return false;
+  }
+
+  finalizeAssetSave(asset: Asset, successMessageKey: string, backToAsset: boolean): void {
+    this.asset = asset;
+    this.assetWithoutChanges = _lodash.cloneDeep(asset);
+    
+    if(this.asset.assetId){
+      this.id = this.asset.assetId;
+    }
+      
+    if(backToAsset){
+      this.navigateToAsset();
+    }
+    this.showSuccessNotification(successMessageKey);
+  }
+
+  navigateToAsset(): void {
+    this.router.navigate(['/company']);
+  }
+
+  showSuccessNotification(messageKey: string): void {
+    this._snackBar.open(
+      this.translateService.instant(messageKey),
+      "Ok",
+      { duration: 5000 }
+    );
+  }
+
+
+}
+

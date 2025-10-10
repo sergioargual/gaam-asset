@@ -9,12 +9,14 @@ import { CustomTranslateLoader, HttpLoaderFactory } from '../../core/CustomTrans
 import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
 import { QuestionDialogComponent } from '../../components/question-dialog/question-dialog.component';
 import { MatDialogContent, MatDialogActions, MatDialogModule } from "@angular/material/dialog";
+import { InputTextComponent } from '../../components/input-text/input-text.component';
 
 
 @NgModule({
   declarations: [
     ColumnsFilterPipe,
-    QuestionDialogComponent
+    QuestionDialogComponent,
+    InputTextComponent
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -31,7 +33,8 @@ import { MatDialogContent, MatDialogActions, MatDialogModule } from "@angular/ma
     MatDialogModule
   ],
   exports: [
-    ColumnsFilterPipe
+    ColumnsFilterPipe,
+    InputTextComponent
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })

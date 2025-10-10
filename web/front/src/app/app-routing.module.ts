@@ -34,6 +34,7 @@ export const routes: Routes = [
     loadChildren: () => import('./modules/dashboard/dashboard.module').then(m => m.DashboardModule),
     //canActivate: [AuthGuard] 
   },
+  { path: 'asset-detail', loadChildren: () => import('./modules/asset-detail/asset-detail.module').then(m => m.AssetDetailModule) },
   { 
     path: '**',
     redirectTo: '/company',
