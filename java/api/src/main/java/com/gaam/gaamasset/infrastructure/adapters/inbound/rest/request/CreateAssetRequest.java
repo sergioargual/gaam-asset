@@ -3,6 +3,7 @@ package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request;
 import java.io.Serializable;
 
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 
 import com.gaam.gaamasset.infrastructure.configuration.dto.Dto;
 
@@ -32,6 +33,10 @@ public class CreateAssetRequest implements Serializable{
     private String sector;
 
     @NotNull
+    @Pattern(
+        regexp = "^[A-Z]{2}[A-Z0-9]{9}[0-9]$", 
+        message = "El código ISIN debe tener el formato correcto: 2 letras + 9 alfanuméricos + 1 dígito"
+    )
 	@Schema(description = "ISIN of the asset")
 	private String isin;
 
@@ -48,6 +53,10 @@ public class CreateAssetRequest implements Serializable{
 	private String marketExchange;
 
     @NotNull
+    @Pattern(
+        regexp = "^[FV]$", 
+        message = "El tipo de activo solo puede ser 'F' (Renta Fija) o 'V' (Renta Variable)"
+    )
     @Schema(description = "asset type code")
     private String assetTypeCod;
 }
