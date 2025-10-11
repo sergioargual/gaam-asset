@@ -6,7 +6,7 @@ export interface Asset{
     isin : string
     ticker : string
     urlWeb : string
-    total_equity : number
+    shares : string
     marketExchange : string
     assetTypeCod: string
 }

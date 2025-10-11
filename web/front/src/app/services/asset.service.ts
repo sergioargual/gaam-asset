@@ -31,5 +31,9 @@ export class AssetService {
 
       createAsset(newAsset: Asset): Observable<Asset> {
         return this.http.post<Asset>(this.apiUrl + '/add', newAsset);
-  }
+      }
+
+      updateAsset(assetId: number, assetUpdated: Asset): Observable<Asset> {
+        return this.http.put<Asset>(`${this.apiUrl}/${assetId}`, assetUpdated);
+      }
 }

@@ -2,7 +2,10 @@ package com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 import lombok.Getter;
@@ -15,6 +18,8 @@ import lombok.Setter;
 public class Asset {
 
     @Id
+    @SequenceGenerator(name = "sq_asset", sequenceName = "sq_asset", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sq_asset")
     @Column(name="asset_id")
     private int assetId;
 

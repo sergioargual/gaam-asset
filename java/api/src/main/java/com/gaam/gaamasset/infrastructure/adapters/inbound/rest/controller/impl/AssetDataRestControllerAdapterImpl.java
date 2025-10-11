@@ -4,21 +4,27 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gaam.gaamasset.application.model.command.CreateAssetCommand;
 import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GetAssetCommand;
+import com.gaam.gaamasset.application.model.event.CreateAssetEvent;
 import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
 import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
+import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
@@ -26,6 +32,7 @@ import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.AssetDataRestControllerAdapter;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.AssetsMapper;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAssetRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
@@ -187,6 +194,36 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
 
 
         log.info("[END] AssetDataRestControllerAdapterImpl.getAsset - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
+
+        return response;
+    }
+
+    @Override
+    public ResponseEntity<AssetResponse> createAsset(@Valid @NotNull 
+        CreateAssetRequest createAssetRequest) throws Exception {
+        
+        log.info("[START] AssetDataRestControllerAdapterImpl.createAsset - Request: {}",
+        jacksonSerializer.getObjectAsString(createAssetRequest));
+
+        CreateAssetCommand command = 
+            new CommandBuilderImpl<CreateAssetCommand, CreateAssetRequestMessage>()
+                .fromClass(CreateAssetCommand.class)
+                .withMessage(assetsMapper.createAssetRequestToCommandMessage(createAssetRequest))
+                .withId(uuidProvider.generateUuid())
+                .build();
+        
+        CreateAssetEvent domainEvent = assetUseCaseServicePort.handle(command);
+
+        AssetResponse responseBody = 
+            AssetResponse.builder()
+            .id(domainEvent.getId().toString())
+            .build();
+
+        ResponseEntity<AssetResponse> response = getAssetResponseEntityBuilder.buildGetMappingResponse(responseBody);
+
+
+        log.info("[END] AssetDataRestControllerAdapterImpl.createAsset - Response: {}",
         jacksonSerializer.getObjectAsString(response.getBody())); 
 
         return response;

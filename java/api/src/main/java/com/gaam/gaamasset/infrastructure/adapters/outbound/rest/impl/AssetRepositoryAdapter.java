@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
+import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
@@ -47,6 +48,28 @@ public class AssetRepositoryAdapter implements AssetRepositoryPort {
             return optAsset;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("ID inválido: " + assetId);
+        }
+    }
+
+    @Override
+    public Asset createAsset(CreateAssetRequestMessage message) {
+
+        Asset asset = new Asset();
+        asset.setName(message.getName());
+        asset.setDescription(message.getDescription());
+        asset.setIsin(message.getIsin());
+        asset.setMarketExchange(message.getMarketExchange());
+        asset.setSector(message.getSector());
+        asset.setTicker(message.getTicker());
+        asset.setUrlWeb(message.getUrlWeb());
+        asset.setAssetTypeCod(message.getAssetTypeCod());
+        asset.setTotalEquity(Integer.parseInt(message.getShares()));
+
+        try {
+            Asset assetSaved = assetJpaRepository.save(asset);
+            return assetSaved;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("ERROR: " + e.getMessage());
         }
     }
 

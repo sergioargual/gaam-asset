@@ -15,14 +15,18 @@ import org.springframework.validation.annotation.Validated;
 
 import com.gaam.gaamasset.application.constant.AssetTypeEnum;
 import com.gaam.gaamasset.application.mapper.AppAssetsMapper;
+import com.gaam.gaamasset.application.model.command.CreateAssetCommand;
 import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GetAssetCommand;
+import com.gaam.gaamasset.application.model.event.CreateAssetEvent;
 import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
+import com.gaam.gaamasset.application.model.message.CreateAssetMessage;
+import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsMessage;
@@ -178,6 +182,62 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
         return domainEvent;
     }
 
+    @Override
+    public CreateAssetEvent handle(@Valid @NotNull CreateAssetCommand command) {
+        
+        log.info("[START] - AssetUseCaseServiceImpl.handle - "
+            + "Command Id: {} - Request: {}",
+            command.getId(), 
+            jacksonSerializer.getObjectAsString((Serializable) command.getMessage())
+        );
+
+        AssetEntity assetEntity =
+        createAssetEntity(command.getMessage());
+        
+        CreateAssetMessage eventMessage = 
+            appAssetsMapper.createAssetRequestToEventMessage(command.getMessage(), assetEntity);
+
+        CreateAssetEvent domainEvent = 
+            new DomainEventBuilderImpl<CreateAssetEvent, CreateAssetMessage>()
+                .fromClass(CreateAssetEvent.class)
+                .withId(command.getId())
+                .withMessage(eventMessage)
+                .withMessageStatus(MessageStatus.DONE)
+                .build();
+
+        log.info(
+            "[END] - AssetUseCaseServiceImpl.handle - "
+            + "Domain Event Id: {} - Message: {}",
+            domainEvent.getId(), 
+            domainEvent.getMessage());
+        
+        return domainEvent;
+    }
+
+    private AssetEntity createAssetEntity(CreateAssetRequestMessage message) {
+        
+        Asset assetCreated = 
+            assetRepositoryPort.createAsset(message);
+
+        if (assetCreated == null) {
+            return null;
+        }
+
+
+        return AssetEntity.builder()
+            .assetId(assetCreated.getAssetId())
+            .description(assetCreated.getDescription())
+            .asset_type_cod(assetCreated.getAssetTypeCod())
+            .isin(assetCreated.getIsin())
+            .ticker(assetCreated.getTicker())
+            .marketExchange(assetCreated.getMarketExchange())
+            .name(assetCreated.getName())
+            .sector(assetCreated.getSector())
+            .shares(assetCreated.getTotalEquity().toString())
+            .urlWeb(assetCreated.getUrlWeb())
+            .build();
+    }
+
     private AssetEntity getAssetEntity(String assetId) {
         
         Optional<Asset> optAsset = 
@@ -277,6 +337,5 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             
         return fixAssetEntities;
     }
-
 
 }

@@ -6,6 +6,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
+import com.gaam.gaamasset.application.model.message.CreateAssetMessage;
+import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
@@ -49,4 +51,19 @@ public interface AppAssetsMapper {
     GetAssetMessage getAssetRequestToEventMessage(
         AssetRequestMessage message,
         AssetEntity assetEntity);
+
+    @Mapping(target = "assetId", source = "assetEntity.assetId")
+    @Mapping(target = "name", source = "assetEntity.name")
+    @Mapping(target = "description", source = "assetEntity.description")
+    @Mapping(target = "sector", source = "assetEntity.sector")
+    @Mapping(target = "isin", source = "assetEntity.isin")
+    @Mapping(target = "ticker", source = "assetEntity.ticker")
+    @Mapping(target = "urlWeb", source = "assetEntity.urlWeb")
+    @Mapping(target = "shares", source = "assetEntity.shares")
+    @Mapping(target = "marketExchange", source = "assetEntity.marketExchange")
+    @Mapping(target = "assetTypeCod", source = "assetEntity.asset_type_cod")
+    CreateAssetMessage createAssetRequestToEventMessage(
+        CreateAssetRequestMessage message, 
+        AssetEntity assetEntity);
+
 }

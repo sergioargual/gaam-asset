@@ -17,17 +17,48 @@
         <div class="grid md:grid-cols-2 md:gap-10">
             <app-input-text id="assetTypeCod" [(value)]="asset.assetTypeCod" label="{{ 'asset.assetTypeCod' | translate }}" infoText="{{ 'info.assetTypeCod' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="this.type_cod != null"></app-input-text>
         </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="isin" [(value)]="asset.isin" label="{{ 'asset.isin' | translate }}" infoText="{{ 'info.isin' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="marketExchange" [(value)]="asset.marketExchange" label="{{ 'asset.marketExchange' | translate }}" infoText="{{ 'info.marketExchange' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="urlWeb" [(value)]="asset.urlWeb" label="{{ 'asset.urlWeb' | translate }}" infoText="{{ 'info.urlWeb' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="sector" [(value)]="asset.sector" label="{{ 'asset.sector' | translate }}" infoText="{{ 'info.sector' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="ticker" [(value)]="asset.ticker" label="{{ 'asset.ticker' | translate }}" infoText="{{ 'info.ticker' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="shares" [(value)]="asset.shares" label="{{ 'asset.shares' | translate }}" infoText="{{ 'info.shares' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+        </div>
         <div class="flex flex-wrap justify-end mt-2 mb-2">   
             <div class="detail-buttons flex-2 mb-2 ">
-                <button id="aceptar" (click)="triggerSaveTask()">
+                <button id="aceptar" (click)="triggerSaveAsset()">
                     <i class="bi bi-floppy2-fill"></i>
                     {{ "buttons.accept" | translate }}
                 </button>
-                <button id="cancelar" [routerLink]="['/tasks']">
+                <button id="cancelar" [routerLink]="['/company']">
                     <i class="bi bi-arrow-left"></i>
                     {{ "buttons.cancel" | translate }}
                 </button>
             </div>
         </div>
+        <fieldset class="group-panel">
+            <legend class="group-panel-title">{{"tasks.generationSection" | translate}}</legend>
+            <div class="grid md:grid-cols-2 md:gap-10">
+            </div>
+            <div class="mb-5 mt-5">
+            </div>
+        </fieldset>
+
+        <fieldset class="group-panel">
+            <legend class="group-panel-title">{{"tasks.sendSection" | translate}}</legend>
+            <div class="grid md:grid-cols-2 md:gap-10"></div>
+        </fieldset>
+        
     </div>
 </div>

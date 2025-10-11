@@ -26,7 +26,7 @@ export class AssetDetailComponent implements OnInit {
     isin: "",
     ticker: "",
     urlWeb: "",
-    total_equity: 0,
+    shares: "",
     marketExchange: "",
     assetTypeCod: ""
   };
@@ -35,8 +35,6 @@ export class AssetDetailComponent implements OnInit {
   originalDesc = "";
   shown_info = "";
   loading = false;
-
-  // Declarar la propiedad sin inicializar
   generationTypeOptions: SelectOption[] = [];
   assetNameError = false;
 
@@ -81,11 +79,11 @@ export class AssetDetailComponent implements OnInit {
     });
   }
 
-  triggerSaveTask() {
-    const taskOperation = this.saveOrUpdateAsset();
+  triggerSaveAsset() {
+    const assetOperation = this.saveOrUpdateAsset();
   
-    if (taskOperation instanceof Observable) {
-      taskOperation.subscribe({
+    if (assetOperation instanceof Observable) {
+      assetOperation.subscribe({
         next: (asset: Asset) => {
           this.finalizeAssetSave(asset, this.id ? "messages.editAssetOk" : "messages.newAssetOk", true);
         },
@@ -93,14 +91,24 @@ export class AssetDetailComponent implements OnInit {
         }
       });
     }else{
-      if(taskOperation == true){
+      if(assetOperation == true){
         this.navigateToAsset();
       }
     }
   }
 
   saveOrUpdateAsset(): Observable<Asset> | boolean {
-    return false;
+        // si tiene id (no es creación), no tiene estado rechazado y no hay cambios, no hacemos nada
+    if(this.id &&  _lodash.isEqual(this.asset, this.assetWithoutChanges)){
+      // no hay cambios, volvemos al listado
+      return true;
+    }else{
+      if (this.id) {
+        return this.assetService.updateAsset(this.id, this.asset);
+      } else {
+        return this.assetService.createAsset(this.asset);
+      }
+    }
   }
 
   finalizeAssetSave(asset: Asset, successMessageKey: string, backToAsset: boolean): void {
@@ -128,7 +136,6 @@ export class AssetDetailComponent implements OnInit {
       { duration: 5000 }
     );
   }
-
 
 }
 

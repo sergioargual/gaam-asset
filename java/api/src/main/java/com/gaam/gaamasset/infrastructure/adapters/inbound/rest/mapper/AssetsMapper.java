@@ -4,12 +4,14 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
+import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAssetRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
@@ -55,6 +57,16 @@ public interface AssetsMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "assetId", source = "assetId")
     AssetRequestMessage getAssetRequestToCommandMessage(String assetId);
+
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "description", source = "description")
+    @Mapping(target = "isin", source = "isin")
+    @Mapping(target = "ticker", source = "ticker")
+    @Mapping(target = "urlWeb", source = "urlWeb")
+    @Mapping(target = "shares", source = "shares")
+    @Mapping(target = "marketExchange", source = "marketExchange")
+    @Mapping(target = "sector", source = "sector")
+    CreateAssetRequestMessage createAssetRequestToCommandMessage(CreateAssetRequest createAssetRequest);
     
 
 }
