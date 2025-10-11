@@ -10,4 +10,6 @@ public interface AssetRepositoryPort {
     Optional<List<Asset>> findAll();
 
     void deleteById(String assetId);
+
+    Optional<Asset> getById(String assetId);
 }

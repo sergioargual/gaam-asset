@@ -3,12 +3,14 @@ package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
@@ -49,5 +51,10 @@ public interface AssetsMapper {
     @Mapping(target = "assetId", source = "assetId")
     @Mapping(target = "status", source = "status")
     DeleteAssetResponse deleteAssetRequestToResponse(String assetId, String status);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "assetId", source = "assetId")
+    AssetRequestMessage getAssetRequestToCommandMessage(String assetId);
+    
 
 }

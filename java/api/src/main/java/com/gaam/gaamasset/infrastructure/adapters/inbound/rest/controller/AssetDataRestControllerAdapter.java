@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
@@ -87,5 +88,24 @@ public interface AssetDataRestControllerAdapter {
     )
     ResponseEntity<DeleteAssetResponse> deleteAsset(
         @Parameter(description = "asset id to be deleted", example = "1") @PathVariable Integer assetId) throws Exception;
+
+    
+    @Operation(
+        description = "Endpoint for variable-asset info retrieval",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "OK: la solicitud se realizó correctamente",
+                content = @Content(schema = @Schema(implementation = AssetResponse.class))
+            )
+
+        }
+    )
+    @GetMapping(
+        path = "/{assetId}",
+        produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    ResponseEntity<AssetResponse> getAsset(
+        @Parameter(description = "asset id to be retrieved", example = "1") @PathVariable Integer assetId) throws Exception;
 
 }

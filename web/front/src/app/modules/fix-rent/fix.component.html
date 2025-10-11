@@ -41,6 +41,7 @@
 
                         <td>
                             <div>
+                                <i title="{{'asset.edit' | translate }}" class="bi bi-pencil-fill" [routerLink]="['./detail', row.assetId]"></i>
                                 <i title="{{'asset.delete' | translate }}" class="bi bi-trash-fill" (click)="deleteFixAsset(row);"></i>
                             </div>
                         </td>

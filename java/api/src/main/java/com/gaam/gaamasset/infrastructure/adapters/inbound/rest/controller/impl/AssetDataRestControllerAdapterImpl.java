@@ -13,9 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
+import com.gaam.gaamasset.application.model.command.GetAssetCommand;
 import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
+import com.gaam.gaamasset.application.model.event.GetAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
+import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
@@ -23,6 +26,7 @@ import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.AssetDataRestControllerAdapter;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.AssetsMapper;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
@@ -50,6 +54,7 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     private final ResponseEntityBuilder<FixAssetsResponse, String> fixAssetsResponseEntityBuilder;
     private final ResponseEntityBuilder<VariableAssetsResponse, String> variableAssetsResponseEntityBuilder;
     private final ResponseEntityBuilder<DeleteAssetResponse, String> deleteAssetResponseEntityBuilder;
+    private final ResponseEntityBuilder<AssetResponse, String> getAssetResponseEntityBuilder;
 
     /**
      * @return ResponseEntity<FixAssetsResponse>
@@ -145,6 +150,43 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
 
 
         log.info("[END] AssetDataRestControllerAdapterImpl.deleteAsset - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody())); 
+
+        return response;
+    }
+
+    @Override
+    public ResponseEntity<AssetResponse> getAsset(Integer assetId) throws Exception {
+        log.info("[START] AssetDataRestControllerAdapterImpl.getAsset");
+
+        GetAssetCommand command = 
+            new CommandBuilderImpl<GetAssetCommand, AssetRequestMessage>()
+                .fromClass(GetAssetCommand.class)
+                .withMessage(assetsMapper.getAssetRequestToCommandMessage(assetId.toString()))
+                .withId(uuidProvider.generateUuid())
+                .build();
+        
+        GetAssetEvent domainEvent = assetUseCaseServicePort.handle(command);
+
+        AssetResponse responseBody = 
+            AssetResponse.builder()
+            .id(domainEvent.getId().toString())
+            .assetId(assetId)
+            .assetTypeCod(domainEvent.getMessage().getAsset_type_cod())
+            .description(domainEvent.getMessage().getDescription())
+            .isin(domainEvent.getMessage().getIsin())
+            .ticker(domainEvent.getMessage().getTicker())
+            .marketExchange(domainEvent.getMessage().getMarketExchange())
+            .name(domainEvent.getMessage().getName())
+            .sector(domainEvent.getMessage().getSector())
+            .urlWeb(domainEvent.getMessage().getUrlWeb())
+            .shares(domainEvent.getMessage().getShares())
+            .build();
+
+        ResponseEntity<AssetResponse> response = getAssetResponseEntityBuilder.buildGetMappingResponse(responseBody);
+
+
+        log.info("[END] AssetDataRestControllerAdapterImpl.getAsset - Response: {}",
         jacksonSerializer.getObjectAsString(response.getBody())); 
 
         return response;

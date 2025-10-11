@@ -18,16 +18,20 @@ import com.gaam.gaamasset.application.mapper.AppAssetsMapper;
 import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GenerateVariableAssetsCommand;
+import com.gaam.gaamasset.application.model.command.GetAssetCommand;
 import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
+import com.gaam.gaamasset.application.model.event.GetAssetEvent;
 import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.event.GetVariableAssetsEvent;
 import com.gaam.gaamasset.application.model.message.DeleteAssetMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsMessage;
+import com.gaam.gaamasset.application.model.message.GetAssetMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareExchangeRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.ShareholderRepositoryPort;
+import com.gaam.gaamasset.domain.entity.AssetEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
@@ -142,6 +146,64 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
         return domainEvent;
     }
 
+    @Override
+    public GetAssetEvent handle(@Valid @NotNull GetAssetCommand command) {
+
+        log.info("[START] - AssetUseCaseServiceImpl.handle - "
+            + "Command Id: {} - Request: {}",
+            command.getId(), 
+            jacksonSerializer.getObjectAsString((Serializable) command.getMessage())
+        );
+
+        AssetEntity assetEntity =
+        getAssetEntity(command.getMessage().getAssetId().toString());
+        
+        GetAssetMessage eventMessage = 
+            appAssetsMapper.getAssetRequestToEventMessage(command.getMessage(), assetEntity);
+
+        GetAssetEvent domainEvent = 
+            new DomainEventBuilderImpl<GetAssetEvent, GetAssetMessage>()
+                .fromClass(GetAssetEvent.class)
+                .withId(command.getId())
+                .withMessage(eventMessage)
+                .withMessageStatus(MessageStatus.DONE)
+                .build();
+
+        log.info(
+            "[END] - AssetUseCaseServiceImpl.handle - "
+            + "Domain Event Id: {} - Message: {}",
+            domainEvent.getId(), 
+            domainEvent.getMessage());
+        
+        return domainEvent;
+    }
+
+    private AssetEntity getAssetEntity(String assetId) {
+        
+        Optional<Asset> optAsset = 
+            assetRepositoryPort.getById(assetId);
+
+        if (optAsset == null || !optAsset.isPresent()) {
+            return null;
+        }
+
+        Asset asset = 
+            optAsset.get();
+
+        return AssetEntity.builder()
+            .assetId(asset.getAssetId())
+            .description(asset.getDescription())
+            .asset_type_cod(asset.getAssetTypeCod())
+            .isin(asset.getIsin())
+            .ticker(asset.getTicker())
+            .marketExchange(asset.getMarketExchange())
+            .name(asset.getName())
+            .sector(asset.getSector())
+            .shares(asset.getTotalEquity().toString())
+            .urlWeb(asset.getUrlWeb())
+            .build();
+    }
+
     private void deleteAssetEntity(String assetId) {
         
             assetRepositoryPort.deleteById(assetId);
@@ -215,4 +277,6 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
             
         return fixAssetEntities;
     }
+
+
 }

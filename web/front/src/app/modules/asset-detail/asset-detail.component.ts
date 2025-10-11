@@ -16,6 +16,7 @@ import { Observable } from 'rxjs';
 })
 export class AssetDetailComponent implements OnInit {
   id!: number;
+  type_cod: string | undefined;
 
   asset: Asset = {
     assetId: null,
@@ -27,7 +28,7 @@ export class AssetDetailComponent implements OnInit {
     urlWeb: "",
     total_equity: 0,
     marketExchange: "",
-    asset_type_cod: ""
+    assetTypeCod: ""
   };
 
   assetWithoutChanges!: Asset;
@@ -62,6 +63,7 @@ export class AssetDetailComponent implements OnInit {
           this.assetWithoutChanges = _lodash.cloneDeep(asset);
           this.loading = false;
           this.originalDesc = this.asset.name;
+          this.type_cod = asset.assetTypeCod;
         });
       }
     });

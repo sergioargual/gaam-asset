@@ -38,4 +38,16 @@ public class AssetRepositoryAdapter implements AssetRepositoryPort {
         }
     }
 
+    @Override
+    public Optional<Asset> getById(String assetId) {
+        
+        try {
+            Integer id = Integer.parseInt(assetId);
+            Optional<Asset> optAsset = assetJpaRepository.findById(id);
+            return optAsset;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("ID inválido: " + assetId);
+        }
+    }
+
 }   

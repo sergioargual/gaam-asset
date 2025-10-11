@@ -8,5 +8,5 @@ export interface Asset{
     urlWeb : string
     total_equity : number
     marketExchange : string
-    asset_type_cod: string
+    assetTypeCod: string
 }

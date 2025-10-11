@@ -14,6 +14,9 @@
         <div class="grid md:grid-cols-2 md:gap-10">
             <app-input-text id="desc" [multiLine]="true" [(value)]="asset.description" label="{{ 'asset.description' | translate }}" infoText="{{ 'info.assetDescription' | translate }}" [loading]="loading"></app-input-text>
         </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="assetTypeCod" [(value)]="asset.assetTypeCod" label="{{ 'asset.assetTypeCod' | translate }}" infoText="{{ 'info.assetTypeCod' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="this.type_cod != null"></app-input-text>
+        </div>
         <div class="flex flex-wrap justify-end mt-2 mb-2">   
             <div class="detail-buttons flex-2 mb-2 ">
                 <button id="aceptar" (click)="triggerSaveTask()">
