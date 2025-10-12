@@ -12,7 +12,7 @@
         </li>
         <li *ngFor="let page of pages">
             <!-- minIntegerDigits:minFractionDigits:maxFractionDigits -->
-            <button *ngIf="page !== '...'" id="numbers" [disabled]="page === currentPage" [class.current]="page === currentPage" (click)="onGoTo(page)" (keyup.enter)="onGoTo(page)">{{ page | number: '1.0-0':'es' }}</button>
+            <button *ngIf="page !== '...'" id="numbers" [disabled]="page === currentPage" [class.current]="page === currentPage" (click)="onGoTo(page)" (keyup.enter)="onGoTo(page)">{{ formatPageNumber(page) }} </button>
             <button *ngIf="page === '...'" id="numbers" [disabled]="page === '...'">{{ page }}</button>
         </li>
         <li>
@@ -26,6 +26,5 @@
             </button>
         </li>
     </div>
-    <p id="id1">{{ "pagination.rows" | translate: { init: init_row | number: '1.0-0':'es', end: end_row | number: '1.0-0':'es', total: totalRows | number: '1.0-0':'es' } }}</p>
+    <p id="id1">{{ "pagination.rows" | translate: paginationTextParams }}</p>
 </ul>
-<p id="id2" *ngIf="totalRows != 0" id="reduced_rows">{{ "pagination.rows" | translate: { init: init_row | number: '1.0-0':'es', total: totalRows | number: '1.0-0':'es'} }}</p>

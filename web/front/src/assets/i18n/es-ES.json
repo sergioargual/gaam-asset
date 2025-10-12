@@ -108,5 +108,8 @@
         "shares": "Número total de acciones en circulación. Obligatorio.",
         "isin": "Código ISIN (International Securities Identification Number) para una acción o un bono de renta fija. Obligatorio.",
         "marketExchange": "Mercado de cotización. Opcional."
+    },
+    "pagination": {
+        "rows": "Filas {{ init }} a {{ end }} de {{ total }}"
     }
 }

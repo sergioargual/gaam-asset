@@ -118,8 +118,34 @@ export class PaginationComponent implements OnChanges {
     this.paginationDesc(this.currentPage);
   }
 
-
   changeCurrentPage(){
       this.currentPageChange.emit(this.currentPage)
+  }
+
+  get init(): number {
+    return (this.currentPage - 1) * this.pageSize + 1;
+  }
+
+  get end(): number {
+      return Math.min(this.currentPage * this.pageSize, this.totalRows);
+  }
+
+  get total(): number {
+      return this.totalRows;
+  }
+
+  get paginationTextParams(): any {
+    return {
+        init: this.init_row,
+        end: this.end_row, 
+        total: this.totalRows
+    };
+  }
+
+  formatPageNumber(page: any): string {
+    if (typeof page === 'number') {
+        return page.toString(); // O usa el pipe programáticamente si lo necesitas
+    }
+    return page;
   }
 }
