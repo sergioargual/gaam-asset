@@ -1,0 +1,39 @@
+#title-dialog {
+    margin: 0 0 15px;
+    display: block;
+    border-bottom: 1px solid rgb(0,0,0,.125) !important;
+}
+
+
+button{
+    background-color: #fff;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #ced4da;
+    padding: 2px 12px 2px 8px;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    color: #0006;
+}
+
+button i{
+    margin-right: 8px;
+    color: #0006;
+    cursor: pointer;
+    font-size: 23px;
+}
+
+.actions{
+    padding: 0px;
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 24px;
+    margin-bottom: 10px;
+}
+
+p{
+    margin-bottom: 0px;
+}

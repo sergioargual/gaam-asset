@@ -26,22 +26,22 @@
             </app-input-select>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="isin" [(value)]="asset.isin" label="{{ 'asset.isin' | translate }}" infoText="{{ 'info.isin' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="isin" [(value)]="asset.isin" label="{{ 'asset.isin' | translate }}" infoText="{{ 'info.isin' | translate }}" [loading]="loading" [error]="this.assetIsinError" [isDisabled]="false"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="marketExchange" [(value)]="asset.marketExchange" label="{{ 'asset.marketExchange' | translate }}" infoText="{{ 'info.marketExchange' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="marketExchange" [(value)]="asset.marketExchange" label="{{ 'asset.marketExchange' | translate }}" infoText="{{ 'info.marketExchange' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="urlWeb" [(value)]="asset.urlWeb" label="{{ 'asset.urlWeb' | translate }}" infoText="{{ 'info.urlWeb' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="urlWeb" [(value)]="asset.urlWeb" label="{{ 'asset.urlWeb' | translate }}" infoText="{{ 'info.urlWeb' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="sector" [(value)]="asset.sector" label="{{ 'asset.sector' | translate }}" infoText="{{ 'info.sector' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="sector" [(value)]="asset.sector" label="{{ 'asset.sector' | translate }}" infoText="{{ 'info.sector' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="ticker" [(value)]="asset.ticker" label="{{ 'asset.ticker' | translate }}" infoText="{{ 'info.ticker' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="ticker" [(value)]="asset.ticker" label="{{ 'asset.ticker' | translate }}" infoText="{{ 'info.ticker' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="shares" [(value)]="asset.shares" label="{{ 'asset.shares' | translate }}" infoText="{{ 'info.shares' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
+            <app-input-text id="shares" [(value)]="asset.shares" label="{{ 'asset.shares' | translate }}" infoText="{{ 'info.shares' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
         </div>
         <div class="flex flex-wrap justify-end mt-2 mb-2">   
             <div class="detail-buttons flex-2 mb-2 ">

@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AssetService } from '../../services/asset.service';
 import * as _lodash from 'lodash';
 import { Observable } from 'rxjs';
+import { ErrorDialogComponent } from '../../components/error-dialog/error-dialog.component';
 
 @Component({
   selector: 'app-asset-detail',
@@ -43,6 +44,7 @@ export class AssetDetailComponent implements OnInit {
   generationTypeOptions: SelectOption[] = [];
   assetNameError = false;
   assetTypeError = false;
+  assetIsinError = false;
 
   constructor(
     private route: ActivatedRoute, 
@@ -109,10 +111,14 @@ export class AssetDetailComponent implements OnInit {
       // no hay cambios, volvemos al listado
       return true;
     }else{
-      if (this.id) {
-        return this.assetService.updateAsset(this.id, this.asset);
-      } else {
-        return this.assetService.createAsset(this.asset);
+      if (!this.checkTaskData()) {
+        if (this.id) {
+          return this.assetService.updateAsset(this.id, this.asset);
+        } else {
+          return this.assetService.createAsset(this.asset);
+        }
+      }else{
+        return false;
       }
     }
   }
@@ -157,5 +163,40 @@ export class AssetDetailComponent implements OnInit {
     }
   }
 
+  checkTaskData() : boolean{
+
+    this.assetNameError = false;
+    this.assetIsinError = false;
+    this.assetTypeError = false;
+
+    if(this.asset.name == null || this.asset.name == '' || /[\s\t]/.test(this.asset.name)){
+      this.assetNameError = true;
+    }
+
+    if(this.assetIsinError || this.asset.isin == null || this.asset.isin == '' ||
+    !/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(this.asset.isin)){
+      this.assetIsinError = true;
+    }
+
+    if(this.assetToOption() == -1){
+      this.assetTypeError = true;
+    }
+
+    let anyError = this.assetNameError || this.assetIsinError || this.assetTypeError;
+
+    if (anyError) {
+      let errorMessage = `${this.translateService.instant('messages.errorFields')}<br>`;
+      if (this.assetNameError)
+        errorMessage += `<br>- ${this.translateService.instant('messages.errorEmptyName')}`;
+      if (this.assetIsinError)
+        errorMessage += `<br>- ${this.translateService.instant('messages.errorIsinFormat')}`;
+      if (this.assetTypeError)
+        errorMessage += `<br>- ${this.translateService.instant('messages.errorMissingType')}`;
+      this.dialog.open(ErrorDialogComponent, {
+        data: { errorMessage: errorMessage }
+      });
+    }
+    return anyError;
+  }
 }
 

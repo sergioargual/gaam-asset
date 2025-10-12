@@ -12,6 +12,7 @@ import { MatDialogContent, MatDialogActions, MatDialogModule} from "@angular/mat
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { InputTextComponent } from '../../components/input-text/input-text.component';
 import { InputSelectComponent } from '../../components/input-select/input-select.component';
+import { ErrorDialogComponent } from '../../components/error-dialog/error-dialog.component';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { InputSelectComponent } from '../../components/input-select/input-select
     ColumnsFilterPipe,
     QuestionDialogComponent,
     InputTextComponent,
-    InputSelectComponent
+    InputSelectComponent,
+    ErrorDialogComponent,
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -28,9 +30,9 @@ import { InputSelectComponent } from '../../components/input-select/input-select
     ReactiveFormsModule,
     TranslateModule.forChild({
         loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient] // ← HttpClient como dependencia
+          provide: TranslateLoader,
+          useFactory: HttpLoaderFactory,
+          deps: [HttpClient] // ← HttpClient como dependencia
         }
     }),
     MatDialogModule,
@@ -39,7 +41,8 @@ import { InputSelectComponent } from '../../components/input-select/input-select
   exports: [
     ColumnsFilterPipe,
     InputTextComponent,
-    InputSelectComponent
+    InputSelectComponent,
+    ErrorDialogComponent,
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })

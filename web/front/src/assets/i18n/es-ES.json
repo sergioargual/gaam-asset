@@ -67,7 +67,11 @@
         "no_values": "No se han encontrado coincidencias.",
         "confirmDeleteAsset": "Esta acción no se puede deshacer. ¿Desea borrar el activo: {{name}}?",
         "editAssetOk": "El Activo ha sido editado correctamente.",
-        "newAssetOk": "El Activo ha sido creado correctamente."
+        "newAssetOk": "El Activo ha sido creado correctamente.",
+        "errorFields": "Existen campos erroneos:",
+        "errorEmptyName": "El campo Nombre no puede estar vacío o contener espacios.",
+        "errorMissingType": "Es necesario asignar un Tipo de activo.",
+        "errorIsinFormat": "El ISIN es erroneo o esta vacío: El código ISIN debe tener el formato correcto: 2 letras + 9 alfanuméricos + 1 dígito"
     },
     "buttons":{
         "accept":"Aceptar",
@@ -95,11 +99,13 @@
     },
     "info":{
         "assetName": "Nombre del Activo. Obligatorio.",
-        "assetDescription":"Breve texto para dar contexto al activo. Opcional.",
+        "assetDescription": "Breve texto para dar contexto al activo. Opcional.",
         "assetTypeCod": "Indica si el activo es de tipo Fijo o Variable. Obligatorio.",
-        "urlWeb": "URL de la web",
-        "sector": "Sector al que pertenece la empresa",
-        "ticker": "Ticker de la acción",
-        "shares": "Número total de acciones en circulación"
+        "urlWeb": "URL de la web. Opcional.",
+        "sector": "Sector al que pertenece la empresa. Opcional.",
+        "ticker": "Ticker de la acción. Opcional.",
+        "shares": "Número total de acciones en circulación. Obligatorio.",
+        "isin": "Código ISIN (International Securities Identification Number) para una acción o un bono de renta fija. Obligatorio.",
+        "marketExchange": "Mercado de cotización. Opcional."
     }
 }
