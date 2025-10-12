@@ -3,7 +3,9 @@
         <div class="header-filters">
             <div class="flex justify-between">
                 <div class="title">{{"asset.variable" | translate}}</div>
+                <app-pagination id="app-pagination" [currentPage]="pagination.currentPage" (currentPageChange)="pagination.currentPage = $event; getData()" [totalRows]="pagination.totalRows" [totalPages]="pagination.totalPages" [pageSize]="pagination.pageSize"></app-pagination>
             </div>
+            <!--<app-filters [filters]="filtersAssets" (filtersChange)="pagination.currentPage=1; onFiltersChange($event)"></app-filters>-->
         </div>
         <div class="table-panel">
             <table class="default-table">
@@ -54,6 +56,19 @@
                         </td>
                     </tr>
                 </tbody>
+                <tbody *ngIf="variableAssetList != undefined && variableAssetList.length == 0 && !dataLoaded">
+                <tr *ngFor="let row of [].constructor(pagination.pageSize > 6 ? 6 : pagination.pageSize); let i = index">
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                </tr>
+            </tbody>
                 <tbody *ngIf="variableAssetList != undefined && variableAssetList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
@@ -61,3 +76,4 @@
         </div>
     </div>
 </div>
+

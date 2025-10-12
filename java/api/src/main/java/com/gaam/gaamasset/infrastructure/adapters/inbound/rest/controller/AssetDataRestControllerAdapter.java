@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAssetRequest;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.FilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
@@ -59,11 +60,20 @@ public interface AssetDataRestControllerAdapter {
 
         }
     )
-    @GetMapping(
+    @PostMapping(
         path = "/variable-asset",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<VariableAssetsResponse> getVariableAssets() throws Exception;
+    ResponseEntity<VariableAssetsResponse> getVariableAssets(
+        @Parameter(
+            description = "Filters and Pagination request", 
+            required = true,
+            schema = @Schema(implementation = FilterAndPaginationRequest.class)
+        )
+        @RequestBody
+        @Valid
+        @NotNull final FilterAndPaginationRequest filterAndPaginationRequest) throws Exception;
 
     @Operation(
         description = "Endpoint to delete asset",

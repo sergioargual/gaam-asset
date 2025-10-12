@@ -3,6 +3,8 @@ import { GlobalConstants } from '../common/global-constants';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Asset } from '../models/Asset';
+import { Filters } from '../models/Filters';
+import { Pagination } from '../models/Pagination';
 
 @Injectable({
   providedIn: 'root'
@@ -21,8 +23,8 @@ export class AssetService {
         return this.http.get<any>(`${this.apiUrl}/fixed-asset`);
       }
 
-      getVariableAsset(): Observable<any> {
-        return this.http.get<any>(`${this.apiUrl}/variable-asset`);
+      getVariableAsset(filters : Filters, pagination: Pagination): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/variable-asset`, { filters: filters.getJSON(), pagination :pagination });
       }
 
       deleteAsset(assetId: number): Observable<any> {

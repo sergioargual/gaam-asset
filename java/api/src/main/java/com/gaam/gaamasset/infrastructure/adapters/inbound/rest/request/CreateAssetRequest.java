@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Fixed asset response")
+@Schema(description = "Fixed asset request")
 public class CreateAssetRequest implements Serializable{
     
     private static final long serialVersionUID = 134235236234634L;

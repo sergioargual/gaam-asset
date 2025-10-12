@@ -23,4 +23,8 @@ public class VariableAssetsResponse implements Dto<String> {
     @Schema(description = "List of variable assets response")
     private List<VariableAssetResponse> variableAssetResponses;
 
+    /** Page, Number of rows and size of variable assets response. */
+    @Schema(description = "Page, Number of rows and size of variable assets response")
+    private PaginationResponse pagination;
+
 }

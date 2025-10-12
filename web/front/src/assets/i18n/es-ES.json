@@ -61,7 +61,8 @@
     "filters": {
         "fixAsset": "Activo Fijo",
         "variableAsset": "Activo Variable",
-        "select_option" : "Seleccione una opción"
+        "select_option" : "Seleccione una opción",
+        "description": "Introduzca Nombre o Descripción"
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",

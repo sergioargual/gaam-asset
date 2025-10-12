@@ -3,8 +3,12 @@ package com.gaam.gaamasset.infrastructure.adapters.outbound.rest.impl;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
+import com.gaam.gaamasset.application.constant.AssetTypeEnum;
 import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
@@ -71,6 +75,21 @@ public class AssetRepositoryAdapter implements AssetRepositoryPort {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("ERROR: " + e.getMessage());
         }
+    }
+
+    @Override
+    public Page<Asset> findAll(Specification<Asset> spec, Pageable pageable) {
+        
+        Page<Asset> pageAsset = assetJpaRepository.findAll(
+            Specification.where(spec)
+                .and((root, query, cb) -> 
+                    cb.equal(root.get("assetTypeCod"), AssetTypeEnum.VARIABLE.getAssetTypeCod())),
+            pageable
+        );
+        return pageAsset;
+
+        
+
     }
 
 }   
