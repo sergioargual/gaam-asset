@@ -169,7 +169,7 @@ export class AssetDetailComponent implements OnInit {
     this.assetIsinError = false;
     this.assetTypeError = false;
 
-    if(this.asset.name == null || this.asset.name == '' || /[\s\t]/.test(this.asset.name)){
+    if(this.asset.name == null || this.asset.name == ''){
       this.assetNameError = true;
     }
 
