@@ -1,0 +1,21 @@
+<div class="flex-row">
+    <label [class]="checkVisible ? 'min-w-' + (+labelMinSize) + 'px' : 'min-w-' + (+labelMinSize) + 'px'">{{ label }}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-select"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <mat-checkbox *ngIf="checkVisible"
+        [(ngModel)]="isChecked"
+        (change)="toggleSelectState()"
+        [checked]="selectedValue != -1">
+        </mat-checkbox>
+        <select [class]="error ? 'error-input' : ''" [(ngModel)]="selectedValue" (change)="onSelectChange()" [disabled]="!isChecked && checkVisible">
+            <option *ngIf="selectedValue == -1" value=-1 disabled selected>{{"filters.select_option" | translate}}</option>
+            <option *ngFor="let option of options" [value]=option.value>{{option.label}}</option>
+        </select>
+    </ng-container>
+
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>

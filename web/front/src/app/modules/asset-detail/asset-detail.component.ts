@@ -31,12 +31,18 @@ export class AssetDetailComponent implements OnInit {
     assetTypeCod: ""
   };
 
+  typeOptions: SelectOption[] = [
+    {value: 1, label: "F"},
+    {value: 2, label: "V"}
+  ];
+
   assetWithoutChanges!: Asset;
   originalDesc = "";
   shown_info = "";
   loading = false;
   generationTypeOptions: SelectOption[] = [];
   assetNameError = false;
+  assetTypeError = false;
 
   constructor(
     private route: ActivatedRoute, 
@@ -135,6 +141,20 @@ export class AssetDetailComponent implements OnInit {
       "Ok",
       { duration: 5000 }
     );
+  }
+
+  public assetToOption(): number {
+    const selectedOption = this.typeOptions.find(
+      option => option.label === this.asset.assetTypeCod
+    );
+    return selectedOption ? selectedOption.value : -1;
+  }
+
+  public optionToAsset(value: any){
+    const selectedOption = this.typeOptions.find(option => option.value.toString() === value);
+    if (selectedOption) {
+      this.asset.assetTypeCod = selectedOption.label;
+    }
   }
 
 }

@@ -8,15 +8,18 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { CustomTranslateLoader, HttpLoaderFactory } from '../../core/CustomTranslateLoader';
 import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
 import { QuestionDialogComponent } from '../../components/question-dialog/question-dialog.component';
-import { MatDialogContent, MatDialogActions, MatDialogModule } from "@angular/material/dialog";
+import { MatDialogContent, MatDialogActions, MatDialogModule} from "@angular/material/dialog";
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { InputTextComponent } from '../../components/input-text/input-text.component';
+import { InputSelectComponent } from '../../components/input-select/input-select.component';
 
 
 @NgModule({
   declarations: [
     ColumnsFilterPipe,
     QuestionDialogComponent,
-    InputTextComponent
+    InputTextComponent,
+    InputSelectComponent
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -30,11 +33,13 @@ import { InputTextComponent } from '../../components/input-text/input-text.compo
             deps: [HttpClient] // ← HttpClient como dependencia
         }
     }),
-    MatDialogModule
+    MatDialogModule,
+    MatCheckboxModule
   ],
   exports: [
     ColumnsFilterPipe,
-    InputTextComponent
+    InputTextComponent,
+    InputSelectComponent
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })

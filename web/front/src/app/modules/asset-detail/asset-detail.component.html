@@ -15,7 +15,15 @@
             <app-input-text id="desc" [multiLine]="true" [(value)]="asset.description" label="{{ 'asset.description' | translate }}" infoText="{{ 'info.assetDescription' | translate }}" [loading]="loading"></app-input-text>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
-            <app-input-text id="assetTypeCod" [(value)]="asset.assetTypeCod" label="{{ 'asset.assetTypeCod' | translate }}" infoText="{{ 'info.assetTypeCod' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="this.type_cod != null"></app-input-text>
+            <app-input-select 
+                label="{{ 'asset.assetTypeCod' | translate }}" 
+                infoText="{{ 'info.assetTypeCod' | translate }}" 
+                [selectedValue]="assetToOption()" 
+                [options]="typeOptions" 
+                (selectedValueChange)="optionToAsset($event)" 
+                [loading]="loading" 
+                [error]="this.assetTypeError">
+            </app-input-select>
         </div>
         <div class="grid md:grid-cols-2 md:gap-10">
             <app-input-text id="isin" [(value)]="asset.isin" label="{{ 'asset.isin' | translate }}" infoText="{{ 'info.isin' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="false"></app-input-text>
