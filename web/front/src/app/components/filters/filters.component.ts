@@ -6,7 +6,7 @@ import { SelectOption } from '../../models/SelectOption';
 @Component({
   selector: 'app-filters',
   templateUrl: './filters.component.html',
-  styleUrls: ['./filters.component.scss']
+  styleUrls: ['./filters.component.css']
 })
 export class FiltersComponent {
 

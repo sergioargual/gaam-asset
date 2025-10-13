@@ -34,3 +34,11 @@ option{
 input:focus, select:focus {
     outline: none;
 }
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}

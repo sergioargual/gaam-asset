@@ -4,7 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 @Component({
   selector: 'app-filter-text',
   templateUrl: './filter-text.component.html',
-  styleUrls: ['./filter-text.component.scss']
+  styleUrls: ['./filter-text.component.css']
 })
 export class FilterTextComponent {
   @Input()
