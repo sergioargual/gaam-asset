@@ -5,6 +5,8 @@ import { Asset } from '../../models/Asset';
 import { QuestionDialogComponent } from '../../components/question-dialog/question-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Filters } from '../../models/Filters';
+import { Pagination } from '../../models/Pagination';
 
 @Component({
   selector: 'app-fix',
@@ -17,12 +19,19 @@ export class FixComponent {
   headers : any[] = [];
   fixAssetList: Asset[] = []; 
   data: any[] = [];
+  filtersAssets : Filters = new Filters("");
+  pagination : Pagination = new Pagination()
   constructor(private translate: TranslateService, private assetService: AssetService, private dialog: MatDialog,
     private _snackBar: MatSnackBar) { 
 
     this.translate.get('headers.asset').subscribe((data: any) => {
       this.headers = data;
     });
+
+    const filters = sessionStorage.getItem("filters-assets-gaam");
+    if(filters != null && filters != ""){
+      this.filtersAssets.fromPersistedJSON(JSON.parse(filters));
+    }
 
     this.getData();
 
@@ -53,6 +62,12 @@ export class FixComponent {
         }
       });
     }
+  }
+
+  onFiltersChange(newFilters: Filters) {
+    this.filtersAssets = newFilters;
+    sessionStorage.setItem("filters-assets-gaam", JSON.stringify(this.filtersAssets.getJSONtoPersist()));
+    this.getData()
   }
 
 }
