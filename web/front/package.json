@@ -24,6 +24,7 @@
     "@ngx-translate/http-loader": "^17.0.0",
     "chart.js": "^4.5.0",
     "component": "^1.1.0",
+    "cronstrue": "^3.3.0",
     "ngx-skeleton-loader": "^10.0.0",
     "quill": "^2.0.3",
     "rxjs": "~7.8.0",

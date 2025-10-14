@@ -1,0 +1,12 @@
+<div class="flex-row">
+    <label [class]="'min-w-['+labelMinSize+'px]'">{{ label }}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-checkbox"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <mat-checkbox  [checked]="value" (change)="onIsCheckedChange()"></mat-checkbox>
+    </ng-container>
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>

@@ -19,6 +19,12 @@ import { FiltersComponent } from '../../components/filters/filters.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { PaginationComponent } from '../../components/pagination/pagination.component';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { InputAutocompleteComponent } from '../../components/input-autocomplete/input-autocomplete.component';
+import { InputCheckboxComponent } from '../../components/input-checkbox/input-checkbox.component';
+import { InputCronFormatComponent } from '../../components/input-cron-format/input-cron-format.component';
+import { InputExportImportComponent } from '../../components/input-export-import/input-export-import.component';
+import { MatChipsModule } from '@angular/material/chips';
 
 
 @NgModule({
@@ -31,10 +37,15 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
     FilterSelectComponent,
     FilterTextComponent,
     FiltersComponent,
-    PaginationComponent
+    PaginationComponent,
+    InputCheckboxComponent,
+    InputAutocompleteComponent,
+    InputExportImportComponent,
+    InputCronFormatComponent,
   ],
   imports: [
     NgxSkeletonLoaderModule,
+    MatAutocompleteModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
@@ -48,7 +59,8 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
     MatDialogModule,
     MatCheckboxModule,
     MatIconModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    MatChipsModule,
   ],
   exports: [
     ColumnsFilterPipe,
@@ -58,7 +70,11 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
     FilterSelectComponent,
     FilterTextComponent,
     FiltersComponent,
-    PaginationComponent
+    PaginationComponent,
+    InputCheckboxComponent,
+    InputAutocompleteComponent,
+    InputExportImportComponent,
+    InputCronFormatComponent,
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })

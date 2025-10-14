@@ -1,0 +1,37 @@
+<div class="flex-row">
+    <label [for]="id" [class]="'min-w-['+labelMinSize+'px]'">{{label}}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-export">
+            <ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader>
+
+        </div>  
+        <button type="button" 
+        class="btn btn-primary btn-import template">
+        <i class="fa-solid fa-upload"></i>
+        {{ "buttons.import" | translate }}
+</button>
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <div [class]="(error ? 'error-input' : '') + ' input-group' + (isDisabled ? ' disabled-input' : '')">
+            <a type="text" 
+                [id]="id" 
+                [name]="id" 
+                readonly
+                class="text-sm" (click)="downloadFile()">{{isDisabled? "" : value}}</a>
+            <button type="button"  [disabled]="isDisabled"
+                    (click)="fileInput.click()" 
+                    class="btn btn-primary btn-import">
+                    <i class="fa-solid fa-upload"></i>
+                    {{ "buttons.import" | translate }}
+            </button>
+        <input type="file" 
+               #fileInput 
+               style="display: none" 
+               (change)="importFile($event)" 
+               accept=".xlsx">
+    </div>
+    </ng-container>
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>

@@ -1,5 +1,13 @@
 <div class="filters pt-5 flex items-baseline flex-wrap">
-    <app-filter-text *ngIf="filters.description.active" label="{{'filters.description' | translate}}" (filter)="filterDescription()" [textFilter]="filters.description.value"></app-filter-text>
+    <app-filter-text *ngIf="filters.description.active" label="{{'filters.description' | translate}}" controlName='email' (filter)="filterDescription()" [textFilter]="filters.description.value"></app-filter-text>
+    <app-filter-text *ngIf="filters.mailRecipient.active" label="{{'filters.mailRecipient' | translate}}" controlName='mailRecipient' (filter)="filterMailRecipient()" [textFilter]="filters.mailRecipient.value"></app-filter-text>
+    <app-filter-select *ngIf="filters.generation.active" label="{{ 'filters.generation' | translate }}" [selectedValue]="filters.generation.value" [options]="generationOptions" (selectedValueChange)="onGenerationValueChange($event)"></app-filter-select>
+   
+    <app-filter-select *ngIf="filters.format.active" label="{{ 'filters.format' | translate }}" [selectedValue]="filters.format.value" [options]="formatOptions" (selectedValueChange)="onFormatValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.mail.active" label="{{ 'filters.mail' | translate }}" [selectedValue]="filters.mail.value" [options]="mailOptions" (selectedValueChange)="onMailValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.bucket.active" label="{{ 'filters.bucket' | translate }}" [selectedValue]="filters.bucket.value" [options]="bucketOptions" (selectedValueChange)="onBucketValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.drive.active" label="{{ 'filters.drive' | translate }}" [selectedValue]="filters.drive.value" [options]="driveOptions" (selectedValueChange)="onDriveValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.state.active" label="{{ 'filters.state' | translate }}" [selectedValue]="filters.state.value" [options]="stateOptions" (selectedValueChange)="onStateValueChange($event)"></app-filter-select>
     <div title="{{'filters.clear' | translate }}" id="clean-filters" (click)="clearFilters()">
         <i class="bi bi-funnel-fill">
             <i id="mini-cross" class="bi bi-x"></i>
