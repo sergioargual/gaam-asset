@@ -10,16 +10,17 @@
               {{ "navigation.company" | translate}}
             </li>
             <li [class.active]="isAssetsActive()" (click)="assetsShow=!assetsShow; $event.preventDefault();" class="menu-text"> 
-              {{ "navigation.assets.main" | translate }} 
+              {{ "navigation.balance.main" | translate }} 
               <i *ngIf="!assetsShow" class="fa-solid fa-caret-down"></i>
               <i *ngIf="assetsShow" class="fa-solid fa-caret-up"></i>
                 <ul *ngIf="assetsShow" class="submenu">
-                    <li  routerLink="/assets/fixRent" routerLinkActive="active" class="menu-text">
-                      {{ "navigation.assets.fixedIncome" | translate }}
-                    </li>
-                    <li  routerLink="/assets/variableRent" routerLinkActive="active" class="menu-text">
-                      {{ "navigation.assets.variableIncome" | translate }}
-                    </li>
+                  <li  routerLink="/assets/variableRent" routerLinkActive="active" class="menu-text">
+                    {{ "navigation.balance.variableIncome" | translate }}
+                  </li>
+                  <li  routerLink="/assets/fixRent" routerLinkActive="active" class="menu-text">
+                    {{ "navigation.balance.fixedIncome" | translate }}
+                  </li>
+                    
                 </ul>
             </li>
             <li routerLink="/documents" routerLinkActive="active" class="menu-text">{{ "navigation.documents" | translate}}</li>

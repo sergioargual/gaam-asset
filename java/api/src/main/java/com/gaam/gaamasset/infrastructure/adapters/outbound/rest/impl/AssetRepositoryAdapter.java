@@ -80,15 +80,7 @@ public class AssetRepositoryAdapter implements AssetRepositoryPort {
     @Override
     public Page<Asset> findAll(Specification<Asset> spec, Pageable pageable) {
         
-        Page<Asset> pageAsset = assetJpaRepository.findAll(
-            Specification.where(spec)
-                .and((root, query, cb) -> 
-                    cb.equal(root.get("assetTypeCod"), AssetTypeEnum.VARIABLE.getAssetTypeCod())),
-            pageable
-        );
-        return pageAsset;
-
-        
+        return assetJpaRepository.findAll(Specification.where(spec), pageable);
 
     }
 

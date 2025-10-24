@@ -2,10 +2,10 @@
     "navigation": {
         "title": "GAAM",
         "company": "Empresa",
-        "assets": {
-            "main": "Activos",                   
-            "variableIncome": "Variables",
-            "fixedIncome": "Fijos"
+        "balance": {
+            "main": "Balance",                   
+            "variableIncome": "Activos",
+            "fixedIncome": "Pasivos"
         },
             "documents": "Documentos",
             "control-panel": "Panel de Control",
