@@ -16,43 +16,20 @@ export class FiltersComponent {
   @Output()
   filtersChange = new EventEmitter<Filters>();
 
-  mailOptions: SelectOption[] = [];
-
-  stateOptions: SelectOption[] = [];
-
-  bucketOptions: SelectOption[] = [];
-  driveOptions: SelectOption[] = [];
-
-  public onGenerationValueChange(value: any){
-    this.filters.generation.setValue = Math.floor(value);
+  public onAssetTypeValueChange(value: any){
+    this.filters.assetType.setValue = Math.floor(value);
     this.filtersChange.emit(this.filters);
   }
-  public onFormatValueChange(value: any){
-    this.filters.format.setValue = Math.floor(value);
+  public onSectorValueChange(value: any){
+    this.filters.sector.setValue = Math.floor(value);
     this.filtersChange.emit(this.filters);
   }
-  public onMailValueChange(value: any){
-    this.filters.mail.setValue = Math.floor(value);
-    this.filtersChange.emit(this.filters);
-  }
-  public onStateValueChange(value: any){
-    this.filters.state.setValue = Math.floor(value);
-    this.filtersChange.emit(this.filters);
-  }
-  public onBucketValueChange(value: any){
-    this.filters.bucket.setValue = Math.floor(value);
-    this.filtersChange.emit(this.filters);
-  }
-  public onDriveValueChange(value: any){
-    this.filters.drive.setValue = Math.floor(value);
+  public onMarketValueChange(value: any){
+    this.filters.market.setValue = Math.floor(value);
     this.filtersChange.emit(this.filters);
   }
 
   filterDescription(){
-    this.filtersChange.emit(this.filters);
-  }
-
-  filterMailRecipient(){
     this.filtersChange.emit(this.filters);
   }
 
@@ -61,23 +38,24 @@ export class FiltersComponent {
     this.filtersChange.emit(this.filters);
   }
 
-  generationOptions: SelectOption[] = [];
+  sectorOptions: SelectOption[] = [];
 
-  formatOptions: SelectOption[] = [
-    {value: 1, label: "XLSX"},
-    {value: 2, label: "PDF"},
-    {value: 3, label: "CSV"}
-  ];
+  marketOptions: SelectOption[] = [];
+
+  assetTypeOptions: SelectOption[] = [];
 
   constructor(private translateService : TranslateService) {
     this.translateService.get('filters').subscribe(translations => {
       const filterTranslations = translations;
+
+      this.assetTypeOptions = [
+        { value: 1, label: filterTranslations['fixAsset'] },
+        { value: 2, label: filterTranslations['variableAsset'] }
+      ];
     });
   }
 
-  ngOnInit(): void {
-
-  }
+  ngOnInit(): void {}
 
   
 }

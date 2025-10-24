@@ -44,6 +44,7 @@ public interface AssetsMapper {
     @Mapping(target = "shares", source = "shares")
     @Mapping(target = "marketExchange", source = "marketExchange")
     @Mapping(target = "sector", source = "sector")
+    @Mapping(target = "assetTypeCod", source = "assetTypeCod")
     VariableAssetResponse variableAssetsRequestToResponse(VariableAssetEntity variableAssetEntity);
 
     @Mapping(target = "id", ignore = true)

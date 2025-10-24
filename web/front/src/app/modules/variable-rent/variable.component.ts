@@ -19,7 +19,7 @@ export class VariableComponent {
   headers : any[] = [];
   variableAssetList: Asset[] = []; 
   data: any[] = [];
-  filtersAssets : Filters = new Filters("");
+  filtersAssets : Filters = new Filters("", 0, 0, 0);
   pagination : Pagination = new Pagination()
 
   constructor(private translate: TranslateService, private assetService: AssetService, private dialog: MatDialog,
@@ -33,9 +33,7 @@ export class VariableComponent {
     if(filters != null && filters != ""){
       this.filtersAssets.fromPersistedJSON(JSON.parse(filters));
     }
-
     this.getData();
-
   }
 
   getData(){

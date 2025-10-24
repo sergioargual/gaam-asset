@@ -26,4 +26,6 @@ public class VariableAssetEntity {
 	private String shares;
 
     private String marketExchange;
+
+    private String assetTypeCod;
 }

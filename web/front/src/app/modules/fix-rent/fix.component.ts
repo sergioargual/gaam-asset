@@ -19,7 +19,7 @@ export class FixComponent {
   headers : any[] = [];
   fixAssetList: Asset[] = []; 
   data: any[] = [];
-  filtersAssets : Filters = new Filters("");
+  filtersAssets : Filters = new Filters("", 0, 0, 0);
   pagination : Pagination = new Pagination()
   constructor(private translate: TranslateService, private assetService: AssetService, private dialog: MatDialog,
     private _snackBar: MatSnackBar) { 
@@ -69,5 +69,4 @@ export class FixComponent {
     sessionStorage.setItem("filters-assets-gaam", JSON.stringify(this.filtersAssets.getJSONtoPersist()));
     this.getData()
   }
-
 }

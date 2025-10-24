@@ -2,23 +2,24 @@
     <!--<div class="flex justify-between">-->
         <div class="header-filters">
             <div class="flex justify-between">
-                <div class="title">{{"asset.variable" | translate}}</div>
+                <div class="title">{{"asset.main" | translate}}</div>
                 <app-pagination id="app-pagination" [currentPage]="pagination.currentPage" (currentPageChange)="pagination.currentPage = $event; getData()" [totalRows]="pagination.totalRows" [totalPages]="pagination.totalPages" [pageSize]="pagination.pageSize"></app-pagination>
             </div>
-            <!--<app-filters [filters]="filtersAssets" (filtersChange)="pagination.currentPage=1; onFiltersChange($event)"></app-filters>-->
+            <app-filters [filters]="filtersAssets" (filtersChange)="pagination.currentPage=1; onFiltersChange($event)"></app-filters>
         </div>
         <div class="table-panel">
             <table class="default-table">
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['name', 'sector', 'isin', 'ticker',
+                        | columnsFilter: ['name', 'sector', 'isin', 'ticker', 'assetTypeCod',
                         'market_exchange', 'url_web']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
                             || column.cod === 'sector'
                             || column.cod === 'isin'
                             || column.cod === 'ticker'
+                            || column.cod === 'assetTypeCod'
                             || column.cod === 'total_equity'
                             || column.cod === 'market_exchange'
                             || column.cod === 'url_web'
@@ -40,6 +41,8 @@
                         <td>{{ row.isin }}</td>
 
                         <td>{{ row.ticker }}</td>
+
+                        <td>{{ row.assetTypeCod }}</td>
 
                         <td>{{ row.marketExchange }}</td>
 

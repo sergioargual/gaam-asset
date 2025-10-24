@@ -18,4 +18,7 @@ public class FilterRequest implements Serializable{
     private static final long serialVersionUID = 134235236234634L;
 
     private String description;
+    private String assetTypeCod;
+    private int sector;
+    private int market;
 }

@@ -38,4 +38,7 @@ public class VariableAssetResponse {
 
     @Schema(description = "market exchange")
 	private String marketExchange;
+
+    @Schema(description = "asset type")
+	private String assetTypeCod;
 }

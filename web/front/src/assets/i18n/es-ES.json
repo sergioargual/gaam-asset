@@ -30,6 +30,7 @@
             { "cod": "sector", "desc": "Sector" },
             { "cod": "isin", "desc": "ISIN" },
             { "cod": "ticker", "desc": "Ticker" },
+            { "cod": "assetTypeCod", "desc": "Tipo" },
             { "cod": "total_equity", "desc": "Acciones" },
             { "cod": "market_exchange", "desc": "Mercado" },
             { "cod": "url_web", "desc": "URL" }
@@ -43,6 +44,7 @@
     },
     
     "asset":{
+        "main": "Activos" ,
         "fix": "Renta Fija" ,
         "variable": "Renta Variable",
         "new": "Nuevo Activo",
@@ -58,11 +60,38 @@
         "ticker": "Ticker",
         "assetTypeCod": "Tipo"
     },
+
+    "liabilities":{
+        "main": "Pasivos"
+    },
+    
     "filters": {
-        "fixAsset": "Activo Fijo",
-        "variableAsset": "Activo Variable",
+        "fixAsset": "Fijo",
+        "variableAsset": "Variable",
         "select_option" : "Seleccione una opción",
-        "description": "Introduzca Nombre o Descripción"
+        "description": "Introduzca Nombre o Descripción",
+        "assetType": "Tipo",
+        "sector": "Sector",
+        "market": "Mercado",
+        "generation": "Generación",
+        "mailRecipient": "Introduzca correo destinatario",
+        "format": "Formato",
+        "mail": "Correo",
+        "bucket": "Bucket",
+        "drive": "Drive",
+        "state": "Estado",
+        "yes": "Si",
+        "no": "No",
+        "all_m": "Todos",
+        "all_f": "Todas",
+        "clear": "Limpiar Filtros",
+        "generationFull": "Total",
+        "generationStore": "Almacén",
+        "generationSector": "Sector",
+        "generationStoreSector": "Almacén-Sector",
+        "accepted": "Aceptada",
+        "rejected": "Rechazada",
+        "pending": "Pendiente"
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",

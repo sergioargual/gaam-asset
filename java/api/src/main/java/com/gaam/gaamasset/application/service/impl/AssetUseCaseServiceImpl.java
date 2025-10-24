@@ -289,6 +289,10 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
         if (requestMessage.getFilters().getDescription() != null && !requestMessage.getFilters().getDescription().isEmpty()) {
             spec = spec.and(AssetSpecifications.descriptionOrNameContains(requestMessage.getFilters().getDescription()));
         }
+
+        if (requestMessage.getFilters().getAssetTypeCod() != null && !requestMessage.getFilters().getAssetTypeCod().isEmpty()) {
+            spec = spec.and(AssetSpecifications.assetTypeCod(requestMessage.getFilters().getAssetTypeCod()));
+        }
         
         assetPage = assetRepositoryPort.findAll(spec, pageable);
 
@@ -309,6 +313,7 @@ public class AssetUseCaseServiceImpl implements AssetUseCaseServicePort{
                     .ticker(asset.getTicker())
                     .urlWeb(asset.getUrlWeb())
                     .marketExchange(asset.getMarketExchange())
+                    .assetTypeCod(asset.getAssetTypeCod())
                     .build());
         }
 

@@ -11,6 +11,7 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.FilterAnd
 public interface FilterAndPaginationMapper {
 
     @Mapping(target = "filters.description", source = "filterAndPaginationRequest.filters.description")
+    @Mapping(target = "filters.assetTypeCod", source = "filterAndPaginationRequest.filters.assetTypeCod")
     @Mapping(target = "pagination.currentPage", source = "filterAndPaginationRequest.pagination.currentPage")
     @Mapping(target = "pagination.totalPages", source = "filterAndPaginationRequest.pagination.totalPages")
     @Mapping(target = "pagination.totalRows", source = "filterAndPaginationRequest.pagination.totalRows")

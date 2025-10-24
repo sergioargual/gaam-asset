@@ -18,4 +18,12 @@ public class AssetSpecifications {
                     )
                 );
     }
+
+    public static Specification<Asset> assetTypeCod(String assetTypeCod) {
+        return (root, query, criteriaBuilder) ->
+                criteriaBuilder.equal(
+                    criteriaBuilder.lower(root.get("assetTypeCod")),
+                    assetTypeCod.toLowerCase()
+                );
+    }
 }
