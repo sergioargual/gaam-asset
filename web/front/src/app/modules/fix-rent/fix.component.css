@@ -145,4 +145,12 @@ td, th {
   padding: 8px;
   text-align: left;
 }
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
     

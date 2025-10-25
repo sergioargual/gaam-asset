@@ -35,6 +35,11 @@
             { "cod": "total_equity", "desc": "Acciones" },
             { "cod": "market_exchange", "desc": "Mercado" },
             { "cod": "url_web", "desc": "URL" }
+        ],
+        "liability":[
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "description", "desc": "Descripción" },
+            { "cod": "liabilityTypeCod", "desc": "Tipo" }
         ]
     },
 
@@ -51,6 +56,7 @@
         "new": "Nuevo Activo",
         "edit": "Editar Activo",
         "delete": "Borrar Activo",
+        "see": "Ver Activo",
         "name": "Nombre",
         "description": "Descripción",
         "isin": "ISIN",
@@ -63,8 +69,15 @@
         "liquidAsset": "Activos líquidos"
     },
 
-    "liabilities":{
-        "main": "Pasivos"
+    "liability":{
+        "main": "Pasivos",
+        "new": "Nuevo Gasto",
+        "edit": "Editar Gasto",
+        "delete": "Borrar Gasto",
+        "see": "Ver Gasto",
+        "name": "Nombre",
+        "description": "Descripción",
+        "liabilityTypeCod": "Tipo"
     },
     
     "filters": {
@@ -93,7 +106,22 @@
         "generationStoreSector": "Almacén-Sector",
         "accepted": "Aceptada",
         "rejected": "Rechazada",
-        "pending": "Pendiente"
+        "pending": "Pendiente",
+        "liabilityTypeCod": "Tipo",
+        "O": "Otros",
+        "OF": "Obligaciones Financieras",
+        "OFT": "Obligaciones Fiscales y Tributarias",
+        "OPC": "Otros Pasivos Corrientes",
+        "FE": "Financiación Estructurada",
+        "P": "Provisiones",
+        "PLP": "Otros Pasivos a Largo Plazo",
+        "REP": "Relacionados con la Estructura Patrimonial",
+        "RGA": "Relacionados con la Gestión de Activos",
+        "OLC": "Obligaciones Legales y Contractuales",
+        "GA": "Garantías y Avales",
+        "CF": "Contingencias Fiscales",
+        "OC": "Otras Contingencias",
+        "GE": "Gastos de Explotación"
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",

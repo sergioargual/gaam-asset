@@ -1,6 +1,5 @@
 package com.gaam.gaamasset.application.model.command;
 
-import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.FilterAndPaginationRequestMessage;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBase;
 

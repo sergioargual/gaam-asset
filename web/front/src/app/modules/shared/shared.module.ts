@@ -25,6 +25,7 @@ import { InputCheckboxComponent } from '../../components/input-checkbox/input-ch
 import { InputCronFormatComponent } from '../../components/input-cron-format/input-cron-format.component';
 import { InputExportImportComponent } from '../../components/input-export-import/input-export-import.component';
 import { MatChipsModule } from '@angular/material/chips';
+import { LiabilityFiltersComponent } from '../../components/liability-filters/liability-filters.component';
 
 
 @NgModule({
@@ -42,6 +43,7 @@ import { MatChipsModule } from '@angular/material/chips';
     InputAutocompleteComponent,
     InputExportImportComponent,
     InputCronFormatComponent,
+    LiabilityFiltersComponent
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -75,6 +77,7 @@ import { MatChipsModule } from '@angular/material/chips';
     InputAutocompleteComponent,
     InputExportImportComponent,
     InputCronFormatComponent,
+    LiabilityFiltersComponent
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })
