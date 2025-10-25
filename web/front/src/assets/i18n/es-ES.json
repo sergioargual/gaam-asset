@@ -7,11 +7,12 @@
             "variableIncome": "Activos",
             "fixedIncome": "Pasivos"
         },
-            "documents": "Documentos",
-            "control-panel": "Panel de Control",
-            "calendar": "Calendario",
-            "news": "Noticias",
-            "dashboard": "Dashboard"
+        "documents": "Documentos",
+        "tasks": "Tareas",
+        "control-panel": "Panel de Control",
+        "calendar": "Calendario",
+        "news": "Noticias",
+        "dashboard": "Dashboard"
     },
     "headers": {
         "company": [
@@ -58,7 +59,8 @@
         "shares": "Acciones Totales",
         "sector": "Sector",
         "ticker": "Ticker",
-        "assetTypeCod": "Tipo"
+        "assetTypeCod": "Tipo",
+        "liquidAsset": "Activos líquidos"
     },
 
     "liabilities":{

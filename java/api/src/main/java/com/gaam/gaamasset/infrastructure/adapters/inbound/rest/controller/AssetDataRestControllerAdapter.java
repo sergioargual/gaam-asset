@@ -61,7 +61,7 @@ public interface AssetDataRestControllerAdapter {
         }
     )
     @PostMapping(
-        path = "/variable-asset",
+        path = "/asset",
         consumes = MediaType.APPLICATION_JSON_VALUE,
         produces = MediaType.APPLICATION_JSON_VALUE
     )

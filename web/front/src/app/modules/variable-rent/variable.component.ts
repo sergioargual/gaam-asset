@@ -39,7 +39,7 @@ export class VariableComponent {
   getData(){
 
     this.dataLoaded=false; 
-    this.assetService.getVariableAsset(this.filtersAssets, this.pagination).subscribe((response: any) => {
+    this.assetService.getAllAssets(this.filtersAssets, this.pagination).subscribe((response: any) => {
       this.variableAssetList = response.variableAssetResponses;
       this.pagination = response.pagination;
       this.dataLoaded=true;

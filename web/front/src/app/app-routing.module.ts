@@ -8,7 +8,7 @@ export const routes: Routes = [
     //canActivate: [AuthGuard]  
   },
   { 
-    path: 'assets',
+    path: 'balance',
     children: [
       {
         path: '',
@@ -16,12 +16,12 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       { 
-        path: 'fixRent', 
+        path: 'liabilities', 
         loadChildren: () => import('./modules/fix-rent/fix.module').then(m => m.FixModule),
         //canActivate: [AuthGuard]
       }, 
       { 
-        path: 'variableRent', 
+        path: 'assets', 
         loadChildren: () => import('./modules/variable-rent/variable.module').then(m => m.VariableModule),
         //canActivate: [AuthGuard]
       }

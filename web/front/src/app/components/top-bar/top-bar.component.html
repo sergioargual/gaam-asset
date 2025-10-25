@@ -14,16 +14,16 @@
               <i *ngIf="!assetsShow" class="fa-solid fa-caret-down"></i>
               <i *ngIf="assetsShow" class="fa-solid fa-caret-up"></i>
                 <ul *ngIf="assetsShow" class="submenu">
-                  <li  routerLink="/assets/variableRent" routerLinkActive="active" class="menu-text">
+                  <li  routerLink="/balance/assets" routerLinkActive="active" class="menu-text">
                     {{ "navigation.balance.variableIncome" | translate }}
                   </li>
-                  <li  routerLink="/assets/fixRent" routerLinkActive="active" class="menu-text">
+                  <li  routerLink="/balance/liabilities" routerLinkActive="active" class="menu-text">
                     {{ "navigation.balance.fixedIncome" | translate }}
                   </li>
-                    
                 </ul>
             </li>
             <li routerLink="/documents" routerLinkActive="active" class="menu-text">{{ "navigation.documents" | translate}}</li>
+            <li routerLink="/tasks" routerLinkActive="active" class="menu-text">{{ "navigation.tasks" | translate}}</li>
             <li routerLink="/control-panel" routerLinkActive="active" class="menu-text">{{ "navigation.control-panel" | translate}}</li>
             <li routerLink="/calendar" routerLinkActive="active" class="menu-text">{{ "navigation.calendar" | translate}}</li>
             <li routerLink="/news" routerLinkActive="active" class="menu-text">{{ "navigation.news" | translate}}</li>

@@ -23,8 +23,8 @@ export class AssetService {
         return this.http.get<any>(`${this.apiUrl}/fixed-asset`);
       }
 
-      getVariableAsset(filters : Filters, pagination: Pagination): Observable<any> {
-        return this.http.post<any>(`${this.apiUrl}/variable-asset`, { filters: filters.getJSON(), pagination :pagination });
+      getAllAssets(filters : Filters, pagination: Pagination): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/asset`, { filters: filters.getJSON(), pagination :pagination });
       }
 
       deleteAsset(assetId: number): Observable<any> {
