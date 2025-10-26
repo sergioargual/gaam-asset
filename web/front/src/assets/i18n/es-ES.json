@@ -39,7 +39,9 @@
         "liability":[
             { "cod": "name", "desc": "Nombre" },
             { "cod": "description", "desc": "Descripción" },
-            { "cod": "liabilityTypeCod", "desc": "Tipo" }
+            { "cod": "liabilityTypeCod", "desc": "Tipo" },
+            { "cod": "quantity", "desc": "Cantidad(€)" },
+            { "cod": "date", "desc": "Fecha" }
         ]
     },
 
@@ -77,7 +79,9 @@
         "see": "Ver Gasto",
         "name": "Nombre",
         "description": "Descripción",
-        "liabilityTypeCod": "Tipo"
+        "liabilityTypeCod": "Tipo",
+        "quantity": "Cantidad(€)",
+        "date": "Fecha"
     },
     
     "filters": {

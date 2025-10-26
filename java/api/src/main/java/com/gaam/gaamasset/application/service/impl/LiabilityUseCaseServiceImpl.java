@@ -103,6 +103,8 @@ public class LiabilityUseCaseServiceImpl implements LiabilityUseCaseServicePort{
                     .name(liability.getName())  
                     .description(liability.getDescription())
                     .liabilityTypeCod(liability.getLiabilityTypeCod())
+                    .executionDate(liability.getExecutionDate())
+                    .quantity(liability.getQuantity())
                     .build());
         }
 

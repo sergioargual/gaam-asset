@@ -12,10 +12,12 @@
                 <thead>
                     <tr>
                         <th *ngFor="let column of headers 
-                        | columnsFilter: ['name', 'description', 'liabilityTypeCod']"
+                        | columnsFilter: ['name', 'description', 'liabilityTypeCod', 'quantity', 'date']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
                             || column.cod === 'liabilityTypeCod'
+                            || column.cod === 'quantity'
+                            || column.cod === 'date'
                             }">
                             {{column.desc}}
                         </th>
@@ -32,6 +34,11 @@
                         <td>{{ row.description }}</td>
                         
                         <td>{{ row.liabilityTypeCod }}</td>
+
+                        <td>{{ row.quantity }}</td>
+
+                        <td>{{ row.executionDate | date:'medium' }}</td>
+
                         <td>
                             <div>
                                 <i title="{{'liability.see' | translate }}" class="bi bi-eye-fill" [routerLink]="['./detail', row.liabilityId]"></i>

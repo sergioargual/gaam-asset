@@ -3,4 +3,6 @@ export interface Liability {
 	name : string
     description : string
 	liabilityTypeCod: string
+    executionDate: Date
+    quantity: number
 }

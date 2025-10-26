@@ -1,5 +1,7 @@
 package com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity;
 
+import java.sql.Timestamp;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -31,5 +33,11 @@ public class Liability {
 
     @Column(name="liability_type_cod")
 	private String liabilityTypeCod;
+
+    @Column(name="execution_date")
+	private Timestamp executionDate;
+
+    @Column(name="quantity")
+	private double quantity;
 
 }
