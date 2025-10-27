@@ -36,10 +36,15 @@ export const routes: Routes = [
   },
   { path: 'asset-detail', loadChildren: () => import('./modules/asset-detail/asset-detail.module').then(m => m.AssetDetailModule) },
   { 
+    path: 'documents', 
+    loadChildren: () => import('./modules/documents/documents.module').then(m => m.DocumentsModule),
+    //canActivate: [AuthGuard]  
+  },
+  { 
     path: '**',
     redirectTo: '/company',
     pathMatch: 'full'
-  }
+  },
 ];
 
 @NgModule({

@@ -83,6 +83,10 @@
         "quantity": "Cantidad(€)",
         "date": "Fecha"
     },
+
+    "document":{
+        "main": "Documentos"
+    },
     
     "filters": {
         "fixAsset": "Fijo",
