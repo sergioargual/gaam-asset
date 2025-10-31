@@ -138,7 +138,7 @@ export class AssetDetailComponent implements OnInit {
   }
 
   navigateToAsset(): void {
-    this.router.navigate(['/company']);
+    this.router.navigate(['/balance/assets']);
   }
 
   showSuccessNotification(messageKey: string): void {

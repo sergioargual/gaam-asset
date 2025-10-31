@@ -85,7 +85,8 @@
     },
 
     "document":{
-        "main": "Documentos"
+        "main": "Documentos",
+        "upload": "Subir Documento"
     },
     
     "filters": {
