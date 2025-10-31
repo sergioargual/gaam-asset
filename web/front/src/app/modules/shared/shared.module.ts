@@ -26,6 +26,7 @@ import { InputCronFormatComponent } from '../../components/input-cron-format/inp
 import { InputExportImportComponent } from '../../components/input-export-import/input-export-import.component';
 import { MatChipsModule } from '@angular/material/chips';
 import { LiabilityFiltersComponent } from '../../components/liability-filters/liability-filters.component';
+import { FileUploadComponent } from '../../components/file-upload/file-upload.component';
 
 
 @NgModule({
@@ -43,7 +44,8 @@ import { LiabilityFiltersComponent } from '../../components/liability-filters/li
     InputAutocompleteComponent,
     InputExportImportComponent,
     InputCronFormatComponent,
-    LiabilityFiltersComponent
+    LiabilityFiltersComponent,
+    FileUploadComponent
   ],
   imports: [
     NgxSkeletonLoaderModule,
@@ -77,7 +79,8 @@ import { LiabilityFiltersComponent } from '../../components/liability-filters/li
     InputAutocompleteComponent,
     InputExportImportComponent,
     InputCronFormatComponent,
-    LiabilityFiltersComponent
+    LiabilityFiltersComponent,
+    FileUploadComponent
   ],
   providers: [provideHttpClient(withInterceptorsFromDi())]
 })

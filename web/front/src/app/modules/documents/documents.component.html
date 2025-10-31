@@ -11,7 +11,10 @@
                     <th>
                     </th>
                     <th class="flex flex-row-reverse">
-                        <i  title="{{'document.upload' | translate }}" class="bi bi-plus-square-fill"></i>
+                        <i title="{{'document.upload' | translate }}" 
+                        class="bi bi-plus-square-fill"
+                        (click)="showFileUpload = true">
+                        </i>
                     </th>
                 </tr>
             </thead>
@@ -23,5 +26,10 @@
                 <div class="no_rows">{{ "messages.no_values" | translate}}</div>
             </tbody>
         </table>
+        <app-file-upload 
+            *ngIf="showFileUpload"
+            (uploadComplete)="onUploadComplete()"
+            (closeModal)="showFileUpload = false">
+        </app-file-upload>
     </div>
 </div>

@@ -86,7 +86,8 @@
 
     "document":{
         "main": "Documentos",
-        "upload": "Subir Documento"
+        "upload": "Subir Documento",
+        "uploading": "Subiendo Archivo..."
     },
     
     "filters": {
@@ -150,7 +151,8 @@
         "import": "Importar",
         "back": "Volver",
         "approve": "Aprobar",
-        "disapprove" : "Rechazar"
+        "disapprove" : "Rechazar",
+        "close": "Cerrar"
     },
     "tokens":{
         "email": {
