@@ -2,6 +2,7 @@
     <div class="header-filters">
         <div class="flex justify-between">
             <div class="title">{{"document.main" | translate}}</div>
+            <app-pagination id="app-pagination" [currentPage]="pagination.currentPage" (currentPageChange)="pagination.currentPage = $event; getData()" [totalRows]="pagination.totalRows" [totalPages]="pagination.totalPages" [pageSize]="pagination.pageSize"></app-pagination>
         </div>
     </div>
     <div class="table-panel">
