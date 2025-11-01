@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.DocumentFilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.LiabilityFilterAndPaginationRequest;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentRetrieveResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentUploadResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -30,7 +32,7 @@ public interface DocumentManagementRestControllerAdapter {
             @ApiResponse(
                 responseCode = "201",
                 description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = DocumentResponse.class))
+                content = @Content(schema = @Schema(implementation = DocumentUploadResponse.class))
             )
 
         }
@@ -40,7 +42,7 @@ public interface DocumentManagementRestControllerAdapter {
         consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<DocumentResponse> uploadDocument(
+    ResponseEntity<DocumentUploadResponse> uploadDocument(
         @Parameter(
             description = "Input file request", 
             required = true,
@@ -49,4 +51,31 @@ public interface DocumentManagementRestControllerAdapter {
         @RequestParam("file")
         @Valid
         @NotNull final MultipartFile inputfile) throws Exception;
+
+
+    @Operation(
+        description = "Endpoint to upload document",
+        responses = {
+            @ApiResponse(
+                responseCode = "201",
+                description = "OK: la solicitud se realizó correctamente",
+                content = @Content(schema = @Schema(implementation = DocumentUploadResponse.class))
+            )
+
+        }
+    )
+    @PostMapping(
+        path = "/retrieve",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    ResponseEntity<DocumentRetrieveResponse> retrieveDocument(
+        @Parameter(
+            description = "Document filter and pagination request", 
+            required = true,
+            schema = @Schema(implementation = DocumentFilterAndPaginationRequest.class)
+        )
+        @RequestBody
+        @Valid
+        @NotNull final DocumentFilterAndPaginationRequest documentFilterAndPaginationRequest) throws Exception;
 }

@@ -1,6 +1,10 @@
 package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.impl;
 
 import java.io.Serializable;
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
@@ -11,14 +15,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.gaam.gaamasset.application.model.command.DownloadDocumentCommand;
 import com.gaam.gaamasset.application.model.command.UploadDocumentCommand;
+import com.gaam.gaamasset.application.model.event.DownloadDocumentEvent;
 import com.gaam.gaamasset.application.model.event.UploadDocumentEvent;
+import com.gaam.gaamasset.application.model.message.DownloadDocumentRequestMessage;
 import com.gaam.gaamasset.application.model.message.UploadDocumentRequestMessage;
+import com.gaam.gaamasset.application.ports.inbound.DownloadDocumentUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.inbound.UploadDocumentUseCaseServicePort;
+import com.gaam.gaamasset.domain.entity.DocumentDomainEntity;
+import com.gaam.gaamasset.domain.entity.LiabilityDomainEntity;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.DocumentManagementRestControllerAdapter;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.DocumentMapper;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.DocumentFilterAndPaginationRequest;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentRetrieveResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DocumentUploadResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.PaginationResponse;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.platform.ResponseEntityBuilder;
@@ -39,10 +52,12 @@ public class DocumentManagementRestControllerAdapterImpl
     private final UuidProvider uuidProvider;
     private final DocumentMapper documentMapper;
     private final UploadDocumentUseCaseServicePort uploadDocumentUseCaseServicePort;
-    private final ResponseEntityBuilder<DocumentResponse, String> uploadDocumentResponseEntityBuilder;
+    private final DownloadDocumentUseCaseServicePort downloadDocumentUseCaseServicePort;
+    private final ResponseEntityBuilder<DocumentUploadResponse, String> uploadDocumentResponseEntityBuilder;
+    private final ResponseEntityBuilder<DocumentRetrieveResponse, String> retrieveDocumentResponseEntityBuilder;
 
     @Override
-    public ResponseEntity<DocumentResponse> uploadDocument(
+    public ResponseEntity<DocumentUploadResponse> uploadDocument(
         @Valid @NotNull MultipartFile inputfileRequest) throws Exception {
 
         log.info("[START] DocumentManagementRestControllerAdapterImpl.uploadDocument");
@@ -56,17 +71,52 @@ public class DocumentManagementRestControllerAdapterImpl
 
         UploadDocumentEvent domainEvent = uploadDocumentUseCaseServicePort.handle(command);
 
-        DocumentResponse responseBody = 
-            DocumentResponse.builder()
+        DocumentUploadResponse responseBody = 
+            DocumentUploadResponse.builder()
             .id(domainEvent.getId().toString())
             .build();
 
-        ResponseEntity<DocumentResponse> response = uploadDocumentResponseEntityBuilder.buildPostMappingResponse(responseBody);
+        ResponseEntity<DocumentUploadResponse> response = uploadDocumentResponseEntityBuilder.buildPostMappingResponse(responseBody);
 
         log.info("[END] DocumentManagementRestControllerAdapterImpl.uploadDocument - Response: {}",
         jacksonSerializer.getObjectAsString(response.getBody())); 
 
         return response;
-    } 
+    }
+
+    @Override
+    public ResponseEntity<DocumentRetrieveResponse> retrieveDocument(
+        @Valid @NotNull DocumentFilterAndPaginationRequest documentFilterAndPaginationRequest) throws Exception {
+
+        log.info("[START] DocumentManagementRestControllerAdapterImpl.retrieveDocument");
+
+        DownloadDocumentCommand command = 
+            new CommandBuilderImpl<DownloadDocumentCommand, DownloadDocumentRequestMessage>()
+                .fromClass(DownloadDocumentCommand.class)
+                .withMessage(documentMapper.toCommandMessage(documentFilterAndPaginationRequest))
+                .withId(uuidProvider.generateUuid())
+                .build();
+
+        DownloadDocumentEvent domainEvent = downloadDocumentUseCaseServicePort.handle(command);
+
+        List<DocumentDomainEntity> documentDomainEntities =
+            domainEvent.getMessage().getDocuments();
+
+        PaginationResponse paginationResponse =
+            domainEvent.getMessage().getPagination();
+
+        DocumentRetrieveResponse responseBody = 
+            DocumentRetrieveResponse.builder()
+            .id(domainEvent.getId().toString())
+            .documentResponses(documentDomainEntities.stream().map(documentMapper::toResponse).collect(Collectors.toList()))
+            .pagination(paginationResponse)
+            .build();
+
+        ResponseEntity<DocumentRetrieveResponse> response = retrieveDocumentResponseEntityBuilder.buildPostMappingResponse(responseBody);
+
+        log.info("[END] DocumentManagementRestControllerAdapterImpl.retrieveDocument - Response: {}",
+        jacksonSerializer.getObjectAsString(response.getBody()));
+        return response;
+    }
     
 }

@@ -1,5 +1,8 @@
 package com.gaam.gaamasset.infrastructure.adapters.outbound.rest.impl;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 import com.gaam.gaamasset.application.ports.outbound.DocumentRepositoryPort;
@@ -18,6 +21,12 @@ public class DocumentRepositoryAdapter implements DocumentRepositoryPort {
     public void save(Document document) {
         
         documentJpaRepository.save(document);
+    }
+
+    @Override
+    public Page<Document> findAll(Specification<Document> spec, Pageable pageable) {
+        
+        return documentJpaRepository.findAll(Specification.where(spec), pageable);
     }
     
 }

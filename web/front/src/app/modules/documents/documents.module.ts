@@ -9,10 +9,11 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { HttpLoaderFactory } from '../../core/CustomTranslateLoader';
 import { SharedModule } from '../shared/shared.module';
 import { DocumentsComponent } from './documents.component';
+import { BytesAutoPipe} from '../../pipes/BytesAutoPipe';
 
 
 @NgModule({
-  declarations: [DocumentsComponent],
+  declarations: [DocumentsComponent, BytesAutoPipe],
   imports: [
     CommonModule,
     DocumentsRoutingModule,

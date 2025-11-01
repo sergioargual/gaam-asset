@@ -17,9 +17,12 @@ public class PaginationRequest implements Serializable{
     
     private static final long serialVersionUID = 134235236234634L;
 
-    private int currentPage; // pagina actual en la que estamos (nos viene en la peticion)
-    private int totalPages; // cantida de paginas posibles (totalRows / pageSize)
-    private int totalRows; // cantidad de registros en toda la tabla (habria que calcularlo)
-    private int pageSize;   // numero de elemntos por pagina (nos viene en la peticion)
+    @Schema(defaultValue = "1")
+    private int currentPage;
+    private int totalPages; 
+    private int totalRows; 
+
+    @Schema(defaultValue = "50")
+    private int pageSize;
 
 }

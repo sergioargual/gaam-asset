@@ -61,17 +61,17 @@
                     </tr>
                 </tbody>
                 <tbody *ngIf="variableAssetList != undefined && variableAssetList.length == 0 && !dataLoaded">
-                <tr *ngFor="let row of [].constructor(pagination.pageSize > 6 ? 6 : pagination.pageSize); let i = index">
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
-                </tr>
+                    <tr *ngFor="let row of [].constructor(pagination.pageSize > 6 ? 6 : pagination.pageSize); let i = index">
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                        <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    </tr>
                 </tbody>
                 <tbody *ngIf="variableAssetList != undefined && variableAssetList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>

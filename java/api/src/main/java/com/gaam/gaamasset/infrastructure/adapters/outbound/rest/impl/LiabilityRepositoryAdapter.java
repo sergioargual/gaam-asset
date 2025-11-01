@@ -8,11 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
-import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.LiabilityRepositoryPort;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Liability;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.AssetJpaRepository;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.LiabilityJpaRepository;
 
 import lombok.AllArgsConstructor;

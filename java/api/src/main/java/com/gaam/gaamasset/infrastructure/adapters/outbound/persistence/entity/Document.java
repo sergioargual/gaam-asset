@@ -31,7 +31,7 @@ public class Document {
     private int documentId;
 
     @Column(name="file_name")
-	private String fileName;
+	private String name;
 
     @Column(name="document_desc")
 	private String description;

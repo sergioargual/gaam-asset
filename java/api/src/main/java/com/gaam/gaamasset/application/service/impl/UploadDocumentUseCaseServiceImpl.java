@@ -126,7 +126,7 @@ public class UploadDocumentUseCaseServiceImpl
             FileCopyUtils.copy(inputStream, outputStream);
 
             Document document = new Document();
-            document.setFileName(fileName);
+            document.setName(fileName);
             document.setBucket(optBucket.get());
             document.setMimeType(mimeType);
             document.setSizeByte(BigInteger.valueOf(inputfileRequest.getSize()));

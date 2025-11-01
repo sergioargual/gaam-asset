@@ -1,8 +1,10 @@
 package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response;
 
-import com.gaam.gaamasset.infrastructure.configuration.dto.Dto;
+import java.math.BigInteger;
+import java.sql.Timestamp;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,13 +13,26 @@ import lombok.Data;
 @Builder
 @AllArgsConstructor
 @Schema(description = "Document response")
-public class DocumentResponse implements Dto<String> {
-    
-    private static final long serialVersionUID = 134235236234634L;
+public class DocumentResponse {
 
-    private String id;
+    @Schema(description = "Document Id")
+    private int documentId;
 
-    private String cod;
+    @Schema(description = "File Name")
+	private String fileName;
 
-    private String message;
+    @Schema(description = "Description")
+	private String description;
+
+    @Schema(description = "Bucket Id")
+	private int bucketId;
+
+    @Schema(description = "Mime Type")
+	private String mimeType;
+
+    @Schema(description = "Size Byte")
+	private BigInteger sizeByte;
+
+    @Schema(description = "Upload Date")
+	private Timestamp uploadDate;
 }

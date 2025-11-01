@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { GlobalConstants } from '../common/global-constants';
 import { HttpClient, HttpEvent, HttpRequest } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { DocumentFilters } from '../models/DocumentFilters';
+import { Pagination } from '../models/Pagination';
 
 @Injectable({
   providedIn: 'root'
@@ -31,5 +33,9 @@ export class DocumentService {
     });
 
     return this.http.request(req);
+  }
+
+  getAllDocuments(filters : DocumentFilters, pagination: Pagination): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/retrieve`, { filters: filters.getJSON(), pagination :pagination });
   }
 }

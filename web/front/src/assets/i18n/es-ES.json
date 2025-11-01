@@ -42,6 +42,13 @@
             { "cod": "liabilityTypeCod", "desc": "Tipo" },
             { "cod": "quantity", "desc": "Cantidad(€)" },
             { "cod": "date", "desc": "Fecha" }
+        ],
+        "document":[
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "description", "desc": "Descripción" },
+            { "cod": "mimeType", "desc": "Tipo Mime" },
+            { "cod": "size", "desc": "Tamaño" },
+            { "cod": "uploadDate", "desc": "Fecha de subida" }
         ]
     },
 
@@ -87,7 +94,9 @@
     "document":{
         "main": "Documentos",
         "upload": "Subir Documento",
-        "uploading": "Subiendo Archivo..."
+        "uploading": "Subiendo Archivo...",
+        "delete": "Borrar Archivo",
+        "download": "Descargar Archivo"
     },
     
     "filters": {
