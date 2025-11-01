@@ -1,0 +1,23 @@
+package com.gaam.gaamasset.infrastructure.adapters.outbound.rest.impl;
+
+import org.springframework.stereotype.Repository;
+
+import com.gaam.gaamasset.application.ports.outbound.DocumentRepositoryPort;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Document;
+import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.DocumentJpaRepository;
+
+import lombok.AllArgsConstructor;
+
+@Repository
+@AllArgsConstructor
+public class DocumentRepositoryAdapter implements DocumentRepositoryPort {
+    
+    private final DocumentJpaRepository documentJpaRepository;
+    
+    @Override
+    public void save(Document document) {
+        
+        documentJpaRepository.save(document);
+    }
+    
+}

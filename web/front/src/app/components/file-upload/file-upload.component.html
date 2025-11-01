@@ -3,7 +3,7 @@
     <div class="modal-header">
       {{ "document.upload" | translate }}
       <div class="detail-buttons flex-2 mb-2 ">
-        <button class="close-btn" (click)="onClose()">
+        <button class="close-btn" (click)="onClose()" *ngIf="!isSuccess">
           <i class="bi bi-x"></i>
         </button>
       </div>

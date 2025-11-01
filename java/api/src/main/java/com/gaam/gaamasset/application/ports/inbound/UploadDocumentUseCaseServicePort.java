@@ -8,5 +8,5 @@ import com.gaam.gaamasset.application.model.event.UploadDocumentEvent;
 
 public interface UploadDocumentUseCaseServicePort {
     
-    public UploadDocumentEvent handle(@Valid @NotNull final UploadDocumentCommand command);
+    public UploadDocumentEvent handle(@Valid @NotNull final UploadDocumentCommand command) throws Exception;
 }

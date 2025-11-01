@@ -8,14 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
-import com.gaam.gaamasset.application.constant.AssetTypeEnum;
 import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.ports.outbound.AssetRepositoryPort;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Asset;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.AssetJpaRepository;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.ShareExchangeJpaRepository;
-
 import lombok.AllArgsConstructor;
 
 @Repository
