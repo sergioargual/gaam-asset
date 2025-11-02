@@ -13,7 +13,7 @@ import lombok.Data;
 @Builder
 @AllArgsConstructor
 @Schema(description = "List of variable assets response")
-public class VariableAssetsResponse implements Dto<String> {
+public class AssetsResponse implements Dto<String> {
     
     private static final long serialVersionUID = 134235236234634L;
 
@@ -21,7 +21,7 @@ public class VariableAssetsResponse implements Dto<String> {
 
     /** List of shares types available on the market. */
     @Schema(description = "List of variable assets response")
-    private List<VariableAssetResponse> variableAssetResponses;
+    private List<AssetFromAssetsResponse> assetResponses;
 
     /** Page, Number of rows and size of variable assets response. */
     @Schema(description = "Page, Number of rows and size of variable assets response")

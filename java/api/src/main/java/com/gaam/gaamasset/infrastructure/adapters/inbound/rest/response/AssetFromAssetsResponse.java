@@ -10,7 +10,7 @@ import lombok.Data;
 @Builder
 @AllArgsConstructor
 @Schema(description = "Fixed asset response")
-public class VariableAssetResponse {
+public class AssetFromAssetsResponse {
     
     @Schema(description = "id of the asset")
     private int assetId;

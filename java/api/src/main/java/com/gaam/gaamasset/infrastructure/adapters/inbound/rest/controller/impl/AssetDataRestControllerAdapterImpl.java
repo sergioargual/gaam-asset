@@ -16,18 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 import com.gaam.gaamasset.application.model.command.CreateAssetCommand;
 import com.gaam.gaamasset.application.model.command.DeleteAssetCommand;
 import com.gaam.gaamasset.application.model.command.FilterAndPaginationCommand;
-import com.gaam.gaamasset.application.model.command.GenerateFixAssetsCommand;
 import com.gaam.gaamasset.application.model.command.GetAssetCommand;
 import com.gaam.gaamasset.application.model.event.CreateAssetEvent;
 import com.gaam.gaamasset.application.model.event.DeleteAssetEvent;
 import com.gaam.gaamasset.application.model.event.FilterAndPaginationEvent;
 import com.gaam.gaamasset.application.model.event.GetAssetEvent;
-import com.gaam.gaamasset.application.model.event.GetFixAssetsEvent;
 import com.gaam.gaamasset.application.model.message.AssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.FilterAndPaginationRequestMessage;
-import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.ports.inbound.AssetUseCaseServicePort;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.AssetDataRestControllerAdapter;
@@ -37,11 +34,9 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAss
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.FilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.PaginationResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetFromAssetsResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetsResponse;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.platform.ResponseEntityBuilder;
@@ -62,51 +57,15 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     private final AssetsMapper assetsMapper;
     private final FilterAndPaginationMapper filterAndPaginationMapper;
     private final AssetUseCaseServicePort assetUseCaseServicePort;
-    private final ResponseEntityBuilder<FixAssetsResponse, String> fixAssetsResponseEntityBuilder;
-    private final ResponseEntityBuilder<VariableAssetsResponse, String> variableAssetsResponseEntityBuilder;
+    private final ResponseEntityBuilder<AssetsResponse, String> postAssetsResponseEntityBuilder;
     private final ResponseEntityBuilder<DeleteAssetResponse, String> deleteAssetResponseEntityBuilder;
     private final ResponseEntityBuilder<AssetResponse, String> getAssetResponseEntityBuilder;
-
-    /**
-     * @return ResponseEntity<FixAssetsResponse>
-     */
-    @Override
-    public ResponseEntity<FixAssetsResponse> getFixAssets() {
-        
-        log.info("[START] AssetDataRestControllerAdapterImpl.getFixAssets");
-
-        GenerateFixAssetsCommand command = 
-            new CommandBuilderImpl<GenerateFixAssetsCommand, GenerateFixAssetsRequestMessage>()
-                .fromClass(GenerateFixAssetsCommand.class)
-                .withMessage(assetsMapper.fixAssetsRequestToCommandMessage("null"))
-                .withId(uuidProvider.generateUuid())
-                .build();
-        
-        GetFixAssetsEvent domainEvent = assetUseCaseServicePort.handle(command);
-
-        List<FixAssetResponse> fixAssetsResponse =
-            domainEvent.getMessage().getFixAssetEntities().stream().map(assetsMapper::fixAssetsRequestToResponse).collect(Collectors.toList());
-
-        FixAssetsResponse responseBody = 
-            FixAssetsResponse.builder()
-            .id(domainEvent.getId().toString())
-            .fixAssetResponses(fixAssetsResponse)
-            .build();
-
-        ResponseEntity<FixAssetsResponse> response = fixAssetsResponseEntityBuilder.buildGetMappingResponse(responseBody);
-
-
-        log.info("[END] AssetDataRestControllerAdapterImpl.getFixAssets - Response: {}",
-        jacksonSerializer.getObjectAsString(response.getBody())); 
-
-        return response;
-    }
 
     /**
      * @return ResponseEntity<VariableAssetsResponse>
      */
     @Override
-    public ResponseEntity<VariableAssetsResponse> getVariableAssets(@Valid
+    public ResponseEntity<AssetsResponse> getAssets(@Valid
         @NotNull final FilterAndPaginationRequest filterAndPaginationRequest) {
         
         log.info("[START] AssetDataRestControllerAdapterImpl.getVariableAssets");
@@ -120,20 +79,20 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
         
         FilterAndPaginationEvent domainEvent = assetUseCaseServicePort.handle(command);
 
-        List<VariableAssetResponse> variableAssetResponse =
-            domainEvent.getMessage().getAssets().stream().map(assetsMapper::variableAssetsRequestToResponse).collect(Collectors.toList());
+        List<AssetFromAssetsResponse> assetResponses =
+            domainEvent.getMessage().getAssets().stream().map(assetsMapper::assetsRequestToResponse).collect(Collectors.toList());
 
         PaginationResponse paginationResponse =
             domainEvent.getMessage().getPagination();
 
-        VariableAssetsResponse responseBody = 
-            VariableAssetsResponse.builder()
+        AssetsResponse responseBody = 
+            AssetsResponse.builder()
             .id(domainEvent.getId().toString())
-            .variableAssetResponses(variableAssetResponse)
+            .assetResponses(assetResponses)
             .pagination(paginationResponse)
             .build();
 
-        ResponseEntity<VariableAssetsResponse> response = variableAssetsResponseEntityBuilder.buildGetMappingResponse(responseBody);
+        ResponseEntity<AssetsResponse> response = postAssetsResponseEntityBuilder.buildGetMappingResponse(responseBody);
 
         log.info("[END] AssetDataRestControllerAdapterImpl.getVariableAssets - Response: {}",
         jacksonSerializer.getObjectAsString(response.getBody())); 

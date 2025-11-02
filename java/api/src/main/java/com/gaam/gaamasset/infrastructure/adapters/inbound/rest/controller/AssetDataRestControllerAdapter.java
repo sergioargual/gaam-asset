@@ -16,9 +16,7 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAss
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.FilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetsResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetsResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -32,30 +30,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 public interface AssetDataRestControllerAdapter {
     
     @Operation(
-        description = "Endpoint for fixed-asset info retrieval",
-        responses = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = FixAssetsResponse.class))
-            )
-
-        }
-    )
-    @GetMapping(
-        path = "/fixed-asset",
-        produces = MediaType.APPLICATION_JSON_VALUE
-    )
-    ResponseEntity<FixAssetsResponse> getFixAssets() throws Exception;
-
-
-    @Operation(
         description = "Endpoint for variable-asset info retrieval",
         responses = {
             @ApiResponse(
                 responseCode = "200",
                 description = "OK: la solicitud se realizó correctamente",
-                content = @Content(schema = @Schema(implementation = VariableAssetsResponse.class))
+                content = @Content(schema = @Schema(implementation = AssetsResponse.class))
             )
 
         }
@@ -65,7 +45,7 @@ public interface AssetDataRestControllerAdapter {
         consumes = MediaType.APPLICATION_JSON_VALUE,
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<VariableAssetsResponse> getVariableAssets(
+    ResponseEntity<AssetsResponse> getAssets(
         @Parameter(
             description = "Filters and Pagination request", 
             required = true,

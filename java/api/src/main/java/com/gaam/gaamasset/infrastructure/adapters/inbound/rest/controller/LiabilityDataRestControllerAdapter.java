@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.FilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.LiabilityFilterAndPaginationRequest;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.LiabilitiesResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetsResponse;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetsResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

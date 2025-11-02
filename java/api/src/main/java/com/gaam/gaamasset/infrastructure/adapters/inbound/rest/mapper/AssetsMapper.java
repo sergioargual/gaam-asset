@@ -8,15 +8,13 @@ import com.gaam.gaamasset.application.model.message.CreateAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.DeleteAssetRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.CreateAssetRequest;
+import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetFromAssetsResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.AssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.DeleteAssetResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.FixAssetResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.VariableAssetResponse;
 
 @Mapper(componentModel = "spring")
 public interface AssetsMapper {
@@ -45,7 +43,7 @@ public interface AssetsMapper {
     @Mapping(target = "marketExchange", source = "marketExchange")
     @Mapping(target = "sector", source = "sector")
     @Mapping(target = "assetTypeCod", source = "assetTypeCod")
-    VariableAssetResponse variableAssetsRequestToResponse(VariableAssetEntity variableAssetEntity);
+    AssetFromAssetsResponse assetsRequestToResponse(VariableAssetEntity variableAssetEntity);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "assetId", source = "assetId")
