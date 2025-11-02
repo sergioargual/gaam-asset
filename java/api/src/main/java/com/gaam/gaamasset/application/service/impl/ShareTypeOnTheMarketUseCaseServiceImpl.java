@@ -12,17 +12,12 @@ import org.springframework.validation.annotation.Validated;
 
 import com.gaam.gaamasset.application.mapper.GenerateSharesMapper;
 import com.gaam.gaamasset.application.model.command.GenerateShareInfoCommand;
-import com.gaam.gaamasset.application.model.event.GetSharesByShareholderEvent;
 import com.gaam.gaamasset.application.model.event.GetSharesInfoEvent;
 import com.gaam.gaamasset.application.model.message.GenerateShareInfoMessage;
-import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderMessage;
 import com.gaam.gaamasset.application.ports.inbound.ShareTypeUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.outbound.ShareTypeRepositoryPort;
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
 import com.gaam.gaamasset.domain.entity.ShareInfoOnTheMarketEntity;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareExchange;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.ShareType;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Shareholder;
 import com.gaam.gaamasset.infrastructure.configuration.event.DomainEventBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.message.MessageStatus;

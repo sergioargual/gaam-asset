@@ -1,9 +1,7 @@
 package com.gaam.gaamasset.application.model.message;
 
-import org.springframework.web.multipart.MultipartFile;
+import javax.servlet.http.HttpServletResponse;
 
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.DocumentFilterRequest;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.request.PaginationRequest;
 import com.gaam.gaamasset.infrastructure.configuration.message.Message;
 
 import lombok.AllArgsConstructor;
@@ -21,7 +19,7 @@ public class DownloadDocumentRequestMessage implements Message<String> {
 
     private String id;
     
-    private DocumentFilterRequest filters;
+    private HttpServletResponse response;
     
-    private PaginationRequest pagination;
+    private int documentId;
 }

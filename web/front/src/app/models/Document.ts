@@ -1,5 +1,5 @@
 export interface Document {
-    documentId : number | null
+    documentId : number
     fileName : string
     description : string
     bucketId: number

@@ -2,7 +2,6 @@ package com.gaam.gaamasset.application.model.message;
 
 import java.util.List;
 
-import com.gaam.gaamasset.domain.entity.FixAssetEntity;
 import com.gaam.gaamasset.domain.entity.VariableAssetEntity;
 import com.gaam.gaamasset.infrastructure.configuration.message.Message;
 

@@ -1,8 +1,12 @@
 package com.gaam.gaamasset.application.service.impl;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -12,27 +16,27 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.HttpHeaders;
+import org.springframework.util.FileCopyUtils;
+import org.springframework.util.StringUtils;
 import org.springframework.validation.annotation.Validated;
 
 import com.gaam.gaamasset.application.mapper.AppDocumentMapper;
 import com.gaam.gaamasset.application.model.command.DownloadDocumentCommand;
+import com.gaam.gaamasset.application.model.command.RetrieveDocumentCommand;
 import com.gaam.gaamasset.application.model.event.DownloadDocumentEvent;
-import com.gaam.gaamasset.application.model.event.UploadDocumentEvent;
+import com.gaam.gaamasset.application.model.event.RetrieveDocumentEvent;
+import com.gaam.gaamasset.application.model.message.RetrieveDocumentMessage;
+import com.gaam.gaamasset.application.model.message.RetrieveDocumentRequestMessage;
 import com.gaam.gaamasset.application.model.message.DownloadDocumentMessage;
 import com.gaam.gaamasset.application.model.message.DownloadDocumentRequestMessage;
-import com.gaam.gaamasset.application.model.message.LiabilityFilterAndPaginationMessage;
-import com.gaam.gaamasset.application.model.message.LiabilityFilterAndPaginationRequestMessage;
-import com.gaam.gaamasset.application.model.message.UploadDocumentMessage;
 import com.gaam.gaamasset.application.ports.inbound.DownloadDocumentUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.outbound.BucketRepositoryPort;
 import com.gaam.gaamasset.application.ports.outbound.DocumentRepositoryPort;
 import com.gaam.gaamasset.domain.entity.DocumentDomainEntity;
-import com.gaam.gaamasset.domain.entity.LiabilityDomainEntity;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.PaginationResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.specification.DocumentSpecifications;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.specification.LiabilitySpecifications;
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Document;
-import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Liability;
 import com.gaam.gaamasset.infrastructure.configuration.event.DomainEventBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.message.MessageStatus;
@@ -53,6 +57,35 @@ public class DownloadDocumentUseCaseServiceImpl implements DownloadDocumentUseCa
     private final BucketRepositoryPort bucketRepositoryPort;
 
     @Override
+    public RetrieveDocumentEvent handle(@Valid @NotNull RetrieveDocumentCommand command) throws Exception {
+        
+        log.info("[START] - DownloadDocumentUseCaseServiceImpl.handle - "
+            + "Command Id: {} - Message Request ID: {}",
+            command.getId(), 
+            jacksonSerializer.getObjectAsString((Serializable) command.getMessage().getId())
+        );
+
+
+        RetrieveDocumentMessage eventMessage = downloadDocuments(command.getMessage());
+
+        RetrieveDocumentEvent domainEvent = 
+            new DomainEventBuilderImpl<RetrieveDocumentEvent, RetrieveDocumentMessage>()
+                .fromClass(RetrieveDocumentEvent.class)
+                .withId(command.getId())
+                .withMessage(eventMessage)
+                .withMessageStatus(MessageStatus.DONE)
+                .build();
+
+        log.info(
+            "[END] - DownloadDocumentUseCaseServiceImpl.handle - "
+            + "Domain Event Id: {} - Message: {}",
+            domainEvent.getId(), 
+            domainEvent.getMessage());
+        
+        return domainEvent;
+    }
+
+    @Override
     public DownloadDocumentEvent handle(@Valid @NotNull DownloadDocumentCommand command) throws Exception {
         
         log.info("[START] - DownloadDocumentUseCaseServiceImpl.handle - "
@@ -62,7 +95,7 @@ public class DownloadDocumentUseCaseServiceImpl implements DownloadDocumentUseCa
         );
 
 
-        DownloadDocumentMessage eventMessage = downloadDocuments(command.getMessage());
+        DownloadDocumentMessage eventMessage = findAndDownloadDocument(command.getMessage());
 
         DownloadDocumentEvent domainEvent = 
             new DomainEventBuilderImpl<DownloadDocumentEvent, DownloadDocumentMessage>()
@@ -79,9 +112,38 @@ public class DownloadDocumentUseCaseServiceImpl implements DownloadDocumentUseCa
             domainEvent.getMessage());
         
         return domainEvent;
+        
     }
 
-    private DownloadDocumentMessage downloadDocuments(DownloadDocumentRequestMessage requestMessage) {
+    private DownloadDocumentMessage findAndDownloadDocument(DownloadDocumentRequestMessage message) throws Exception {
+
+       Optional<Document> optDocumentEntity = documentRepositoryPort.findById(message.getDocumentId());
+
+       if (!optDocumentEntity.isPresent()) {
+        throw new Exception("[ERROR] DDBB - Document Not Found");
+       }
+
+        String fileName = StringUtils.cleanPath(optDocumentEntity.get().getName());
+        String filePath = "C:/Files/SP/GaamAsset/bucket/files/" + optDocumentEntity.get().getBucket().getBucketPath();
+
+        //headers
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Content-Type", optDocumentEntity.get().getMimeType());
+        headers.add("Content-Disposition",String.format("inline; filename=\"" + fileName + "\""));
+
+        File file = new File(filePath + fileName);
+        if(file != null){
+            message.getResponse().setHeader("Content-Type","multipart/form-data");
+            message.getResponse().setHeader("Content-Disposition", String.format("inline; filename=\"" + fileName + "\""));
+            InputStream inputStream = new FileInputStream(file);
+            FileCopyUtils.copy(inputStream, message.getResponse().getOutputStream());
+        }
+
+       return DownloadDocumentMessage.builder()
+            .build();
+    }
+
+    private RetrieveDocumentMessage downloadDocuments(RetrieveDocumentRequestMessage requestMessage) {
         
         Pageable pageable = PageRequest.of(requestMessage.getPagination().getCurrentPage() - 1, requestMessage.getPagination().getPageSize(),
                 Sort.by("name").ascending());
@@ -122,11 +184,18 @@ public class DownloadDocumentUseCaseServiceImpl implements DownloadDocumentUseCa
                 .pageSize(documentPage.getSize())
                 .build();
 
-        return DownloadDocumentMessage.builder()
+        return RetrieveDocumentMessage.builder()
                 .documents(documentEntities)
                 .pagination(paginationResponse)
                 .build();
 
     }
-    
+
+    private String getFileExtension(String fileName) {
+        int lastDotIndex = fileName.lastIndexOf('.');
+        if (lastDotIndex > 0 && lastDotIndex < fileName.length() - 1) {
+            return fileName.substring(lastDotIndex + 1);
+        }
+        return "";
+    }
 }

@@ -1,6 +1,5 @@
 package com.gaam.gaamasset.application.model.command;
 
-import com.gaam.gaamasset.application.model.message.GenerateFixAssetsRequestMessage;
 import com.gaam.gaamasset.application.model.message.GenerateVariableAssetsRequestMessage;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBase;
 

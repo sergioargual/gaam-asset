@@ -13,8 +13,8 @@ export class DocumentService {
   private apiUrl = GlobalConstants.DOCUMENT_URL;
   constructor(private http: HttpClient) { }
 
-  downloadExecutionFile(taskExecutionId: number): Observable<Blob> {
-    const url = this.apiUrl + `/file/${taskExecutionId}`;
+  downloadDocument(documentId: number): Observable<Blob> {
+    const url = this.apiUrl + `/download/${documentId}`;
     return this.http.get(url, {
       responseType: 'blob',
       observe: 'body'

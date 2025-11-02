@@ -62,4 +62,24 @@ export class DocumentsComponent {
     console.log('Recargando documentos después de upload...');
   }
 
+  downloadFile(documentList: Document){
+    this.documentService.downloadDocument(documentList.documentId).subscribe(response => {
+
+      const data = window.URL.createObjectURL(response);
+      
+      const link = document.createElement('a');
+      link.href = data;
+      link.download = documentList.fileName;
+      
+      // Esto es necesario ya que link.click() no funciona en el último firefox
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      
+      // Para Firefox es necesario retrasar la revocación del objeto URL
+      setTimeout(() => {
+        window.URL.revokeObjectURL(data);
+        link.remove();
+      }, 100);
+    });
+  }
+
 }

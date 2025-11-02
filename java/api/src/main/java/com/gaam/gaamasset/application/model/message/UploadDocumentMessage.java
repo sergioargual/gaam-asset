@@ -1,11 +1,7 @@
 package com.gaam.gaamasset.application.model.message;
 
-import java.util.List;
-
 import org.springframework.web.multipart.MultipartFile;
 
-import com.gaam.gaamasset.domain.entity.LiabilityDomainEntity;
-import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.PaginationResponse;
 import com.gaam.gaamasset.infrastructure.configuration.message.Message;
 
 import lombok.AllArgsConstructor;
