@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class ActiveShareholderEntity {
-    private String Name;
+    private String name;
     private Integer totalSharesAmount;
     private Boolean isEntityLegal;
 }

@@ -11,8 +11,10 @@ import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.entity.Sh
 import com.gaam.gaamasset.infrastructure.adapters.outbound.persistence.repository.ShareholderJpaRepository;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Repository
+@Slf4j
 @AllArgsConstructor
 public class ShareholderRepositoryAdapter implements ShareholderRepositoryPort {
 
@@ -23,6 +25,8 @@ public class ShareholderRepositoryAdapter implements ShareholderRepositoryPort {
         
         List<Shareholder> shareholderList =
         shareholderJpaRepository.findAll();
+
+        log.info("[INFO] Found {} shareholders in the database", shareholderList.size());
 
         List<Integer> shareholderIdList = shareholderList.stream()
             .map(shareholder -> shareholder.getShareholderId()).collect(Collectors.toList());

@@ -31,6 +31,5 @@ import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimationsAsync()
   ],
-  
 })
 export class VariableModule { }

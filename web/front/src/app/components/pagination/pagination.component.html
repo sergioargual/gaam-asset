@@ -1,0 +1,30 @@
+<ul *ngIf="totalRows != 0">
+    <div>
+        <li>
+            <button class="button-izq" [disabled]="currentPage === 1" (click)="onGoTo(1)">
+                <i class="bi bi-chevron-double-left"></i>
+            </button>
+        </li>
+        <li>
+            <button [disabled]="currentPage === 1" (click)="onPrevious()">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+        </li>
+        <li *ngFor="let page of pages">
+            <!-- minIntegerDigits:minFractionDigits:maxFractionDigits -->
+            <button *ngIf="page !== '...'" id="numbers" [disabled]="page === currentPage" [class.current]="page === currentPage" (click)="onGoTo(page)" (keyup.enter)="onGoTo(page)">{{ formatPageNumber(page) }} </button>
+            <button *ngIf="page === '...'" id="numbers" [disabled]="page === '...'">{{ page }}</button>
+        </li>
+        <li>
+            <button [disabled]="currentPage === totalPages" (click)="onNext()">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </li>
+        <li>
+            <button class="button-dcha" [disabled]="currentPage === totalPages" (click)="onGoTo(totalPages)">
+                <i class="bi bi-chevron-double-right"></i>
+            </button>
+        </li>
+    </div>
+    <p id="id1">{{ "pagination.rows" | translate: paginationTextParams }}</p>
+</ul>

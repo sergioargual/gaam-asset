@@ -1,0 +1,29 @@
+<div class="flex-row">
+    <label class="min-w-[110px]">{{ label }}</label>
+      <mat-chip-grid #chipList aria-label="Fruit selection">
+        <mat-chip *ngFor="let fruit of value" [removable]="true" (removed)="remove(fruit)">
+          {{fruit}}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+        <input placeholder="..."
+               #inputElement
+               [matAutocomplete]="auto"
+               [matChipInputFor]="chipList"
+               [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+               (matChipInputTokenEnd)="add($event)"
+               (input)="onInput($event)"
+               (blur)="blur($event)">
+      </mat-chip-grid>
+      <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selectOption($event);">
+        <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+          {{option}}
+        </mat-option>
+      </mat-autocomplete>
+  
+    <i class="bi bi-info-circle-fill" id="info_circle"
+       (mouseenter)="shown_info = true"
+       (mouseleave)="shown_info = false">
+      <div *ngIf="shown_info" id="block_info">{{ infoText }}</div>
+    </i>
+  </div>
+  

@@ -1,0 +1,18 @@
+<div class="flex-row">
+    <label [for]="id" [class]="'min-w-'+(+labelMinSize)+'px'">{{label}}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-text"><ngx-skeleton-loader [count]="multiLine || richText ? 2 : 1" appearance="line"></ngx-skeleton-loader></div>  
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <ng-container *ngIf="richText">
+            <!--<quill-editor [(ngModel)]="value" (ngModelChange)="emit()" [modules]="modules" [style]="true" placeholder=""></quill-editor>-->
+        </ng-container>
+    
+        <textarea *ngIf="multiLine && !richText" [disabled]="isDisabled" [value]="value" (input)="onValueChange($event)" type="text" [id]="id" [name]="id" [rows]="rows"></textarea>
+        <input [class]="error ? 'error-input' : ''" *ngIf="!multiLine && !richText" [disabled]="isDisabled" [value]="value" (input)="onValueChange($event)" type="text" [id]="id" [name]="id">
+        
+    </ng-container>
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>

@@ -1,1 +1,71 @@
-<p>documents works!</p>
+<div class="main-panel">
+    <div class="header-filters">
+        <div class="flex justify-between">
+            <div class="title">{{"document.main" | translate}}</div>
+            <app-pagination id="app-pagination" [currentPage]="pagination.currentPage" (currentPageChange)="pagination.currentPage = $event; getData()" [totalRows]="pagination.totalRows" [totalPages]="pagination.totalPages" [pageSize]="pagination.pageSize"></app-pagination>
+        </div>
+    </div>
+    <div class="table-panel">
+        <table class="default-table">
+            <thead>
+                <tr>
+                    <th *ngFor="let column of headers 
+                        | columnsFilter: ['name', 'description', 'size', 'uploadDate']"
+                        [ngClass]="{'text-center': column.cod === 'name' 
+                            || column.cod === 'description' 
+                            || column.cod === 'size'
+                            || column.cod === 'uploadDate'
+                            }">
+                            {{column.desc}}
+                    </th>
+                    <th class="flex flex-row-reverse">
+                        <i title="{{'document.upload' | translate }}" 
+                        class="bi bi-plus-square-fill"
+                        (click)="showFileUpload = true">
+                        </i>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor = "let row of documentList">
+
+                    <td>{{ row.fileName}}</td>
+                        
+                    <td>{{ row.description }}</td>
+
+                    <td>{{ row.sizeByte | bytesAuto}}</td>
+
+                    <td>{{ row.uploadDate | date:'medium'}}</td>
+
+                    <td>
+                        <div>
+                            <i title="{{'document.download' | translate }}" class="bi bi-download" (click)="downloadFile(row)"></i>
+                            <i title="{{'document.delete' | translate }}" class="bi bi-trash-fill"></i>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody *ngIf="documentList != undefined && documentList.length == 0 && !dataLoaded">
+                <tr *ngFor="let row of [].constructor(pagination.pageSize > 6 ? 6 : pagination.pageSize); let i = index">
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                </tr>
+            </tbody>
+            <tbody *ngIf="documentList != undefined && documentList.length == 0">
+                <div class="no_rows">{{ "messages.no_values" | translate}}</div>
+            </tbody>
+        </table>
+        <app-file-upload 
+            *ngIf="showFileUpload"
+            (uploadComplete)="onUploadComplete()"
+            (closeModal)="showFileUpload = false">
+        </app-file-upload>
+    </div>
+</div>

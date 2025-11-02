@@ -1,0 +1,46 @@
+<div class="modal-overlay" *ngIf="showModal" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      {{ "document.upload" | translate }}
+      <div class="detail-buttons flex-2 mb-2 ">
+        <button class="close-btn" (click)="onClose()" *ngIf="!isSuccess">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="file-upload-container">
+        <input type="file" (change)="onFileSelected($event)" #fileInput>
+          
+        <div class="detail-buttons flex-2 mb-2 ">
+          <button id="Subir Documento" (click)="uploadFile()"
+                  [disabled]="!selectedFile || uploading">
+            <i class="bi bi-upload"></i>
+            {{ uploading ?  "document.uploading" : "document.upload" | translate}}
+          </button>
+        </div>
+
+        <div *ngIf="uploadProgress > 0" class="progress-bar">
+          <div class="progress" [style.width]="uploadProgress + '%'">
+            {{ uploadProgress }}%
+          </div>
+        </div>
+
+        <div *ngIf="uploadMessage" class="message" [class.success]="isSuccess" [class.error]="!isSuccess">
+          {{ uploadMessage }}
+          
+          <!-- Botón para cerrar manualmente después de éxito -->
+          <div *ngIf="isSuccess && uploadProgress === 100" class="success-actions">
+            <div class="detail-buttons flex-2 mb-2 ">
+              <button id="Aceptar" (click)="closeAfterSuccess()">
+                <i class="bi bi-check"></i>
+                {{ "buttons.accept" | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

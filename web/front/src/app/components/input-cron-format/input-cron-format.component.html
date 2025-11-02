@@ -1,0 +1,13 @@
+<div class="flex-row">
+    <label [for]="id" [class]="'min-w-['+labelMinSize+'px]'">{{label}}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-cron"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <input [class]="error ? 'error-input' : ''" [disabled]="isDisabled" [value]="value" (input)="onValueChange($event)" type="text" [id]="id" [name]="id" placeholder="Ejemplo: 0 8 1 * *">
+    </ng-container>
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>
+<p  [class]="error ? 'error-desc cron-desc' : 'cron-desc'">{{cronDescription == '' ? ('messages.enterCRONexpression' | translate) : cronDescription}}.</p>

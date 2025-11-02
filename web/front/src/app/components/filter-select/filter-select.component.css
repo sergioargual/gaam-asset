@@ -1,0 +1,44 @@
+.filters {
+    border: 1px solid #CED4DA;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    padding-left: 5px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+select {
+    max-width: 130px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding: 4px;
+    border: none;
+    border-left: 1px solid #CED4DA;
+    border-radius: 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+option{
+    text-transform: uppercase;
+}
+
+.input-label {
+    padding: 4px 0;
+    padding-right: 5px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+}
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}

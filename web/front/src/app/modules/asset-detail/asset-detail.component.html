@@ -1,0 +1,72 @@
+<div class="main-panel pb-5">
+    <div class="header-panel">
+        <div class="title">
+                {{ id ? ('asset.edit' | translate) : ('asset.new' | translate) }}{{id ? ": "+originalDesc : ""}}
+        </div>
+        <ng-container *ngIf="loading">
+            <div class="skeleton-container skeleton-task-state"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+        </ng-container>
+    </div>
+    <div class="fields-panel">
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="name" [(value)]="asset.name" label="{{ 'asset.name' | translate }}" infoText="{{ 'info.assetName' | translate }}" [loading]="loading" [error]="this.assetNameError" [isDisabled]="id != null"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="desc" [multiLine]="true" [(value)]="asset.description" label="{{ 'asset.description' | translate }}" infoText="{{ 'info.assetDescription' | translate }}" [loading]="loading"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-select 
+                label="{{ 'asset.assetTypeCod' | translate }}" 
+                infoText="{{ 'info.assetTypeCod' | translate }}" 
+                [selectedValue]="assetToOption()" 
+                [options]="typeOptions" 
+                (selectedValueChange)="optionToAsset($event)" 
+                [loading]="loading" 
+                [error]="this.assetTypeError">
+            </app-input-select>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="isin" [(value)]="asset.isin" label="{{ 'asset.isin' | translate }}" infoText="{{ 'info.isin' | translate }}" [loading]="loading" [error]="this.assetIsinError" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="marketExchange" [(value)]="asset.marketExchange" label="{{ 'asset.marketExchange' | translate }}" infoText="{{ 'info.marketExchange' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="urlWeb" [(value)]="asset.urlWeb" label="{{ 'asset.urlWeb' | translate }}" infoText="{{ 'info.urlWeb' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="sector" [(value)]="asset.sector" label="{{ 'asset.sector' | translate }}" infoText="{{ 'info.sector' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="ticker" [(value)]="asset.ticker" label="{{ 'asset.ticker' | translate }}" infoText="{{ 'info.ticker' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-10">
+            <app-input-text id="shares" [(value)]="asset.shares" label="{{ 'asset.shares' | translate }}" infoText="{{ 'info.shares' | translate }}" [loading]="loading" [isDisabled]="false"></app-input-text>
+        </div>
+        <div class="flex flex-wrap justify-end mt-2 mb-2">   
+            <div class="detail-buttons flex-2 mb-2 ">
+                <button id="aceptar" (click)="triggerSaveAsset()">
+                    <i class="bi bi-floppy2-fill"></i>
+                    {{ "buttons.accept" | translate }}
+                </button>
+                <button id="cancelar" [routerLink]="['/balance/assets']">
+                    <i class="bi bi-arrow-left"></i>
+                    {{ "buttons.cancel" | translate }}
+                </button>
+            </div>
+        </div>
+        <fieldset class="group-panel">
+            <legend class="group-panel-title">{{"tasks.generationSection" | translate}}</legend>
+            <div class="grid md:grid-cols-2 md:gap-10">
+            </div>
+            <div class="mb-5 mt-5">
+            </div>
+        </fieldset>
+
+        <fieldset class="group-panel">
+            <legend class="group-panel-title">{{"tasks.sendSection" | translate}}</legend>
+            <div class="grid md:grid-cols-2 md:gap-10"></div>
+        </fieldset>
+        
+    </div>
+</div>

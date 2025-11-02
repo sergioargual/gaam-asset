@@ -2,16 +2,17 @@
     "navigation": {
         "title": "GAAM",
         "company": "Empresa",
-        "assets": {
-            "main": "Activos",                   
-            "variableIncome": "Variables",
-            "fixedIncome": "Fijos"
+        "balance": {
+            "main": "Balance",                   
+            "variableIncome": "Activos",
+            "fixedIncome": "Pasivos"
         },
-            "documents": "Documentos",
-            "control-panel": "Panel de Control",
-            "calendar": "Calendario",
-            "news": "Noticias",
-            "dashboard": "Dashboard"
+        "documents": "Documentos",
+        "tasks": "Tareas",
+        "control-panel": "Panel de Control",
+        "calendar": "Calendario",
+        "news": "Noticias",
+        "dashboard": "Dashboard"
     },
     "headers": {
         "company": [
@@ -30,9 +31,24 @@
             { "cod": "sector", "desc": "Sector" },
             { "cod": "isin", "desc": "ISIN" },
             { "cod": "ticker", "desc": "Ticker" },
+            { "cod": "assetTypeCod", "desc": "Tipo" },
             { "cod": "total_equity", "desc": "Acciones" },
             { "cod": "market_exchange", "desc": "Mercado" },
             { "cod": "url_web", "desc": "URL" }
+        ],
+        "liability":[
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "description", "desc": "Descripción" },
+            { "cod": "liabilityTypeCod", "desc": "Tipo" },
+            { "cod": "quantity", "desc": "Cantidad(€)" },
+            { "cod": "date", "desc": "Fecha" }
+        ],
+        "document":[
+            { "cod": "name", "desc": "Nombre" },
+            { "cod": "description", "desc": "Descripción" },
+            { "cod": "mimeType", "desc": "Tipo Mime" },
+            { "cod": "size", "desc": "Tamaño" },
+            { "cod": "uploadDate", "desc": "Fecha de subida" }
         ]
     },
 
@@ -43,13 +59,54 @@
     },
     
     "asset":{
+        "main": "Activos" ,
         "fix": "Renta Fija" ,
-        "variable": "Renta Variable"
+        "variable": "Renta Variable",
+        "new": "Nuevo Activo",
+        "edit": "Editar Activo",
+        "delete": "Borrar Activo",
+        "see": "Ver Activo",
+        "name": "Nombre",
+        "description": "Descripción",
+        "isin": "ISIN",
+        "marketExchange": "Mercado",
+        "urlWeb": "URL",
+        "shares": "Acciones Totales",
+        "sector": "Sector",
+        "ticker": "Ticker",
+        "assetTypeCod": "Tipo",
+        "liquidAsset": "Activos líquidos"
     },
 
+    "liability":{
+        "main": "Pasivos",
+        "new": "Nuevo Gasto",
+        "edit": "Editar Gasto",
+        "delete": "Borrar Gasto",
+        "see": "Ver Gasto",
+        "name": "Nombre",
+        "description": "Descripción",
+        "liabilityTypeCod": "Tipo",
+        "quantity": "Cantidad(€)",
+        "date": "Fecha"
+    },
 
+    "document":{
+        "main": "Documentos",
+        "upload": "Subir Documento",
+        "uploading": "Subiendo Archivo...",
+        "delete": "Borrar Archivo",
+        "download": "Descargar Archivo"
+    },
+    
     "filters": {
+        "fixAsset": "Fijo",
+        "variableAsset": "Variable",
+        "select_option" : "Seleccione una opción",
         "description": "Introduzca Nombre o Descripción",
+        "assetType": "Tipo",
+        "sector": "Sector",
+        "market": "Mercado",
         "generation": "Generación",
         "mailRecipient": "Introduzca correo destinatario",
         "format": "Formato",
@@ -62,50 +119,38 @@
         "all_m": "Todos",
         "all_f": "Todas",
         "clear": "Limpiar Filtros",
-        "select_option" : "Seleccione una opción",
         "generationFull": "Total",
         "generationStore": "Almacén",
         "generationSector": "Sector",
         "generationStoreSector": "Almacén-Sector",
         "accepted": "Aceptada",
         "rejected": "Rechazada",
-        "pending": "Pendiente"
+        "pending": "Pendiente",
+        "liabilityTypeCod": "Tipo",
+        "O": "Otros",
+        "OF": "Obligaciones Financieras",
+        "OFT": "Obligaciones Fiscales y Tributarias",
+        "OPC": "Otros Pasivos Corrientes",
+        "FE": "Financiación Estructurada",
+        "P": "Provisiones",
+        "PLP": "Otros Pasivos a Largo Plazo",
+        "REP": "Relacionados con la Estructura Patrimonial",
+        "RGA": "Relacionados con la Gestión de Activos",
+        "OLC": "Obligaciones Legales y Contractuales",
+        "GA": "Garantías y Avales",
+        "CF": "Contingencias Fiscales",
+        "OC": "Otras Contingencias",
+        "GE": "Gastos de Explotación"
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",
-        "editBucketOk": "El Bucket ha sido editado con éxito.",
-        "newBucketOk": "El Bucket ha sido creado con éxito.",
-        "editDriveOk": "El Drive ha sido editado con éxito.",
-        "newDriveOk": "El Drive ha sido creado con éxito.",
-        "queryOK": "La consulta es correcta. Coste: ",
-        "queryTooBig": "La consulta es correcta pero el coste es superior al máximo: ",
-        "testSQL": "Debe PROBAR el SQL antes de guardarlo",
-        "editTaskOk": "La Tarea ha sido editada con éxito.",
-        "newTaskOk": "La Tarea ha sido creada con éxito.",
-        "approveTaskOk": "La Tarea ha sido aprobada con exito.",
-        "disapproveTaskOk": "La tarea ha sido rechazada con exito.",
-        "reprocessTaskOk": "La tarea ha sido reprocesada con exito.",
-        "badCRONexpression": "Expresión CRON inválida",
-        "enterCRONexpression": "Introduce una expresión CRON",
-        "confirmationDialogTitle": "Confirmación",
-        "generateTestDialogTitle": "Generar Prueba",
-        "listTestsDialogTitle": "Pruebas Ejecutadas",
-        "taskSaveBefore": "Existen cambios no guardados en la Tarea, debe guardar antes, ¿Quiere proceder?",
-        "tokensEmailDialogTitle": "Posibles Tokens para Email",
-        "tokensTaskDialogTitle": "Posibles Tokens para el nombre del fichero generado",
-        "confirmDeleteTask": "Si la tarea se encuentra en Producción pasará a Pendiente de eliminación, si no, se eliminará. ¿Desea borrar la Tarea: {{taskName}}?",
-        "confirmDeleteDrive": "Esta acción no se puede deshacer. ¿Desea borrar el Drive: {{driveId}}?",
-        "confirmDeleteBucket": "Esta acción no se puede deshacer. ¿Desea borrar el Bucket: {{bucketId}}?",
+        "confirmDeleteAsset": "Esta acción no se puede deshacer. ¿Desea borrar el activo: {{name}}?",
+        "editAssetOk": "El Activo ha sido editado correctamente.",
+        "newAssetOk": "El Activo ha sido creado correctamente.",
         "errorFields": "Existen campos erroneos:",
-        "errorInvalidSchedule": "La programación es erronea o esta vacía.",
         "errorEmptyName": "El campo Nombre no puede estar vacío o contener espacios.",
-        "errorMissingFormat": "Es necesario asignar un Formato de generación.",
-        "errorMissingType": "Es necesario asignar un Tipo de generación.",
-        "errorEmptyStoreField": "El campo Almacén no puede estar vacío.",
-        "errorEmptySectorField": "El campo Sectór no puede estar vacío.",
-        "errorNoSql": "Debe haber al menos una SQL asociada.",
-        "errorNoTemplateForPdfExcel": "Las tareas de tipo PDF o EXCEL deben tener una plantilla asociada.",
-        "errorNoFileNameForCsv": "Las tareas de tipo CSV deben tener un nombre de fichero."
+        "errorMissingType": "Es necesario asignar un Tipo de activo.",
+        "errorIsinFormat": "El ISIN es erroneo o esta vacío: El código ISIN debe tener el formato correcto: 2 letras + 9 alfanuméricos + 1 dígito"
     },
     "buttons":{
         "accept":"Aceptar",
@@ -115,7 +160,8 @@
         "import": "Importar",
         "back": "Volver",
         "approve": "Aprobar",
-        "disapprove" : "Rechazar"
+        "disapprove" : "Rechazar",
+        "close": "Cerrar"
     },
     "tokens":{
         "email": {
@@ -130,5 +176,19 @@
             "dateMonthDesc": "Fecha de los datos en formato yyyy-MM.",
             "dateFormatDesc": "Fecha de los datos en formato #YYYYMMDD#."
           }
+    },
+    "info":{
+        "assetName": "Nombre del Activo. Obligatorio.",
+        "assetDescription": "Breve texto para dar contexto al activo. Opcional.",
+        "assetTypeCod": "Indica si el activo es de tipo Fijo o Variable. Obligatorio.",
+        "urlWeb": "URL de la web. Opcional.",
+        "sector": "Sector al que pertenece la empresa. Opcional.",
+        "ticker": "Ticker de la acción. Opcional.",
+        "shares": "Número total de acciones en circulación. Obligatorio.",
+        "isin": "Código ISIN (International Securities Identification Number) para una acción o un bono de renta fija. Obligatorio.",
+        "marketExchange": "Mercado de cotización. Opcional."
+    },
+    "pagination": {
+        "rows": "Filas {{ init }} a {{ end }} de {{ total }}"
     }
 }

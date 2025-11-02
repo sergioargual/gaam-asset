@@ -12,7 +12,7 @@ import lombok.Data;
 public class ShareTypeResponse {
 
     @Schema(description = "share type Name")
-    private String Name;
+    private String name;
 
     @Schema(description = "number of vote rigths per share")
     private int voteRigth;

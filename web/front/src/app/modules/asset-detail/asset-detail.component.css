@@ -1,0 +1,109 @@
+.header-panel{
+    border: 1px solid var(--panel-borders);
+    display: flex;
+    padding: 15px;
+    padding-left: 20px;
+    flex-direction: row;
+    border-collapse: collapse;
+    border-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+    padding-bottom: 10px;
+    justify-content: space-between;
+}
+
+.main-panel{
+    margin:20px 20px;
+}
+
+.fields-panel{
+    border: 1px solid var(--panel-borders);
+    padding: 10px;
+    padding-left: 20px;
+    border-collapse: collapse;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.title{
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+.task-state{
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    color: white;
+}
+
+.group-panel{
+    border: 1px solid var(--panel-borders);
+    padding: 15px;
+    padding-top: 5px;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.group-panel-title{
+    text-transform: uppercase;
+    color:var(--dark-blue);
+    font-weight: 500;
+    font-size: small;
+    padding: 10px;
+}
+
+.table-panel{
+    border: 1px solid var(--panel-borders);
+    padding: 15px;
+    border-collapse: collapse;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.default-table thead {
+    position: relative;
+}
+
+#reprocesar {
+    border-left-width: 1px;
+    border-radius: 4px 0 0 4px;
+}
+
+#probar{
+    border-radius: 0 4px 4px 0;
+}
+
+.skeleton-container{
+    width: 170px;
+    align-self: center;
+}
+
+::ng-deep .skeleton-task-state .skeleton-loader{
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+    height: 26px !important;
+}
+
+.one-line-sql{
+    max-width: calc(100vw - 550px);
+}
+
+.sql-header-error{
+    border: 2px solid red;
+}
+
+.sql-table-error{
+    border: 2px solid red;
+    border-top-width: 0;
+}
+
+.icons-approve{
+    justify-content: start !important;
+}
+
+.icons-approve i{
+    -webkit-text-stroke: 1px;
+}
+
+

@@ -1,0 +1,48 @@
+input:focus, select:focus {
+    outline: none;
+}
+
+i {
+    cursor: pointer;
+    font-size: 23px;
+}
+
+.bi-info-circle-fill {
+    font-size: 16px;
+    padding: 0 5px;
+    position: relative;
+}
+
+#block_info {
+    position: absolute;
+    right: 12px;
+    bottom: 22px;
+    width: max-content;
+    max-width: 400px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-style: normal;
+    background-color: #FFFFFF;
+    border: 2px solid #000000;
+    border-radius: 8px 8px 0 8px;
+}
+
+.flex-row {
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.skeleton-container{
+    min-height: 26px;
+    align-self: center;
+    margin-right: 10px;
+    margin-left: 15px;
+}
+
+::ng-deep .skeleton-checkbox .skeleton-loader{
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+    height: 22px !important;
+    width: 22px !important;
+}

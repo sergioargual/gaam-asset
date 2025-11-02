@@ -8,7 +8,7 @@ export const routes: Routes = [
     //canActivate: [AuthGuard]  
   },
   { 
-    path: 'assets',
+    path: 'balance',
     children: [
       {
         path: '',
@@ -16,12 +16,12 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       { 
-        path: 'fixRent', 
+        path: 'liabilities', 
         loadChildren: () => import('./modules/fix-rent/fix.module').then(m => m.FixModule),
         //canActivate: [AuthGuard]
       }, 
       { 
-        path: 'variableRent', 
+        path: 'assets', 
         loadChildren: () => import('./modules/variable-rent/variable.module').then(m => m.VariableModule),
         //canActivate: [AuthGuard]
       }
@@ -34,11 +34,17 @@ export const routes: Routes = [
     loadChildren: () => import('./modules/dashboard/dashboard.module').then(m => m.DashboardModule),
     //canActivate: [AuthGuard] 
   },
-  // { 
-  //   path: '**',
-  //   redirectTo: '/company',
-  //   pathMatch: 'full'
-  // }
+  { path: 'asset-detail', loadChildren: () => import('./modules/asset-detail/asset-detail.module').then(m => m.AssetDetailModule) },
+  { 
+    path: 'documents', 
+    loadChildren: () => import('./modules/documents/documents.module').then(m => m.DocumentsModule),
+    //canActivate: [AuthGuard]  
+  },
+  { 
+    path: '**',
+    redirectTo: '/company',
+    pathMatch: 'full'
+  },
 ];
 
 @NgModule({

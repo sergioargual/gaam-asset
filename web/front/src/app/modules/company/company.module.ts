@@ -16,7 +16,7 @@ import { ColumnsFilterPipe } from '../../pipes/ColumnsFilterPipe';
 
 
 @NgModule({
-  declarations: [CompanyComponent, ColumnsFilterPipe],
+  declarations: [CompanyComponent],
   imports: [
     CommonModule,
     CompanyRoutingModule,

@@ -1,42 +1,70 @@
 <div class="main-panel">
-    <div class="flex justify-between">
+    <!--<div class="flex justify-between">-->
         <div class="header-filters">
             <div class="flex justify-between">
-                <div class="title">{{"asset.fix" | translate}}</div>
+                <div class="title">{{"liability.main" | translate}}</div>
+                <app-pagination id="app-pagination" [currentPage]="pagination.currentPage" (currentPageChange)="pagination.currentPage = $event; getData()" [totalRows]="pagination.totalRows" [totalPages]="pagination.totalPages" [pageSize]="pagination.pageSize"></app-pagination>
             </div>
+            <app-liability-filters [filters]="filtersLiabilities" (filtersChange)="pagination.currentPage=1; onFiltersChange($event)"></app-liability-filters>
         </div>
         <div class="table-panel">
             <table class="default-table">
                 <thead>
                     <tr>
-                        <th *ngFor="let column of headers"
+                        <th *ngFor="let column of headers 
+                        | columnsFilter: ['name', 'description', 'liabilityTypeCod', 'quantity', 'date']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'description' 
-                            || column.cod === 'sector'
-                            || column.cod === 'isin'
-                            || column.cod === 'ticker'
-                            || column.cod === 'total_equity'
-                            || column.cod === 'market_exchange'
-                            || column.cod === 'url_web'
+                            || column.cod === 'liabilityTypeCod'
+                            || column.cod === 'quantity'
+                            || column.cod === 'date'
                             }">
                             {{column.desc}}
+                        </th>
+                        <th class="flex flex-row-reverse">
+                            <i  title="{{'liability.new' | translate }}" class="bi bi-plus-square-fill" [routerLink]="['./detail']"></i>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor = "let row of shareTypeList">
+                    <tr *ngFor = "let row of liabilityList">
 
                         <td>{{ row.name }}</td>
 
-                        <td>{{ row.voteRigth }}</td>
+                        <td>{{ row.description }}</td>
                         
-                        <td>{{ row.marketTotalAmount }}</td>
+                        <td>{{ row.liabilityTypeCod }}</td>
+
+                        <td>{{ row.quantity }}</td>
+
+                        <td>{{ row.executionDate | date:'medium' }}</td>
+
+                        <td>
+                            <div>
+                                <i title="{{'liability.see' | translate }}" class="bi bi-eye-fill" [routerLink]="['./detail', row.liabilityId]"></i>
+                                <i title="{{'liability.edit' | translate }}" class="bi bi-pencil-fill" [routerLink]="['./detail', row.liabilityId]"></i>
+                                <i title="{{'liability.delete' | translate }}" class="bi bi-trash-fill" (click)="deleteLiability(row);"></i>
+                            </div>
+                        </td>
                     </tr>
                 </tbody>
-                <tbody *ngIf="shareTypeList != undefined && shareTypeList.length == 0">
+                <tbody *ngIf="liabilityList != undefined && liabilityList.length == 0 && !dataLoaded">
+                <tr *ngFor="let row of [].constructor(pagination.pageSize > 6 ? 6 : pagination.pageSize); let i = index">
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                    <td><ngx-skeleton-loader count="1" appearance="line"></ngx-skeleton-loader></td>
+                </tr>
+                </tbody>
+                <tbody *ngIf="liabilityList != undefined && liabilityList.length == 0">
                     <div class="no_rows">{{ "messages.no_values" | translate}}</div>
                 </tbody>
             </table>
         </div>
-    </div>
+    <!--</div>-->
 </div>

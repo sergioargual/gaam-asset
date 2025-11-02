@@ -1,0 +1,13 @@
+<div class="filters pt-5 flex items-baseline flex-wrap">
+    <!--<app-filter-text *ngIf="filters.description.active" label="{{'filters.description' | translate}}" controlName='email' (filter)="filterDescription()" [textFilter]="filters.description.value"></app-filter-text>-->
+    <!--<app-filter-text *ngIf="filters.mailRecipient.active" label="{{'filters.mailRecipient' | translate}}" controlName='mailRecipient' (filter)="filterMailRecipient()" [textFilter]="filters.mailRecipient.value"></app-filter-text>-->
+   
+    <app-filter-select *ngIf="filters.assetType.active" label="{{ 'filters.assetType' | translate }}" [selectedValue]="filters.assetType.value" [options]="assetTypeOptions" (selectedValueChange)="onAssetTypeValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.sector.active" label="{{ 'filters.sector' | translate }}" [selectedValue]="filters.sector.value" [options]="sectorOptions" (selectedValueChange)="onSectorValueChange($event)"></app-filter-select>
+    <app-filter-select *ngIf="filters.market.active" label="{{ 'filters.market' | translate }}" [selectedValue]="filters.market.value" [options]="marketOptions" (selectedValueChange)="onMarketValueChange($event)"></app-filter-select>
+    <div title="{{'filters.clear' | translate }}" id="clean-filters" (click)="clearFilters()">
+        <i class="bi bi-funnel-fill">
+            <i id="mini-cross" class="bi bi-x"></i>
+        </i>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="flex-row">
+    <label [for]="id" [class]="'min-w-'+labelMinSize+'px'">{{label}}</label>
+    <ng-container *ngIf="loading">
+        <div class="skeleton-container skeleton-date"><ngx-skeleton-loader [count]="1" appearance="line"></ngx-skeleton-loader></div>  
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <input [class]="error ? 'error-input' : ''" [disabled]="isDisabled" [value]="value" (input)="onValueChange($event)" type="date" [id]="id" [name]="id">
+    </ng-container>
+    <i class="bi bi-info-circle-fill" id="info_circle" (mouseenter)="shown_info = true" (mouseleave)="shown_info = false">
+        <div *ngIf="shown_info" id="block_info">{{infoText}}</div>
+    </i>
+</div>
