@@ -2,10 +2,8 @@ package com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.impl;
 
 import java.io.Serializable;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -20,8 +18,6 @@ import com.gaam.gaamasset.application.model.message.GenerateShareInfoRequestMess
 import com.gaam.gaamasset.application.model.message.GenerateSharesByShareholderRequestMessage;
 import com.gaam.gaamasset.application.ports.inbound.ShareTypeUseCaseServicePort;
 import com.gaam.gaamasset.application.ports.inbound.ShareholderUseCaseServicePort;
-import com.gaam.gaamasset.domain.entity.ActiveShareholderEntity;
-import com.gaam.gaamasset.domain.entity.ShareInfoOnTheMarketEntity;
 import com.gaam.gaamasset.domain.entity.UuidProvider;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.controller.ShareDataRestControllerAdapter;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.mapper.SharesMapper;
@@ -29,7 +25,6 @@ import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.ShareTyp
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholderResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesByShareholdersResponse;
 import com.gaam.gaamasset.infrastructure.adapters.inbound.rest.response.SharesTypeResponse;
-import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilder;
 import com.gaam.gaamasset.infrastructure.configuration.command.CommandBuilderImpl;
 import com.gaam.gaamasset.infrastructure.configuration.jackson.JacksonSerializer;
 import com.gaam.gaamasset.infrastructure.configuration.platform.ResponseEntityBuilder;

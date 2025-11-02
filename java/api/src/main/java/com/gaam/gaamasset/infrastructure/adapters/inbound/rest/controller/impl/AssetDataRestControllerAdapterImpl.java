@@ -61,9 +61,6 @@ public class AssetDataRestControllerAdapterImpl implements AssetDataRestControll
     private final ResponseEntityBuilder<DeleteAssetResponse, String> deleteAssetResponseEntityBuilder;
     private final ResponseEntityBuilder<AssetResponse, String> getAssetResponseEntityBuilder;
 
-    /**
-     * @return ResponseEntity<VariableAssetsResponse>
-     */
     @Override
     public ResponseEntity<AssetsResponse> getAssets(@Valid
         @NotNull final FilterAndPaginationRequest filterAndPaginationRequest) {
