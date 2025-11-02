@@ -52,7 +52,7 @@ export class VariableComponent {
       const dialogRef = this.dialog.open(QuestionDialogComponent, {
         data: { errorMessage: this.translate.instant('messages.confirmDeleteAsset', { name: variableAsset.name }) }
       });
-
+      
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.assetService.deleteAsset(Number(variableAsset.assetId)).subscribe((response : any) =>

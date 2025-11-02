@@ -144,6 +144,7 @@
     },
     "messages":{
         "no_values": "No se han encontrado coincidencias.",
+        "confirmationDialogTitle": "Confirmación",
         "confirmDeleteAsset": "Esta acción no se puede deshacer. ¿Desea borrar el activo: {{name}}?",
         "editAssetOk": "El Activo ha sido editado correctamente.",
         "newAssetOk": "El Activo ha sido creado correctamente.",
