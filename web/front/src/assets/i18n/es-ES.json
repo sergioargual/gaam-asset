@@ -55,7 +55,9 @@
     "share":{
         "value": "Valor de la Acción" ,
         "class": "Clase de Acciones",
-        "shareholders": "Accionistas"
+        "shareholders": "Accionistas",
+        "true": "Sí",
+        "false": "No"
     },
     
     "asset":{

@@ -61,7 +61,7 @@
                         <th *ngFor="let column of headers | columnsFilter: ['name', 'shares', 'legal entity']"
                         [ngClass]="{'text-center': column.cod === 'name' 
                             || column.cod === 'shares'  
-                            || column.cod === 'legal entity'
+                            || column.cod === 'legal entity' 
                             }">
                             {{column.desc}}
                         </th>
@@ -74,9 +74,7 @@
 
                         <td>{{ row.totalAmount }}</td>
 
-                        <td>{{ row.isLegalEntity }}</td>
-                        
-                        <!-- <td>{{ row.valuation || '-' }}</td> -->
+                        <td>{{ row.isLegalEntity ? 'Sí' : 'No'}}</td>
                     </tr>
                 </tbody>
                 <tbody *ngIf="shareholdersList != undefined && shareholdersList.length == 0">
